@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="موقع الأستاذ جمال كامل لتعليم اللغة الإنجليزية للبكالوريا">
+<title>موقع أستاذ جمال كامل</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="#top"><img src="logo.png" alt="الأستاذ جمال كامل"><span>GK-VERSES</span></a>
+  <nav>
+    <a href="#courses"><strong>الحصص</strong></a>
+    <a href="#form"><strong>اشترك معانا</strong></a>
+    <a href="#contact"><strong>تواصل معانا</strong></a>
+  </nav>
+  <button id="theme" type="button" aria-label="تغيير الوضع"><img src="sun2.png" alt="تغيير الوضع من الفاتح إلى الداكن والعكس"></button>
+</header>
+<main>
+  <section class="hero">
+    <h1>مع الأستاذ <strong>جمال كامل</strong> ابنك في أمان</h1>
+    <img src="hero.png" alt="الأستاذ جمال كامل - اللغة الإنجليزية">
+    <p class="call">تم الانتهاء من منهج الترم الأول، للاشتراك في منهج الترم التاني اتصل على <a href="tel:01114919028"><strong>01114919028</strong></a></p>
+  </section>
+
+  <section id="courses">
+    <h2>الكورسات</h2>
+    <p>كورسات لأولى وتانية بكالوريا وثانوي</p>
+    <div class="cards">
+      <article>
+        <h3>كورس تانية بكالوريا</h3>
+        <img src="course-2nd.jpg" alt="صورة كورس تانية بكالوريا">
+        <p><strong>وصف الكورس:</strong> كورس مكثف في مادة اللغة الإنجليزية لمنهج البكالوريا التانية، يشمل جميع أجزاء المنهج من قواعد ومفردات وقراءة واستماع وتحدث وكتابة، مع شرح جميع أجزاء المنهج بطريقة سهلة ومبسطة وتدريبات على كل جزء.</p>
+        <p>سعر الحصة: <strong>40 جنيه مصري</strong></p>
+        <h4>شرح جرامر وكلمات وقصة على أحدث مناهج الوزارة</h4>
+        <details><summary>اضغط هنا للمقارنة</summary><ul><li><a href="https://youtu.be/8GkPk_0IgCc?si=2Ywmupszd5z0wyh4" target="_blank" rel="noopener">شاهد الفيديو للمقارنة</a></li></ul></details>
+        <a class="btn" href="#form">اشترك الآن</a>
+      </article>
+      <article>
+        <h3>كورس أولى بكالوريا</h3>
+        <img src="course-1st.jpg" alt="صورة كورس أولى بكالوريا">
+        <p><strong>وصف الكورس:</strong> كورس مكثف في مادة اللغة الإنجليزية لمنهج البكالوريا الأولى، يشمل جميع أجزاء المنهج من قواعد ومفردات وقراءة واستماع وتحدث وكتابة، مع شرح جميع أجزاء المنهج بطريقة سهلة ومبسطة وتدريبات على كل جزء.</p>
+        <p>سعر الحصة: <strong>40 جنيه مصري</strong></p>
+        <h4>شرح جرامر وكلمات وقصة على أحدث مناهج الوزارة</h4>
+        <details><summary>اضغط هنا للمقارنة</summary><ul><li><a href="https://youtu.be/5l5P3dEEEig?si=eGWckHdAge0nWElJ" target="_blank" rel="noopener">شاهد الفيديو للمقارنة</a></li></ul></details>
+        <a class="btn" href="#form">اشترك الآن</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="form">
+    <h2>اشترك معانا واملا الفورم</h2>
+    <form id="join">
+      <label>الاسم <input name="name" type="text" placeholder="ادخل اسمك" required></label>
+      <label>رقم الهاتف <input name="phone" type="tel" placeholder="ادخل رقم هاتفك" required></label>
+      <label>الصف
+        <select name="grade" required>
+          <option value="">اختر صفك</option><option>أولى بكالوريا</option><option>تانية بكالوريا</option><option>ثانوي</option>
+        </select>
+      </label>
+      <label>رسالتك <textarea name="message" placeholder="ادخل دعوة حلوة"></textarea></label>
+      <button type="submit">إرسال على واتساب</button>
+    </form>
+  </section>
+</main>
+<footer id="contact">
+  <p>للتواصل: <a href="tel:01114919028">01114919028</a></p>
+  <p>جميع الحقوق محفوظة © 2027</p>
+  <strong>Developed by Irfan</strong>
+  <p>هذا الموقع مقدم من عرفان غريب الشريف</p>
+</footer>
+<script>
+// الفورم بتبعت البيانات رسالة واتساب لرقم مستر جمال
+document.getElementById('join').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = new FormData(this);
+  var text = 'طلب اشتراك جديد%0Aالاسم: ' + encodeURIComponent(f.get('name'))
+    + '%0Aالهاتف: ' + encodeURIComponent(f.get('phone'))
+    + '%0Aالصف: ' + encodeURIComponent(f.get('grade'))
+    + '%0Aالرسالة: ' + encodeURIComponent(f.get('message') || '');
+  window.open('https://wa.me/201114919028?text=' + text, '_blank');
+});
+// زرار الشمس: وضع داكن
+document.getElementById('theme').addEventListener('click', function(){
+  document.body.classList.toggle('dark');
+});
+</script>
+</body>
+</html>
