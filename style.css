@@ -388,3 +388,12 @@ section:has(article) article { margin: 0; }
   color: var(--accent); text-decoration: none;
   background: var(--bg-soft); border-radius: 12px;
 }
+
+/* زرار تحميل الوسائط على الهاتف */
+.download-btn {
+  display: inline-block; margin-top: 8px;
+  background: var(--accent); color: #fff; text-decoration: none;
+  font-weight: 900; padding: 9px 26px; border-radius: 999px;
+  transition: .25s;
+}
+.download-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }

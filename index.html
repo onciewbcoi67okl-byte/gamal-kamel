@@ -277,7 +277,7 @@ fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
 
     <section id="uploads-section">
       <h3>وسائط الطلاب</h3>
-      <p style="text-align:center">صور السبورة، فيس التسميع، وملفات PDF من الطلاب</p>
+      <p style="text-align:center">صور السبورة، فويس التسميع، وملفات PDF من الطلاب</p>
       <form id="upload-form">
         <input name="name" required placeholder="اسم الطالب">
         <input name="title" placeholder="عنوان الصورة أو الملف (اختياري)">
@@ -299,6 +299,8 @@ async function loadUploads() {
     data.uploads.forEach((u) => {
       const card = document.createElement("div");
       card.className = "upload-card";
+      const ext = u.type === "application/pdf" ? "pdf" : "jpg";
+      const fileName = (u.title || u.student_name || "ملف") + "." + ext;
       if (u.type.startsWith("image/")) {
         const img = document.createElement("img");
         img.src = u.data; img.alt = u.title || "صورة طالب";
@@ -309,6 +311,11 @@ async function loadUploads() {
         a.className = "pdf-link";
         card.appendChild(a);
       }
+      const dl = document.createElement("a");
+      dl.href = u.data; dl.download = fileName;
+      dl.textContent = "⬇ تحميل";
+      dl.className = "download-btn";
+      card.appendChild(dl);
       const cap = document.createElement("p");
       cap.textContent = (u.title ? u.title + " — " : "") + u.student_name;
       card.appendChild(cap);
