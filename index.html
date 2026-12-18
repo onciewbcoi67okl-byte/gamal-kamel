@@ -93,7 +93,7 @@
                     
                 </ul>
                 </details>
-                <button type="submit">
+                <button type="button" class="subscribe-btn" data-course="كورس تانية بكالوريا">
                         اشتراك الان
                     </button>
                 </article>
@@ -118,7 +118,7 @@
                             
                         </ul>
                     </details>
-                    <button type="submit">
+                    <button type="button" class="subscribe-btn" data-course="كورس أولى بكالوريا">
                         اشتراك الان
                     </button>
             </div> 
@@ -196,7 +196,7 @@ fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
         li.appendChild(img);
       }
       const span = document.createElement("span");
-      span.textContent = s.name + " - " + s.grade;
+      span.textContent = s.name + " - " + s.grade + (s.subscribed ? " ✔ مشترك" : "");
       li.appendChild(span);
       list.appendChild(li);
     });
@@ -316,6 +316,24 @@ themeBtn.onclick = () => {
   document.body.classList.toggle("light");
   localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
 };
+</script>
+
+<script>
+document.querySelectorAll(".subscribe-btn").forEach((btn) => {
+  btn.onclick = async () => {
+    const phone = prompt("اكتب رقم موبايلك اللي سجلت بيه عشان نشترك لك في " + btn.dataset.course);
+    if (!phone) return;
+    try {
+      const r = await fetch("https://gamal-student.onciewbcoi67okl.workers.dev/subscribe", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: phone.trim(), course: btn.dataset.course }),
+      });
+      const data = await r.json();
+      alert(data.ok ? "تمام، بقيت مشترك ✔ حدّث الصفحة هتلاقي علامة مشترك قدام اسمك" : (data.error || "حصلت مشكلة"));
+      if (data.ok) location.reload();
+    } catch { alert("مش قادر أوصل للسيرفر دلوقتي"); }
+  };
+});
 </script>
 </body>
 </html> 
