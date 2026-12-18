@@ -1,0 +1,102 @@
+<!-- صفحة إدارة الحضور: اعمل ملف attend.html والصق الكود ده فيه.
+     غيّر ATTEND_URL لعنوان سيرفر الحضور.
+     الصفحة محمية بكلمة سر الإدارة اللي هتكتبها أول ما تفتح. -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة الحضور والغياب</title>
+<style>
+  body { font-family: sans-serif; max-width: 640px; margin: 20px auto; padding: 0 14px; }
+  button { background: #2563eb; color: #fff; border: 0; padding: 12px 20px; border-radius: 10px; cursor: pointer; font-size: 15px; }
+  input, select { padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+  td, th { border-bottom: 1px solid #eee; padding: 8px; text-align: right; }
+</style>
+</head>
+<body>
+<h2>الحضور والغياب بالصورة</h2>
+<p>ارفع صورة ورقة الحضور، والذكاء الاصطناعي هيقراها ويوزعها على الطلاب، وانت تراجع وتأكد.</p>
+<label>تاريخ الحصة <input type="date" id="date"></label>
+<br><br>
+<input type="file" id="sheet" accept="image/*">
+<button id="extract">اقرأ الصورة</button>
+<p id="msg"></p>
+<div id="review"></div>
+<button id="save" style="display:none">تأكيد وحفظ الحضور</button>
+
+<h2>ملخص الطلاب</h2>
+<button id="load-summary">اعرض الملخص</button>
+<div id="summary"></div>
+
+<script>
+const ATTEND_URL = "https://YOUR-ATTEND.workers.dev";
+const adminKey = prompt("اكتب كلمة سر الإدارة");
+const headers = { "Content-Type": "application/json", "X-Admin-Key": adminKey };
+let currentRows = [];
+document.getElementById("date").valueAsDate = new Date();
+
+document.getElementById("extract").onclick = async () => {
+  const file = document.getElementById("sheet").files[0];
+  const msg = document.getElementById("msg");
+  if (!file) { msg.textContent = "اختار صورة الأول"; return; }
+  msg.textContent = "الذكاء الاصطناعي بيقرأ الصورة...";
+  const image = await new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1400 / img.width);
+      const c = document.createElement("canvas");
+      c.width = img.width * scale;
+      c.height = img.height * scale;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+  const r = await fetch(ATTEND_URL + "/extract", {
+    method: "POST", headers, body: JSON.stringify({ image }),
+  });
+  const data = await r.json();
+  if (!data.rows) { msg.textContent = data.error || "حصلت مشكلة"; return; }
+  currentRows = data.rows;
+  msg.textContent = "راجع الأسماء والحالة، وعدّل أي غلطة قبل الحفظ:";
+  let html = "<table><tr><th>الاسم المقروء</th><th>الطالب المسجل</th><th>الحالة</th><th>دفع؟</th></tr>";
+  currentRows.forEach((row, i) => {
+    html += "<tr><td>" + row.name + "</td><td>" + (row.matched_name || "مش مسجل") + "</td>" +
+      '<td><select data-i="' + i + '" class="status">' +
+      '<option value="present"' + (row.status === "present" ? " selected" : "") + ">حاضر</option>" +
+      '<option value="absent"' + (row.status === "absent" ? " selected" : "") + ">غايب</option></select></td>" +
+      '<td><input type="checkbox" data-i="' + i + '" class="paid"' + (row.paid ? " checked" : "") + "></td></tr>";
+  });
+  document.getElementById("review").innerHTML = html + "</table>";
+  document.getElementById("save").style.display = "inline-block";
+};
+
+document.getElementById("save").onclick = async () => {
+  document.querySelectorAll(".status").forEach((s) => currentRows[s.dataset.i].status = s.value);
+  document.querySelectorAll(".paid").forEach((p) => currentRows[p.dataset.i].paid = p.checked ? 1 : 0);
+  const r = await fetch(ATTEND_URL + "/save", {
+    method: "POST", headers,
+    body: JSON.stringify({ date: document.getElementById("date").value, rows: currentRows }),
+  });
+  const data = await r.json();
+  document.getElementById("msg").textContent = data.ok
+    ? "اتحفظ حضور " + data.saved + " طالب بنجاح"
+    : (data.error || "حصلت مشكلة في الحفظ");
+};
+
+document.getElementById("load-summary").onclick = async () => {
+  const r = await fetch(ATTEND_URL + "/summary", { headers });
+  const data = await r.json();
+  if (!data.summary) return;
+  let html = "<table><tr><th>الطالب</th><th>حضر</th><th>غاب</th><th>دفع كام مرة</th></tr>";
+  data.summary.forEach((s) => {
+    html += "<tr><td>" + s.student_name + "</td><td>" + s.present_count +
+      "</td><td>" + s.absent_count + "</td><td>" + s.paid_count + "</td></tr>";
+  });
+  document.getElementById("summary").innerHTML = html + "</table>";
+};
+</script>
+</body>
+</html>
