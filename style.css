@@ -331,3 +331,27 @@ section:has(article) article { margin: 0; }
   .id-card { flex-direction: column; text-align: center; }
   .id-card-info h3 { text-align: center; }
 }
+
+/* الحضور ومواعيد الحصص جنب بعض */
+.attendance-schedule {
+  display: grid; grid-template-columns: 1.4fr 1fr;
+  gap: 24px; align-items: start; max-width: 1080px; margin: 0 auto;
+}
+.schedule-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+  text-align: center; margin-top: 58px;
+}
+.schedule-card h3 { color: var(--accent); margin-top: 0; }
+.schedule-card p { font-size: 18px; }
+.whatsapp-btn {
+  display: inline-block; margin-top: 12px;
+  background: #25d366; color: #fff; text-decoration: none;
+  font-weight: 900; padding: 13px 28px; border-radius: 999px;
+  transition: .25s;
+}
+.whatsapp-btn:hover { background: #1eb856; transform: translateY(-2px); }
+@media (max-width: 820px) {
+  .attendance-schedule { grid-template-columns: 1fr; }
+  .schedule-card { margin-top: 0; }
+}

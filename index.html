@@ -218,7 +218,7 @@ fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
     });
   });
 </script>
-       <h3 id="attendance" dir="rtl" style="text-align:center;font-family:sans-serif;scroll-margin-top:90px">سجل الحضور والغياب والدفع</h3>
+       <div class="attendance-schedule"><div><h3 id="attendance" dir="rtl" style="text-align:center;font-family:sans-serif;scroll-margin-top:90px">سجل الحضور والغياب والدفع</h3>
 <div id="attendance-public" dir="rtl" style="max-width:560px;margin:10px auto;font-family:sans-serif"></div>
 <script>
 const ATTEND_URL = "https://gamal-attend.onciewbcoi67okl.workers.dev";
@@ -246,6 +246,16 @@ fetch(ATTEND_URL + "/public")
   });
 </script> 
 
+
+</div>
+<div class="schedule-card">
+  <h3>مواعيد الحصص</h3>
+  <p><strong>الأحد:</strong> الساعة 12:30</p>
+  <p><strong>الأربعاء:</strong> الساعة 4</p>
+  <p>أي تغيير في المواعيد هيتبعت في مجموعة الواتساب.</p>
+  <a class="whatsapp-btn" href="https://chat.whatsapp.com/D38FIKIYAaD7PCo7OZUtHB" target="_blank" rel="noopener">انضم لمجموعة الواتساب</a>
+</div>
+</div>
        <h3 id="ranking" dir="rtl" style="text-align:center;font-family:sans-serif;scroll-margin-top:90px">ترتيب الطلاب حسب الدرجات</h3>
 <div id="ranking-public" dir="rtl"></div>
 <script>
