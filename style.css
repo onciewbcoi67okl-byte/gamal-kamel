@@ -397,3 +397,11 @@ section:has(article) article { margin: 0; }
   transition: .25s;
 }
 .download-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+/* توقيع عرفان جنب اللوجو، خفيف ومبهم */
+.irfan-signature {
+  width: 120px; height: auto; margin: 0;
+  opacity: .5; transform: rotate(-3deg);
+  transition: opacity .3s;
+}
+.irfan-signature:hover { opacity: 1; }
