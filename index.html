@@ -274,6 +274,87 @@ fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
   .catch(() => { document.getElementById("ranking-public").textContent = "مش قادر أعرض الترتيب دلوقتي"; });
 </script>
     </section>
+
+    <section id="uploads-section">
+      <h3>وسائط الطلاب</h3>
+      <p style="text-align:center">صور السبورة، فيس التسميع، وملفات PDF من الطلاب</p>
+      <form id="upload-form">
+        <input name="name" required placeholder="اسم الطالب">
+        <input name="title" placeholder="عنوان الصورة أو الملف (اختياري)">
+        <input type="file" name="file" required accept="image/*,application/pdf">
+        <button>ارفع الملف</button>
+        <p id="upload-msg"></p>
+      </form>
+      <div id="uploads-gallery"></div>
+    </section>
+<script>
+const UPLOAD_URL = "https://gamal-student.onciewbcoi67okl.workers.dev";
+async function loadUploads() {
+  const box = document.getElementById("uploads-gallery");
+  try {
+    const r = await fetch(UPLOAD_URL + "/uploads");
+    const data = await r.json();
+    if (!data.uploads || !data.uploads.length) { box.textContent = "لسه مفيش وسائط مرفوعة"; return; }
+    box.innerHTML = "";
+    data.uploads.forEach((u) => {
+      const card = document.createElement("div");
+      card.className = "upload-card";
+      if (u.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = u.data; img.alt = u.title || "صورة طالب";
+        card.appendChild(img);
+      } else {
+        const a = document.createElement("a");
+        a.href = u.data; a.target = "_blank"; a.textContent = "📄 افتح ملف PDF";
+        a.className = "pdf-link";
+        card.appendChild(a);
+      }
+      const cap = document.createElement("p");
+      cap.textContent = (u.title ? u.title + " — " : "") + u.student_name;
+      card.appendChild(cap);
+      box.appendChild(card);
+    });
+  } catch { box.textContent = "مش قادر أعرض الوسائط دلوقتي"; }
+}
+loadUploads();
+document.getElementById("upload-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById("upload-msg");
+  const file = f.file.files[0];
+  if (!file) return;
+  msg.textContent = "بيترفع...";
+  let data;
+  if (file.type.startsWith("image/")) {
+    data = await new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1400 / img.width);
+        const c = document.createElement("canvas");
+        c.width = img.width * scale; c.height = img.height * scale;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  } else {
+    if (file.size > 1500000) { msg.textContent = "ملف PDF كبير، اختار ملف أصغر من 1.5 ميجا"; return; }
+    data = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.readAsDataURL(file);
+    });
+  }
+  try {
+    const r = await fetch(UPLOAD_URL + "/upload", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: f.name.value, title: f.title.value, type: file.type, data }),
+    });
+    const res = await r.json();
+    msg.textContent = res.ok ? "اترفع بنجاح ✔" : (res.error || "حصلت مشكلة");
+    if (res.ok) { f.reset(); loadUploads(); }
+  } catch { msg.textContent = "مش قادر أوصل للسيرفر دلوقتي"; }
+});
+</script>
     </main>
     <footer>
         <p>
