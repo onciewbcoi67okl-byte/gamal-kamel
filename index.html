@@ -196,8 +196,14 @@ fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
         li.appendChild(img);
       }
       const span = document.createElement("span");
-      span.textContent = s.name + " - " + s.grade + (s.subscribed ? " ✔ مشترك" : "");
+      span.textContent = s.name + " - " + s.grade;
       li.appendChild(span);
+      if (s.subscribed) {
+        const badge = document.createElement("span");
+        badge.className = "subscribed-badge";
+        badge.textContent = "✔ مشترك";
+        li.appendChild(badge);
+      }
       list.appendChild(li);
     });
   });

@@ -287,3 +287,11 @@ section:has(article) article { margin: 0; }
 @media (max-width: 760px) {
   section:has(article) > div:has(article) { grid-template-columns: 1fr; }
 }
+
+/* علامة مشترك في آخر كارت الطالب */
+.subscribed-badge {
+  margin-inline-start: auto;
+  color: var(--good); font-weight: 900; font-size: 15px;
+  border: 1px solid var(--good); border-radius: 999px;
+  padding: 2px 14px; white-space: nowrap;
+}
