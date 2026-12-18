@@ -274,3 +274,16 @@ body.light #attendance-public tr:nth-child(even) td, #ranking-public tr:nth-chil
 /* علامات الحضور والدفع */
 .mark-ok { color: var(--good); font-size: 22px; font-weight: 900; }
 .mark-no { color: var(--bad); font-size: 22px; font-weight: 900; }
+
+/* الكورسين جنب بعض أفقيًا */
+section:has(article) > div:has(article) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+section:has(article) > div:has(article) > hr { display: none; }
+section:has(article) article { margin: 0; }
+@media (max-width: 760px) {
+  section:has(article) > div:has(article) { grid-template-columns: 1fr; }
+}
