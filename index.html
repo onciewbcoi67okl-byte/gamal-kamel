@@ -179,7 +179,7 @@ if (file) {
 });
 </script>
 <h3 dir="rtl" style="text-align:center;font-family:sans-serif">الطلاب المسجلين</h3>
-<ul id="students-list" dir="rtl" style="max-width:420px;margin:10px auto;font-family:sans-serif;line-height:2"></ul>
+<ul id="students-list" dir="rtl" style="max-width:420px;margin:10px auto;font-family:sans-serif;list-style:none;padding:0"></ul>
 <script>
 fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
   .then((r) => r.json())
@@ -187,7 +187,16 @@ fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
     const list = document.getElementById("students-list");
     data.students.forEach((s) => {
       const li = document.createElement("li");
-      li.textContent = s.name + " - " + s.grade;
+      li.style.cssText = "display:flex;align-items:center;gap:10px;padding:6px 0";
+      if (s.photo) {
+        const img = document.createElement("img");
+        img.src = s.photo;
+        img.style.cssText = "width:44px;height:44px;border-radius:50%;object-fit:cover";
+        li.appendChild(img);
+      }
+      const span = document.createElement("span");
+      span.textContent = s.name + " - " + s.grade;
+      li.appendChild(span);
       list.appendChild(li);
     });
   });
