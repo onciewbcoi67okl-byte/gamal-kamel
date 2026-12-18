@@ -61,13 +61,14 @@ document.getElementById("extract").onclick = async () => {
   if (!data.rows) { msg.textContent = data.error || "حصلت مشكلة"; return; }
   currentRows = data.rows;
   msg.textContent = "راجع الأسماء والحالة، وعدّل أي غلطة قبل الحفظ:";
-  let html = "<table><tr><th>الاسم المقروء</th><th>الطالب المسجل</th><th>الحالة</th><th>دفع؟</th></tr>";
+  let html = "<table><tr><th>الاسم المقروء</th><th>الطالب المسجل</th><th>الحالة</th><th>دفع؟</th><th>الدرجة</th></tr>";
   currentRows.forEach((row, i) => {
     html += "<tr><td>" + row.name + "</td><td>" + (row.matched_name || "مش مسجل") + "</td>" +
       '<td><select data-i="' + i + '" class="status">' +
       '<option value="present"' + (row.status === "present" ? " selected" : "") + ">حاضر</option>" +
       '<option value="absent"' + (row.status === "absent" ? " selected" : "") + ">غايب</option></select></td>" +
-      '<td><input type="checkbox" data-i="' + i + '" class="paid"' + (row.paid ? " checked" : "") + "></td></tr>";
+      '<td><input type="checkbox" data-i="' + i + '" class="paid"' + (row.paid ? " checked" : "") + "></td>" +
+      '<td><input type="number" step="any" data-i="' + i + '" class="score" style="width:70px" value="' + (row.score ?? "") + '"></td></tr>';
   });
   document.getElementById("review").innerHTML = html + "</table>";
   document.getElementById("save").style.display = "inline-block";
@@ -76,6 +77,7 @@ document.getElementById("extract").onclick = async () => {
 document.getElementById("save").onclick = async () => {
   document.querySelectorAll(".status").forEach((s) => currentRows[s.dataset.i].status = s.value);
   document.querySelectorAll(".paid").forEach((p) => currentRows[p.dataset.i].paid = p.checked ? 1 : 0);
+  document.querySelectorAll(".score").forEach((p) => currentRows[p.dataset.i].score = p.value === "" ? null : Number(p.value));
   const r = await fetch(ATTEND_URL + "/save", {
     method: "POST", headers,
     body: JSON.stringify({ date: document.getElementById("date").value, rows: currentRows }),

@@ -197,25 +197,25 @@ button:hover, input[type="submit"]:hover {
 }
 
 /* جدول الحضور والغياب */
-#attendance-public {
+#attendance-public, #ranking-public {
   max-width: 720px !important; margin: 18px auto !important;
   background: var(--card); border: 1px solid var(--line);
   border-radius: 20px; padding: 10px 18px; box-shadow: var(--shadow);
   overflow-x: auto;
 }
-#attendance-public table { width: 100%; border-collapse: collapse; }
-#attendance-public th {
+#attendance-public table, #ranking-public table { width: 100%; border-collapse: collapse; }
+#attendance-public th, #ranking-public th {
   color: #fff; background: var(--bg-soft);
   padding: 14px 10px; font-size: 16px;
   border-bottom: 2px solid var(--accent);
 }
-#attendance-public td {
+#attendance-public td, #ranking-public td {
   padding: 12px 10px; color: var(--muted);
   border-bottom: 1px solid var(--line); text-align: center;
 }
-#attendance-public td:first-child { color: var(--text); font-weight: 700; text-align: right; }
-#attendance-public tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
-#attendance-public tr:hover td { background: rgba(47, 143, 131, .08); }
+#attendance-public td:first-child, #ranking-public td:nth-child(2) { color: var(--text); font-weight: 700; text-align: right; }
+#attendance-public tr:nth-child(even) td, #ranking-public tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
+#attendance-public tr:hover td, #ranking-public tr:hover td { background: rgba(47, 143, 131, .08); }
 
 /* الفوتر */
 footer {
@@ -267,9 +267,9 @@ body.light {
 }
 body.light header { background: rgba(238, 241, 245, .94); }
 body.light h1, body.light h2, body.light h3,
-body.light article > strong, body.light #attendance-public th { color: #16202e; }
+body.light article > strong, body.light #attendance-public th, #ranking-public th { color: #16202e; }
 body.light footer { background: #dbe3ec; }
-body.light #attendance-public tr:nth-child(even) td { background: rgba(30, 41, 59, .03); }
+body.light #attendance-public tr:nth-child(even) td, #ranking-public tr:nth-child(even) td { background: rgba(30, 41, 59, .03); }
 
 /* علامات الحضور والدفع */
 .mark-ok { color: var(--good); font-size: 22px; font-weight: 900; }
