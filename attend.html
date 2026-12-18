@@ -36,6 +36,7 @@
 
 <h2>تقارير أولياء الأمور</h2>
 <button id="load-reports">اعرض التقارير</button>
+<button id="send-all-reports" style="background:#25d366">ابعت كل التقارير مرة واحدة</button>
 <div id="reports-admin"></div>
 
 <script>
@@ -157,6 +158,7 @@ document.getElementById("load-reports").onclick = async () => {
   const r = await fetch(ATTEND_URL + "/parent-reports", { headers });
   const data = await r.json();
   if (!data.reports) { box.textContent = data.error || "حصلت مشكلة"; return; }
+  lastReports = data.reports;
   box.innerHTML = "";
   const days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
   data.reports.forEach((s) => {
@@ -204,6 +206,31 @@ document.getElementById("load-reports").onclick = async () => {
     };
     row.appendChild(send);
     box.appendChild(row);
+  });
+};
+
+let lastReports = [];
+const _origLoadReports = document.getElementById("load-reports").onclick;
+document.getElementById("send-all-reports").onclick = async () => {
+  if (!lastReports.length) {
+    const r = await fetch(ATTEND_URL + "/parent-reports", { headers });
+    const data = await r.json();
+    lastReports = data.reports || [];
+  }
+  const days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  const ready = lastReports.filter((s) => s.parent_phone && s.class_date);
+  if (!ready.length) { alert("مفيش تقارير جاهزة، اتأكد إن أرقام أولياء الأمور محفوظة وفيه حصة متسجلة"); return; }
+  if (!confirm("هيتفتح واتساب لكل ولي أمر من " + ready.length + "، وانت تدوس إرسال في كل محادثة. أكمل؟")) return;
+  ready.forEach((s, i) => {
+    const phone = String(s.parent_phone).replace(/\D/g, "").replace(/^0/, "20");
+    const dayName = days[new Date(s.class_date + "T12:00:00").getDay()];
+    const text =
+      "السلام عليكم، تقرير حصة يوم " + dayName + " عند الأستاذ جمال كامل:\n" +
+      "الطالب: " + s.name + "\n" +
+      (s.status === "present" ? "حضر الحصة ✔" : "غاب عن الحصة ✘") + "\n" +
+      (s.score !== null ? "درجته: " + s.score + "\n" : "") +
+      (s.paid ? "دفع الفلوس ✔" : "لسه ما دفعش الفلوس");
+    setTimeout(() => window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), "_blank"), i * 1200);
   });
 };
 </script>
