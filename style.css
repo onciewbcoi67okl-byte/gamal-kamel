@@ -270,3 +270,7 @@ body.light h1, body.light h2, body.light h3,
 body.light article > strong, body.light #attendance-public th { color: #16202e; }
 body.light footer { background: #dbe3ec; }
 body.light #attendance-public tr:nth-child(even) td { background: rgba(30, 41, 59, .03); }
+
+/* علامات الحضور والدفع */
+.mark-ok { color: var(--good); font-size: 22px; font-weight: 900; }
+.mark-no { color: var(--bad); font-size: 22px; font-weight: 900; }

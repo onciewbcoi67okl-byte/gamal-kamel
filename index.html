@@ -214,11 +214,14 @@ fetch(ATTEND_URL + "/public")
       box.textContent = "لسه مفيش سجل حضور";
       return;
     }
+    const mark = (n) => n > 0
+      ? '<span class="mark-ok">✔</span>'
+      : '<span class="mark-no">✘</span>';
     let html = '<table style="width:100%;border-collapse:collapse;text-align:right">' +
-      "<tr><th>الطالب</th><th>حضر</th><th>غاب</th><th>دفع كام مرة</th></tr>";
+      "<tr><th>الطالب</th><th>حضر</th><th>غاب</th><th>دفع</th></tr>";
     data.summary.forEach((s) => {
-      html += "<tr><td>" + s.student_name + "</td><td>" + s.present_count +
-        "</td><td>" + s.absent_count + "</td><td>" + s.paid_count + "</td></tr>";
+      html += "<tr><td>" + s.student_name + "</td><td>" + mark(s.present_count) +
+        "</td><td>" + mark(s.absent_count) + "</td><td>" + mark(s.paid_count) + "</td></tr>";
     });
     box.innerHTML = html + "</table>";
   })
