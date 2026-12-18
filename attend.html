@@ -30,6 +30,10 @@
 <button id="load-summary">اعرض الملخص</button>
 <div id="summary"></div>
 
+<h2>وسائط الطلاب</h2>
+<button id="load-uploads">اعرض الوسائط</button>
+<div id="uploads-admin"></div>
+
 <script>
 const ATTEND_URL = "https://gamal-attend.onciewbcoi67okl.workers.dev";
 const adminKey = prompt("اكتب كلمة سر الإدارة");
@@ -107,6 +111,40 @@ document.getElementById("load-summary").onclick = async () => {
       "</td><td>" + s.absent_count + "</td><td>" + s.paid_count + "</td></tr>";
   });
   document.getElementById("summary").innerHTML = html + "</table>";
+};
+
+document.getElementById("load-uploads").onclick = async () => {
+  const box = document.getElementById("uploads-admin");
+  const r = await fetch("https://gamal-student.onciewbcoi67okl.workers.dev/uploads");
+  const data = await r.json();
+  if (!data.uploads || !data.uploads.length) { box.textContent = "مفيش وسائط مرفوعة"; return; }
+  box.innerHTML = "";
+  data.uploads.forEach((u) => {
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:10px 0";
+    if (u.type.startsWith("image/")) {
+      const img = document.createElement("img");
+      img.src = u.data; img.style.cssText = "width:70px;height:70px;object-fit:cover;border-radius:10px";
+      row.appendChild(img);
+    }
+    const label = document.createElement("span");
+    label.textContent = (u.title ? u.title + " — " : "") + u.student_name;
+    label.style.flex = "1";
+    row.appendChild(label);
+    const del = document.createElement("button");
+    del.textContent = "امسح";
+    del.style.background = "#c0392b";
+    del.onclick = async () => {
+      if (!confirm("متأكد إنك عايز تمسح الملف ده؟")) return;
+      const res = await fetch(ATTEND_URL + "/delete-upload", {
+        method: "POST", headers, body: JSON.stringify({ id: u.id }),
+      });
+      const out = await res.json();
+      if (out.ok) row.remove(); else alert(out.error || "حصلت مشكلة في المسح");
+    };
+    row.appendChild(del);
+    box.appendChild(row);
+  });
 };
 </script>
 </body>
