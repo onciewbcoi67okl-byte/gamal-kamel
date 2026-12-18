@@ -201,6 +201,30 @@ fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
     });
   });
 </script>
+       <h3 dir="rtl" style="text-align:center;font-family:sans-serif">سجل الحضور والغياب</h3>
+<div id="attendance-public" dir="rtl" style="max-width:560px;margin:10px auto;font-family:sans-serif"></div>
+<script>
+const ATTEND_URL = "https://gamal-attend.onciewbcoi67okl.workers.dev";
+fetch(ATTEND_URL + "/public")
+  .then((r) => r.json())
+  .then((data) => {
+    const box = document.getElementById("attendance-public");
+    if (!data.summary || !data.summary.length) {
+      box.textContent = "لسه مفيش سجل حضور";
+      return;
+    }
+    let html = '<table style="width:100%;border-collapse:collapse;text-align:right">' +
+      "<tr><th>الطالب</th><th>حضر</th><th>غاب</th><th>دفع كام مرة</th></tr>";
+    data.summary.forEach((s) => {
+      html += "<tr><td>" + s.student_name + "</td><td>" + s.present_count +
+        "</td><td>" + s.absent_count + "</td><td>" + s.paid_count + "</td></tr>";
+    });
+    box.innerHTML = html + "</table>";
+  })
+  .catch(() => {
+    document.getElementById("attendance-public").textContent = "مش قادر أعرض سجل الحضور دلوقتي";
+  });
+</script> 
     </section>
     </main>
     <footer>
