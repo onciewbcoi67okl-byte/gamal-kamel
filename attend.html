@@ -35,6 +35,7 @@ const ATTEND_URL = "https://gamal-attend.onciewbcoi67okl.workers.dev";
 const adminKey = prompt("اكتب كلمة سر الإدارة");
 const headers = { "Content-Type": "application/json", "X-Admin-Key": adminKey };
 let currentRows = [];
+let allStudents = [];
 document.getElementById("date").valueAsDate = new Date();
 
 document.getElementById("extract").onclick = async () => {
@@ -60,10 +61,13 @@ document.getElementById("extract").onclick = async () => {
   const data = await r.json();
   if (!data.rows) { msg.textContent = data.error || "حصلت مشكلة"; return; }
   currentRows = data.rows;
+  allStudents = data.students || [];
   msg.textContent = "راجع الأسماء والحالة، وعدّل أي غلطة قبل الحفظ:";
   let html = "<table><tr><th>الاسم المقروء</th><th>الطالب المسجل</th><th>الحالة</th><th>دفع؟</th><th>الدرجة</th></tr>";
   currentRows.forEach((row, i) => {
-    html += "<tr><td>" + row.name + "</td><td>" + (row.matched_name || "مش مسجل") + "</td>" +
+    const opts = '<option value="">مش مسجل</option>' + allStudents.map((st) =>
+      '<option value="' + st.id + '"' + (row.student_id === st.id ? " selected" : "") + ">" + st.name + "</option>").join("");
+    html += "<tr><td>" + row.name + '</td><td><select data-i="' + i + '" class="student">' + opts + "</select></td>" +
       '<td><select data-i="' + i + '" class="status">' +
       '<option value="present"' + (row.status === "present" ? " selected" : "") + ">حاضر</option>" +
       '<option value="absent"' + (row.status === "absent" ? " selected" : "") + ">غايب</option></select></td>" +
@@ -75,6 +79,11 @@ document.getElementById("extract").onclick = async () => {
 };
 
 document.getElementById("save").onclick = async () => {
+  document.querySelectorAll(".student").forEach((sel) => {
+    const st = allStudents.find((x) => x.id === Number(sel.value));
+    currentRows[sel.dataset.i].student_id = st ? st.id : null;
+    currentRows[sel.dataset.i].matched_name = st ? st.name : null;
+  });
   document.querySelectorAll(".status").forEach((s) => currentRows[s.dataset.i].status = s.value);
   document.querySelectorAll(".paid").forEach((p) => currentRows[p.dataset.i].paid = p.checked ? 1 : 0);
   document.querySelectorAll(".score").forEach((p) => currentRows[p.dataset.i].score = p.value === "" ? null : Number(p.value));
