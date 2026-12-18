@@ -158,27 +158,51 @@ document.getElementById("load-reports").onclick = async () => {
   const data = await r.json();
   if (!data.reports) { box.textContent = data.error || "حصلت مشكلة"; return; }
   box.innerHTML = "";
+  const days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
   data.reports.forEach((s) => {
     const row = document.createElement("div");
-    row.style.cssText = "display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:10px 0";
+    row.style.cssText = "display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eee;padding:10px 0";
     const label = document.createElement("span");
     label.style.flex = "1";
-    label.textContent = s.name + " — حضر " + s.present_count + "، غاب " + s.absent_count +
-      "، دفع " + s.paid_count + " مرة" + (s.last_score !== null ? "، آخر درجة " + s.last_score : "");
+    label.textContent = s.name + (s.class_date
+      ? " — " + (s.status === "present" ? "حضر" : "غاب") +
+        (s.score !== null ? "، درجته " + s.score : "") +
+        "، " + (s.paid ? "دفع" : "ما دفعش")
+      : " — لسه مفيش حصة متسجلة");
     row.appendChild(label);
-    const phone = String(s.phone || "").replace(/\D/g, "").replace(/^0/, "20");
-    const text =
-      "السلام عليكم، تقرير الطالب " + s.name + " في كورس اللغة الإنجليزية مع الأستاذ جمال كامل:\n" +
-      "الحضور: حضر " + s.present_count + " حصة، وغاب " + s.absent_count + " حصة.\n" +
-      "الدفع: دفع " + s.paid_count + " مرة.\n" +
-      (s.last_score !== null ? "آخر درجة: " + s.last_score + ".\n" : "") +
-      "مواعيد الحصص: الأحد 12:30 والأربعاء 4.";
-    const a = document.createElement("a");
-    a.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
-    a.target = "_blank";
-    a.textContent = "ابعت واتساب";
-    a.style.cssText = "background:#25d366;color:#fff;text-decoration:none;font-weight:900;padding:10px 18px;border-radius:999px";
-    row.appendChild(a);
+    const phoneInput = document.createElement("input");
+    phoneInput.placeholder = "رقم ولي الأمر";
+    phoneInput.value = s.parent_phone || "";
+    phoneInput.style.cssText = "width:150px;padding:9px;border:1px solid #ccc;border-radius:10px";
+    row.appendChild(phoneInput);
+    const save = document.createElement("button");
+    save.textContent = "احفظ الرقم";
+    save.onclick = async () => {
+      const res = await fetch(ATTEND_URL + "/parent-phone", {
+        method: "POST", headers,
+        body: JSON.stringify({ id: s.id, parent_phone: phoneInput.value }),
+      });
+      const out = await res.json();
+      alert(out.ok ? "اتحفظ رقم ولي الأمر ✔" : (out.error || "حصلت مشكلة"));
+    };
+    row.appendChild(save);
+    const send = document.createElement("button");
+    send.textContent = "ابعت واتساب";
+    send.style.background = "#25d366";
+    send.onclick = () => {
+      const raw = phoneInput.value || s.phone || "";
+      const phone = String(raw).replace(/\D/g, "").replace(/^0/, "20");
+      if (!phone) { alert("اكتب رقم ولي الأمر الأول"); return; }
+      const dayName = s.class_date ? days[new Date(s.class_date + "T12:00:00").getDay()] : "";
+      const text =
+        "السلام عليكم، تقرير حصة يوم " + dayName + " عند الأستاذ جمال كامل:\n" +
+        "الطالب: " + s.name + "\n" +
+        (s.status === "present" ? "حضر الحصة ✔" : "غاب عن الحصة ✘") + "\n" +
+        (s.score !== null ? "درجته: " + s.score + "\n" : "") +
+        (s.paid ? "دفع الفلوس ✔" : "لسه ما دفعش الفلوس");
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), "_blank");
+    };
+    row.appendChild(send);
     box.appendChild(row);
   });
 };
