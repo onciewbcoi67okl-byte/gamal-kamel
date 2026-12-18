@@ -219,7 +219,7 @@ async function send() {
   input.value = "";
   add("بيفكر...", false);
   try {
-    const r = await fetch(WORKER_URL, {
+    const r = await fetch(ASSISTANT_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
