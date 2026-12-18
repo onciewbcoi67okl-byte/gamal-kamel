@@ -45,7 +45,7 @@
             </a>
         </div>
         <div>
-            <a href="#your rank">
+            <a href="#ranking">
                 <strong>تصنيف الطالب</strong>
             </a>
         </div>
@@ -230,7 +230,7 @@ fetch(ATTEND_URL + "/public")
   });
 </script> 
 
-       <h3 dir="rtl" style="text-align:center;font-family:sans-serif">ترتيب الطلاب حسب الدرجات</h3>
+       <h3 id="ranking" dir="rtl" style="text-align:center;font-family:sans-serif;scroll-margin-top:90px">ترتيب الطلاب حسب الدرجات</h3>
 <div id="ranking-public" dir="rtl"></div>
 <script>
 fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
