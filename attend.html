@@ -34,6 +34,10 @@
 <button id="load-uploads">اعرض الوسائط</button>
 <div id="uploads-admin"></div>
 
+<h2>تقارير أولياء الأمور</h2>
+<button id="load-reports">اعرض التقارير</button>
+<div id="reports-admin"></div>
+
 <script>
 const ATTEND_URL = "https://gamal-attend.onciewbcoi67okl.workers.dev";
 const adminKey = prompt("اكتب كلمة سر الإدارة");
@@ -143,6 +147,38 @@ document.getElementById("load-uploads").onclick = async () => {
       if (out.ok) row.remove(); else alert(out.error || "حصلت مشكلة في المسح");
     };
     row.appendChild(del);
+    box.appendChild(row);
+  });
+};
+
+document.getElementById("load-reports").onclick = async () => {
+  const box = document.getElementById("reports-admin");
+  box.textContent = "بيتحمل...";
+  const r = await fetch(ATTEND_URL + "/parent-reports", { headers });
+  const data = await r.json();
+  if (!data.reports) { box.textContent = data.error || "حصلت مشكلة"; return; }
+  box.innerHTML = "";
+  data.reports.forEach((s) => {
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:10px 0";
+    const label = document.createElement("span");
+    label.style.flex = "1";
+    label.textContent = s.name + " — حضر " + s.present_count + "، غاب " + s.absent_count +
+      "، دفع " + s.paid_count + " مرة" + (s.last_score !== null ? "، آخر درجة " + s.last_score : "");
+    row.appendChild(label);
+    const phone = String(s.phone || "").replace(/\D/g, "").replace(/^0/, "20");
+    const text =
+      "السلام عليكم، تقرير الطالب " + s.name + " في كورس اللغة الإنجليزية مع الأستاذ جمال كامل:\n" +
+      "الحضور: حضر " + s.present_count + " حصة، وغاب " + s.absent_count + " حصة.\n" +
+      "الدفع: دفع " + s.paid_count + " مرة.\n" +
+      (s.last_score !== null ? "آخر درجة: " + s.last_score + ".\n" : "") +
+      "مواعيد الحصص: الأحد 12:30 والأربعاء 4.";
+    const a = document.createElement("a");
+    a.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+    a.target = "_blank";
+    a.textContent = "ابعت واتساب";
+    a.style.cssText = "background:#25d366;color:#fff;text-decoration:none;font-weight:900;padding:10px 18px;border-radius:999px";
+    row.appendChild(a);
     box.appendChild(row);
   });
 };
