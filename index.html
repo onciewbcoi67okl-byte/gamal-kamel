@@ -29,7 +29,7 @@
             <strong>عن الطالب</strong>
         </a>
     </nav>
-    <button>
+    <button id="theme-btn" title="الوضع الفاتح والداكن">
         <img src="sun2.png" width="30px" alt="تغير الوضع من الفاتح الي الداكن والعكس"/>
     </button>
     <main>
@@ -287,6 +287,14 @@ async function send() {
 }
 document.getElementById("astro-chat-send").onclick = send;
 input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+</script>
+<script>
+const themeBtn = document.getElementById("theme-btn");
+if (localStorage.getItem("theme") === "light") document.body.classList.add("light");
+themeBtn.onclick = () => {
+  document.body.classList.toggle("light");
+  localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
+};
 </script>
 </body>
 </html> 

@@ -7,15 +7,15 @@
    <link rel="stylesheet" href="style.css"> */
 
 :root {
-  --bg: #10151d;          /* خلفية غامقة هادية */
-  --bg-soft: #161d28;     /* خلفية الأقسام */
-  --card: #1b2432;        /* الكروت */
-  --card-hover: #212c3d;
+  --bg: #232d3b;          /* خلفية غامقة هادية */
+  --bg-soft: #2a3547;     /* خلفية الأقسام */
+  --card: #303d50;        /* الكروت */
+  --card-hover: #38465c;
   --text: #e8ecf1;        /* النص الأساسي */
   --muted: #9aa7b8;       /* النص الثانوي */
   --accent: #2f8f83;      /* أخضر مزرق هادي، مش فاقع */
   --accent-dark: #256f66;
-  --line: #2a3547;        /* الحدود */
+  --line: #43536b;        /* الحدود */
   --good: #4caf7d;
   --bad: #d1605f;
   --radius: 18px;
@@ -41,7 +41,7 @@ body {
 /* الشريط اللي فوق */
 header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(16, 21, 29, .92);
+  background: rgba(35, 45, 59, .94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   display: flex; align-items: center; gap: 16px;
@@ -219,7 +219,7 @@ button:hover, input[type="submit"]:hover {
 
 /* الفوتر */
 footer {
-  background: #0b0f16; color: var(--muted); text-align: center;
+  background: #1a222f; color: var(--muted); text-align: center;
   padding: 32px 18px; margin-top: 50px;
   border-top: 1px solid var(--line);
 }
@@ -253,3 +253,20 @@ footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
   body > button { width: auto; }
   #astro-chat-btn { width: auto; }
 }
+
+/* الوضع الفاتح: بيشتغل لما الزرار يضيف كلاس light على body */
+body.light {
+  --bg: #eef1f5;
+  --bg-soft: #e2e8f0;
+  --card: #ffffff;
+  --card-hover: #f6f8fb;
+  --text: #1e293b;
+  --muted: #5b6b80;
+  --line: #cbd5e1;
+  --shadow: 0 14px 34px rgba(30, 41, 59, .14);
+}
+body.light header { background: rgba(238, 241, 245, .94); }
+body.light h1, body.light h2, body.light h3,
+body.light article > strong, body.light #attendance-public th { color: #16202e; }
+body.light footer { background: #dbe3ec; }
+body.light #attendance-public tr:nth-child(even) td { background: rgba(30, 41, 59, .03); }
