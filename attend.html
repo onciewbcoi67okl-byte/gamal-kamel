@@ -84,7 +84,7 @@ form.grid{display:grid;gap:12px;max-width:560px}
     <div class="sigil"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></div>
     <h1>غرفة التحكم</h1>
     <p>منطقة خاصة بالمبرمج فقط</p>
-    <select id="login-year" style="width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;margin-bottom:12px"><option>أولى بكالوريا</option><option selected>تانية بكالوريا</option></select>
+    <select id="login-year" style="width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;margin-bottom:12px"><option>أولى بكالوريا</option><option selected>تانية بكالوريا</option><option>تانية ثانوي عام</option></select>
     <input type="password" id="login-key" placeholder="كلمة سر الإدارة" autocomplete="current-password" required>
     <div id="login-msg"></div>
     <button style="width:100%">ادخل</button>
@@ -347,7 +347,7 @@ document.getElementById("load-uploads").onclick = async () => {
   const data = await r.json();
   if (!data.uploads || !data.uploads.length) { box.textContent = "مفيش وسائط مرفوعة"; return; }
   box.innerHTML = "";
-  data.uploads.filter(u=>sessionStorage.getItem("adminYear")==="أولى بكالوريا"?(u.title||"").includes("[أولى]"):!(u.title||"").includes("[أولى]")).forEach((u) => {
+  data.uploads.filter(u=>(sessionStorage.getItem("adminYear")==="أولى بكالوريا"?(u.title||"").includes("[أولى]"):sessionStorage.getItem("adminYear")==="تانية ثانوي عام"?(u.title||"").includes("[عام]"):!(u.title||"").includes("[أولى]")&&!(u.title||"").includes("[عام]"))).forEach((u) => {
     const row = document.createElement("div");
     row.style.cssText = "display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:10px 0";
     if (u.type.startsWith("image/")) {
