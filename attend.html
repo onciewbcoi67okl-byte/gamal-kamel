@@ -127,6 +127,7 @@ form.grid{display:grid;gap:12px;max-width:560px}
       <button id="export-summary">نزل ملخص CSV</button>
       <button id="print-page">اطبع الصفحة</button>
       <button id="recheck">عيد فحص الأنظمة</button>
+      <button id="send-notify">ابعت إشعار لكل الطلاب</button>
     </div>
     <h3>نسبة الحضور لكل طالب</h3>
     <div id="attendance-bars"><p style="color:var(--muted)">بيتحسب...</p></div>
@@ -622,6 +623,14 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
     if(targets[e.key])document.querySelector(targets[e.key]).scrollIntoView({behavior:"smooth"});
   });
 })();
+</script>
+<script>
+document.getElementById("send-notify").onclick=async()=>{
+  const r=await fetch(ATTEND_URL+"/notify",{method:"POST",headers});
+  const d=await r.json().catch(()=>({}));
+  toast(d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):"الإشعارات لسه مش متركبة في السيرفر");
+  if(window.roomLog)roomLog("notify sent: "+(d.sent||0));
+};
 </script>
 </body>
 </html>
