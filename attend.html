@@ -330,7 +330,7 @@ document.getElementById("save").onclick = async () => {
 };
 
 document.getElementById("load-summary").onclick = async () => {
-  const r = await fetch(ATTEND_URL + "/summary", { headers });
+  const r = await fetch(ATTEND_URL + "/summary?grade=" + encodeURIComponent(sessionStorage.getItem("adminYear")||"تانية بكالوريا"), { headers });
   const data = await r.json();
   if (!data.summary) return;
   let html = "<table><tr><th>الطالب</th><th>حضر</th><th>غاب</th><th>دفع كام مرة</th></tr>";
@@ -347,7 +347,7 @@ document.getElementById("load-uploads").onclick = async () => {
   const data = await r.json();
   if (!data.uploads || !data.uploads.length) { box.textContent = "مفيش وسائط مرفوعة"; return; }
   box.innerHTML = "";
-  data.uploads.forEach((u) => {
+  data.uploads.filter(u=>sessionStorage.getItem("adminYear")==="أولى بكالوريا"?(u.title||"").includes("[أولى]"):!(u.title||"").includes("[أولى]")).forEach((u) => {
     const row = document.createElement("div");
     row.style.cssText = "display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:10px 0";
     if (u.type.startsWith("image/")) {
@@ -378,7 +378,7 @@ document.getElementById("load-uploads").onclick = async () => {
 document.getElementById("load-reports").onclick = async () => {
   const box = document.getElementById("reports-admin");
   box.textContent = "بيتحمل...";
-  const r = await fetch(ATTEND_URL + "/parent-reports", { headers });
+  const r = await fetch(ATTEND_URL + "/parent-reports?grade=" + encodeURIComponent(sessionStorage.getItem("adminYear")||"تانية بكالوريا"), { headers });
   const data = await r.json();
   if (!data.reports) { box.textContent = data.error || "حصلت مشكلة"; return; }
   lastReports = data.reports;
@@ -436,7 +436,7 @@ let lastReports = [];
 const _origLoadReports = document.getElementById("load-reports").onclick;
 document.getElementById("send-all-reports").onclick = async () => {
   if (!lastReports.length) {
-    const r = await fetch(ATTEND_URL + "/parent-reports", { headers });
+    const r = await fetch(ATTEND_URL + "/parent-reports?grade=" + encodeURIComponent(sessionStorage.getItem("adminYear")||"تانية بكالوريا"), { headers });
     const data = await r.json();
     lastReports = data.reports || [];
   }
@@ -464,7 +464,7 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
   const file = f.file.files[0];
   if (!file) return;
   msg.textContent = "بتتأكد من كلمة السر وبترفع...";
-  const check = await fetch(ATTEND_URL + "/parent-reports", { headers });
+  const check = await fetch(ATTEND_URL + "/parent-reports?grade=" + encodeURIComponent(sessionStorage.getItem("adminYear")||"تانية بكالوريا"), { headers });
   if (!check.ok) { msg.textContent = "كلمة سر الإدارة غلط"; return; }
   const data = await new Promise((resolve) => {
     const img = new Image();
