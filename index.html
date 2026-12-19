@@ -271,10 +271,13 @@ fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
     const box = document.getElementById("ranking-public");
     if (!data.ranking || !data.ranking.length) { box.textContent = "لسه مفيش درجات"; return; }
     const laurel = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-1.5-7-5-7.5-10C7 11.5 9 13 10 15M12 21c4-1.5 7-5 7.5-10C17 11.5 15 13 14 15M12 21V9"/><circle cx="12" cy="6" r="2.4"/></svg>';
+    const topFull = Math.max(...data.ranking.map(x => x.full_marks || (x.score === 20 ? 1 : 0)));
+    const topCount = data.ranking.filter(x => (x.full_marks || (x.score === 20 ? 1 : 0)) === topFull && x.score === 20).length;
+    const uniqueTop = topCount === 1;
     const titleFor = (s, i, full) => {
-      if (i === 0 && full >= 3) return { name: "سيد المجموعة", tier: "tier-master" };
+      if (uniqueTop && i === 0 && full >= 3) return { name: "سيد المجموعة", tier: "tier-master" };
       if (full >= 5) return { name: "عقل العرب", tier: "tier-arab" };
-      if (s.score === 20 && i === 0) return { name: "عبقرينو", tier: "tier-genius" };
+      if (uniqueTop && s.score === 20 && i === 0) return { name: "عبقرينو", tier: "tier-genius" };
       if (full >= 1) return { name: "صائد النجاح", tier: "tier-hunter" };
       return { name: "في طريق النجاح", tier: "tier-start" };
     };
