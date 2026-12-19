@@ -152,7 +152,7 @@ fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
   .then((r) => r.json())
   .then((data) => {
     const list = document.getElementById("students-list");
-    data.students.forEach((s) => {
+    data.students.filter(s=>s.grade==="أولى بكالوريا").forEach((s) => {
       const li = document.createElement("li");
       li.style.cssText = "display:flex;align-items:center;gap:10px;padding:6px 0";
       if (s.photo) {
