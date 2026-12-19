@@ -558,3 +558,19 @@ body.light .tier-arab { color: #6a4fc0; }
 body.light .master-name { color: #1f2a37; }
 .master-stats { color: var(--muted); font-weight: 700; margin-top: 6px; }
 .master-empty p { margin: 12px 0 0; }
+
+/* تسهيل تجربة المستخدم */
+.countdown { font-weight: 900; color: var(--accent); }
+.student-search {
+  display: block; width: min(520px, 100%); margin: 14px auto;
+  padding: 13px 16px; border-radius: 999px; font: inherit;
+  color: var(--text); background: var(--bg-soft); border: 1px solid var(--line);
+}
+.student-search:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+#back-top {
+  position: fixed; bottom: 18px; inset-inline-end: 16px; z-index: 9998;
+  width: 48px; height: 48px; padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: .25s;
+}
+#back-top.show { opacity: 1; pointer-events: auto; }

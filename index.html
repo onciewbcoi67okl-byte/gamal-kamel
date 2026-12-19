@@ -258,6 +258,7 @@ fetch(ATTEND_URL + "/public")
   <h3>مواعيد الحصص</h3>
   <p><strong>الأحد:</strong> الساعة 12:30</p>
   <p><strong>الأربعاء:</strong> الساعة 4</p>
+  <p id="next-class-countdown" class="countdown"></p>
   <p>أي تغيير في المواعيد هيتبعت في مجموعة الواتساب.</p>
   <a class="whatsapp-btn" href="https://chat.whatsapp.com/D38FIKIYAaD7PCo7OZUtHB" target="_blank" rel="noopener">انضم لمجموعة الواتساب</a>
 </div>
@@ -561,6 +562,38 @@ document.querySelectorAll(".subscribe-btn").forEach((btn) => {
     } catch { alert("مش قادر أوصل للسيرفر دلوقتي"); }
   };
 });
+</script>
+<button id="back-top" aria-label="ارجع لفوق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  const cd=document.getElementById("next-class-countdown");
+  function nextClass(){
+    const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"}));
+    const slots=[{d:0,h:12,m:30,label:"الأحد 12:30"},{d:3,h:16,m:0,label:"الأربعاء 4"}];
+    let best=null;
+    for(let add=0;add<8;add++){
+      const t=new Date(now); t.setDate(now.getDate()+add);
+      for(const s of slots){ if(t.getDay()===s.d){ const c=new Date(t); c.setHours(s.h,s.m,0,0); if(c>now && (!best||c<best.when)) best={when:c,label:s.label}; } }
+    }
+    return best;
+  }
+  function tick(){
+    if(!cd) return;
+    const n=nextClass(); if(!n) return;
+    const diff=n.when-new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"}));
+    const d=Math.floor(diff/864e5), hh=Math.floor(diff/36e5)%24, mm=Math.floor(diff/6e4)%60;
+    cd.textContent="الحصة الجاية: "+n.label+" · فاضل "+(d?d+" يوم و":"")+hh+" ساعة و"+mm+" دقيقة";
+  }
+  tick(); setInterval(tick,60000);
+  const search=document.getElementById("student-search");
+  if(search) search.addEventListener("input",()=>{
+    const q=search.value.trim();
+    document.querySelectorAll("#students-list li").forEach(li=>{ li.style.display=li.textContent.includes(q)?"":"none"; });
+  });
+  const top=document.getElementById("back-top");
+  addEventListener("scroll",()=>{ top.classList.toggle("show",scrollY>600); });
+  top.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+})();
 </script>
 </body>
 </html> 
