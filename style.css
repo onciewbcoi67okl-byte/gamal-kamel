@@ -510,3 +510,23 @@ button, nav a, #astro-chat-chips button { min-height: 44px; }
   .schedule-card { padding: 20px 14px; }
   .schedule-card p { font-size: 16px; }
 }
+
+/* شارات ألقاب أكاديمية مميزة */
+.title-badge {
+  gap: 6px; align-items: center;
+  letter-spacing: .2px;
+}
+.title-badge svg { flex: none; }
+.tier-start { border-color: var(--line); color: var(--muted); background: transparent; }
+.tier-hunter { border-color: #4caf7d; color: #7fd6a8; background: rgba(76,175,125,.12); }
+.tier-genius { border-color: #5b8def; color: #a9c6ff; background: rgba(91,141,239,.14); }
+.tier-arab { border-color: #9b7ede; color: #cdbcf5; background: rgba(155,126,222,.15); }
+.tier-master {
+  border: 1px solid #2f8f83; color: #ffffff;
+  background: linear-gradient(135deg, #256f66, #2f8f83 55%, #1d4e4a);
+  box-shadow: 0 6px 18px rgba(47,143,131,.35);
+  padding: 5px 14px; font-size: 14px;
+}
+body.light .tier-hunter { color: #1e7a4c; }
+body.light .tier-genius { color: #2f5fc0; }
+body.light .tier-arab { color: #6a4fc0; }

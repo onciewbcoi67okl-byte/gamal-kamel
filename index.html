@@ -8,7 +8,7 @@
         موقع استاذ جمال  
     </title>
     <link rel="icon"  href="gamal2.png" />
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>      
 <body id="top">
     <header>
@@ -270,19 +270,21 @@ fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
   .then((data) => {
     const box = document.getElementById("ranking-public");
     if (!data.ranking || !data.ranking.length) { box.textContent = "لسه مفيش درجات"; return; }
-    const titleFor = (n) =>
-      n >= 10 ? "أسطورة الكلمات" :
-      n >= 7 ? "ملك التسميع" :
-      n >= 5 ? "وحش الكلمات" :
-      n >= 3 ? "نجم التسميع" :
-      n >= 2 ? "صاحب العشرينات" :
-      n >= 1 ? "قناص العشرين" : "لسه بيجمع ألقاب";
+    const laurel = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-1.5-7-5-7.5-10C7 11.5 9 13 10 15M12 21c4-1.5 7-5 7.5-10C17 11.5 15 13 14 15M12 21V9"/><circle cx="12" cy="6" r="2.4"/></svg>';
+    const titleFor = (s, i, full) => {
+      if (i === 0 && full >= 3) return { name: "سيد المجموعة", tier: "tier-master" };
+      if (full >= 5) return { name: "عقل العرب", tier: "tier-arab" };
+      if (s.score === 20 && i === 0) return { name: "عبقرينو", tier: "tier-genius" };
+      if (full >= 1) return { name: "صائد النجاح", tier: "tier-hunter" };
+      return { name: "في طريق النجاح", tier: "tier-start" };
+    };
     let html = "<table><tr><th>الترتيب</th><th>الطالب</th><th>الدرجة</th><th>اللقب</th></tr>";
     data.ranking.forEach((s, i) => {
       const medal = '<span class="rank rank-' + (i + 1) + '">' + (i + 1) + "</span>";
       const full = s.full_marks || (s.score === 20 ? 1 : 0);
+      const t = titleFor(s, i, full);
       html += "<tr><td>" + medal + "</td><td>" + s.student_name + "</td><td>" + s.score +
-        "</td><td><span class=\"title-badge\">" + titleFor(full) + (full ? " ×" + full : "") + "</span></td></tr>";
+        "</td><td><span class=\"title-badge " + t.tier + "\">" + laurel + t.name + (full ? " ×" + full : "") + "</span></td></tr>";
     });
     box.innerHTML = html + "</table>";
   })
