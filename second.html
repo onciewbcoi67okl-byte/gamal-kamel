@@ -289,7 +289,7 @@ async function loadUploads() {
     const data = await r.json();
     if (!data.uploads || !data.uploads.length) { box.textContent = "لسه مفيش وسائط مرفوعة"; return; }
     box.innerHTML = "";
-    data.uploads.filter(u=>!(u.title||"").startsWith("شهادة:")).forEach((u) => {
+    data.uploads.filter(u=>!(u.title||"").startsWith("شهادة:")&&!(u.title||"").includes("[أولى]")).forEach((u) => {
       const card = document.createElement("div");
       card.className = "upload-card";
       const ext = u.type === "application/pdf" ? "pdf" : "jpg";
@@ -322,7 +322,7 @@ async function loadCerts() {
   try {
     const r = await fetch(UPLOAD_URL + "/uploads");
     const data = await r.json();
-    const certs = (data.uploads || []).filter(u => (u.title || "").startsWith("شهادة:"));
+    const certs = (data.uploads || []).filter(u => (u.title || "").startsWith("شهادة:") && !(u.title || "").includes("[أولى]"));
     if (!certs.length) { box.innerHTML = '<p style="text-align:center">لسه مفيش شهايد معروضة، أول شهادة هتتعلق هنا</p>'; return; }
     box.innerHTML = "";
     certs.forEach(u => {
@@ -371,7 +371,7 @@ document.getElementById("upload-form").addEventListener("submit", async (e) => {
   try {
     const r = await fetch(UPLOAD_URL + "/upload", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: f.name.value, title: f.title.value, type: file.type, data }),
+      body: JSON.stringify({ name: f.name.value, title: "[تانية] " + f.title.value, type: file.type, data }),
     });
     const res = await r.json();
     msg.textContent = res.ok ? "اترفع بنجاح" : (res.error || "حصلت مشكلة");
