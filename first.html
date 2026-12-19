@@ -461,7 +461,7 @@ async function send(forced) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         message,
-        title: document.title,
+        title: document.title, year: "أولى بكالوريا",
         page: document.body.innerText.slice(0, 6000),
         student: await studentContext(),
         history,
