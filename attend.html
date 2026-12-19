@@ -1,56 +1,188 @@
-<!-- صفحة إدارة الحضور: اعمل ملف attend.html والصق الكود ده فيه.
-     غيّر ATTEND_URL لعنوان سيرفر الحضور.
-     الصفحة محمية بكلمة سر الإدارة اللي هتكتبها أول ما تفتح. -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إدارة الحضور والغياب</title>
+<title>غرفة تحكم عرفان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  body { font-family: sans-serif; max-width: 640px; margin: 20px auto; padding: 0 14px; }
-  button { background: #2563eb; color: #fff; border: 0; padding: 12px 20px; border-radius: 10px; cursor: pointer; font-size: 15px; }
-  input, select { padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-  td, th { border-bottom: 1px solid #eee; padding: 8px; text-align: right; }
+:root{--bg:#070b10;--panel:#0e151d;--panel2:#121d28;--line:#1e2d3d;--text:#e8f0f2;--muted:#8fa6b3;--accent:#2f8f83;--accent2:#57c7b4;--danger:#e0655f;--gold:#c9a86a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(47,143,131,.22),transparent 60%),radial-gradient(700px 420px at 0 110%,rgba(47,143,131,.12),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(87,199,180,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(87,199,180,.045) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.mono{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:embed}
+#login{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,12,.88);backdrop-filter:blur(10px)}
+.login-card{width:min(430px,100%);background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:38px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.login-card .sigil{width:74px;height:74px;margin:0 auto 16px;border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent2);box-shadow:0 0 34px rgba(47,143,131,.35)}
+.login-card h1{font-family:Amiri,serif;font-size:38px;margin:0 0 6px}
+.login-card p{color:var(--muted);margin:0 0 22px}
+.login-card input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#0a1119;color:var(--text);font:inherit;text-align:center;letter-spacing:2px}
+.login-card input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+#login-msg{min-height:24px;color:var(--danger);font-weight:700;margin-top:12px}
+#welcome{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:radial-gradient(700px 420px at 50% 40%,rgba(47,143,131,.28),transparent 65%),#05090e;text-align:center}
+#welcome.show{display:flex;animation:welcomeFade 2.6s ease forwards}
+#welcome .hello{font-family:Amiri,serif;font-size:clamp(52px,11vw,96px);line-height:1.25;background:linear-gradient(120deg,#fff,var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s ease}
+#welcome .sub{color:var(--muted);font-size:18px;margin-top:8px}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes welcomeFade{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,16,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1080px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:Amiri,serif;font-size:27px}.brand span{color:var(--accent2)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid transparent}
+nav a:hover{color:#fff;border-color:var(--line);background:var(--panel)}
+#logout{background:transparent;border:1px solid var(--line);color:var(--muted)}
+main{position:relative;max-width:1080px;margin:auto;padding:26px 18px 70px}
+.hero{padding:30px 6px 8px}.hero h2{font-family:Amiri,serif;font-size:clamp(34px,6vw,52px);margin:0}.hero p{color:var(--muted);max-width:640px;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px}
+.stat b{font-size:34px;display:block;color:var(--accent2)}.stat span{color:var(--muted);font-weight:700}
+section.panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:26px;margin:20px 0;box-shadow:0 18px 44px rgba(0,0,0,.30);scroll-margin-top:92px}
+section.panel h2{margin:0 0 8px;font-size:26px}section.panel>p{color:var(--muted);line-height:1.9}
+button{background:linear-gradient(135deg,var(--accent),#256f66);color:#fff;border:0;padding:12px 20px;border-radius:13px;cursor:pointer;font:inherit;font-weight:900;min-height:46px}
+button:hover{filter:brightness(1.12)}button:active{transform:scale(.98)}
+input,select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0a1119;color:var(--text);font:inherit;max-width:100%}
+input:focus,select:focus{outline:2px solid var(--accent)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:middle}
+th{color:var(--accent2)}
+#msg,#cert-msg{font-weight:800;color:var(--accent2);min-height:24px}
+form.grid{display:grid;gap:12px;max-width:560px}
+#toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:var(--panel2);border:1px solid var(--accent);color:#fff;padding:13px 22px;border-radius:999px;font-weight:900;transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#toast.show{transform:translate(50%,0)}
+@media(max-width:640px){section.panel{padding:19px}table{font-size:13px}td,th{padding:8px 4px}nav{margin-inline-start:0}}
 </style>
 </head>
 <body>
-<h2>الحضور والغياب بالصورة</h2>
-<p>ارفع صورة ورقة الحضور، والذكاء الاصطناعي هيقراها ويوزعها على الطلاب، وانت تراجع وتأكد.</p>
-<label>تاريخ الحصة <input type="date" id="date"></label>
-<br><br>
-<input type="file" id="sheet" accept="image/*">
-<button id="extract">اقرأ الصورة</button>
-<p id="msg"></p>
-<div id="review"></div>
-<button id="save" style="display:none">تأكيد وحفظ الحضور</button>
+<div id="login">
+  <form class="login-card" id="login-form">
+    <div class="sigil"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></div>
+    <h1>غرفة التحكم</h1>
+    <p>منطقة خاصة بالمبرمج فقط</p>
+    <input type="password" id="login-key" placeholder="كلمة سر الإدارة" autocomplete="current-password" required>
+    <div id="login-msg"></div>
+    <button style="width:100%">ادخل</button>
+    <p class="mono" style="margin-top:18px;font-size:12px">IRFAN · CONTROL ROOM</p>
+  </form>
+</div>
+<div id="welcome"><div><div class="hello">أهلاً عرفان</div><div class="sub">غرفة التحكم جاهزة، كل الأنظمة شغالة</div></div></div>
 
-<h2>ملخص الطلاب</h2>
-<button id="load-summary">اعرض الملخص</button>
-<div id="summary"></div>
+<header><div class="header-in">
+  <div class="brand">غرفة تحكم <span>عرفان</span></div>
+  <nav>
+    <a href="#attendance-panel">الحضور</a><a href="#summary-panel">الملخص</a>
+    <a href="#uploads-panel">الوسائط</a><a href="#cert-panel">حائط الشرف</a>
+    <a href="#reports-panel">التقارير</a>
+    <a href="https://gamal-kamel.onciewbcoi67okl.workers.dev" target="_blank" rel="noopener">الموقع</a>
+    <button id="logout">خروج</button>
+  </nav>
+</div></header>
 
-<h2>وسائط الطلاب</h2>
-<button id="load-uploads">اعرض الوسائط</button>
-<div id="uploads-admin"></div>
+<main>
+  <div class="hero">
+    <h2>أهلاً عرفان</h2>
+    <p>من هنا بتدير الحضور والدرجات والوسائط والشهايد وتقارير أولياء الأمور. كل حاجة في مكان واحد، وبكلمة سرك بس.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stat-students">—</b><span>طالب في السجل</span></div>
+    <div class="stat"><b id="stat-present">—</b><span>حضور مسجل</span></div>
+    <div class="stat"><b id="stat-absent">—</b><span>غياب مسجل</span></div>
+    <div class="stat"><b id="stat-paid">—</b><span>دفع مسجل</span></div>
+  </div>
 
-<h2>حائط الشرف: شهايد الطلاب</h2>
-<form id="cert-form">
-  <input name="name" required placeholder="اسم الطالب صاحب الشهادة">
-  <input name="title" placeholder="الشهادة عن إيه؟">
-  <input type="file" name="file" required accept="image/*">
-  <button>ارفع صورة الشهادة</button>
-  <p id="cert-msg"></p>
-</form>
+  <section class="panel" id="attendance-panel">
+    <h2>الحضور والغياب بالصورة</h2>
+    <p>ارفع صورة ورقة الحضور، والذكاء الاصطناعي هيقراها ويوزعها على الطلاب، وانت تراجع وتأكد قبل الحفظ.</p>
+    <div class="row">
+      <label>تاريخ الحصة <input type="date" id="date"></label>
+      <input type="file" id="sheet" accept="image/*">
+      <button id="extract">اقرأ الصورة</button>
+    </div>
+    <p id="msg"></p>
+    <div id="review"></div>
+    <button id="save" style="display:none">تأكيد وحفظ الحضور</button>
+  </section>
 
-<h2>تقارير أولياء الأمور</h2>
-<button id="load-reports">اعرض التقارير</button>
-<button id="send-all-reports" style="background:#25d366">ابعت كل التقارير مرة واحدة</button>
-<div id="reports-admin"></div>
+  <section class="panel" id="summary-panel">
+    <h2>ملخص الطلاب</h2>
+    <p>حضور وغياب ودفع كل طالب في جدول واحد.</p>
+    <button id="load-summary">اعرض الملخص</button>
+    <div id="summary"></div>
+  </section>
+
+  <section class="panel" id="uploads-panel">
+    <h2>وسائط الطلاب</h2>
+    <p>كل اللي الطلاب رفعوه، واحذف اللي مش مهم.</p>
+    <button id="load-uploads">اعرض الوسائط</button>
+    <div id="uploads-admin"></div>
+  </section>
+
+  <section class="panel" id="cert-panel">
+    <h2>حائط الشرف: شهايد الطلاب</h2>
+    <p>ارفع صورة شهادة طالب وتتعلق في حائط الشرف على الموقع.</p>
+    <form id="cert-form" class="grid">
+      <input name="name" required placeholder="اسم الطالب صاحب الشهادة">
+      <input name="title" placeholder="الشهادة عن إيه؟">
+      <input type="file" name="file" required accept="image/*">
+      <button>ارفع صورة الشهادة</button>
+      <p id="cert-msg"></p>
+    </form>
+  </section>
+
+  <section class="panel" id="reports-panel">
+    <h2>تقارير أولياء الأمور</h2>
+    <p>آخر حصة لكل طالب، ورسالة واتساب جاهزة لولي أمره.</p>
+    <div class="row">
+      <button id="load-reports">اعرض التقارير</button>
+      <button id="send-all-reports" style="background:linear-gradient(135deg,#25d366,#128c4b)">ابعت كل التقارير مرة واحدة</button>
+    </div>
+    <div id="reports-admin"></div>
+  </section>
+</main>
+<div id="toast"></div>
 
 <script>
+const ATTEND_CHECK = "https://gamal-attend.onciewbcoi67okl.workers.dev";
+const loginBox = document.getElementById("login");
+if (sessionStorage.getItem("adminKey")) loginBox.style.display = "none";
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const key = document.getElementById("login-key").value;
+  const msg = document.getElementById("login-msg");
+  msg.textContent = "بيتأكد...";
+  try {
+    const r = await fetch(ATTEND_CHECK + "/parent-reports", { headers: { "X-Admin-Key": key } });
+    if (!r.ok) { msg.textContent = "كلمة السر غلط، حاول تاني"; return; }
+    sessionStorage.setItem("adminKey", key);
+    sessionStorage.setItem("justLoggedIn", "1");
+    location.reload();
+  } catch { msg.textContent = "مش قادر يوصل للسيرفر دلوقتي"; }
+});
+if (sessionStorage.getItem("justLoggedIn")) {
+  sessionStorage.removeItem("justLoggedIn");
+  const w = document.getElementById("welcome");
+  w.classList.add("show");
+  setTimeout(() => w.remove(), 2700);
+}
+document.getElementById("logout").onclick = () => { sessionStorage.removeItem("adminKey"); location.reload(); };
+window.toast = (text) => {
+  const t = document.getElementById("toast");
+  t.textContent = text; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+};
+fetch(ATTEND_CHECK + "/public").then(r => r.json()).then(d => {
+  const s = d.summary || [];
+  document.getElementById("stat-students").textContent = s.length;
+  document.getElementById("stat-present").textContent = s.reduce((a,x)=>a+(x.present_count||0),0);
+  document.getElementById("stat-absent").textContent = s.reduce((a,x)=>a+(x.absent_count||0),0);
+  document.getElementById("stat-paid").textContent = s.reduce((a,x)=>a+(x.paid_count||0),0);
+}).catch(()=>{});
+</script>
+<script>
 const ATTEND_URL = "https://gamal-attend.onciewbcoi67okl.workers.dev";
-const adminKey = prompt("اكتب كلمة سر الإدارة");
+const adminKey = sessionStorage.getItem("adminKey") || "";
 const headers = { "Content-Type": "application/json", "X-Admin-Key": adminKey };
 let currentRows = [];
 let allStudents = [];
@@ -272,5 +404,8 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
   if (res.ok) f.reset();
 });
 </script>
+</body>
+</html>
+
 </body>
 </html>
