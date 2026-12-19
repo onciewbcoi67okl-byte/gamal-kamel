@@ -34,6 +34,15 @@
 <button id="load-uploads">اعرض الوسائط</button>
 <div id="uploads-admin"></div>
 
+<h2>حائط الشرف: شهايد الطلاب</h2>
+<form id="cert-form">
+  <input name="name" required placeholder="اسم الطالب صاحب الشهادة">
+  <input name="title" placeholder="الشهادة عن إيه؟">
+  <input type="file" name="file" required accept="image/*">
+  <button>ارفع صورة الشهادة</button>
+  <p id="cert-msg"></p>
+</form>
+
 <h2>تقارير أولياء الأمور</h2>
 <button id="load-reports">اعرض التقارير</button>
 <button id="send-all-reports" style="background:#25d366">ابعت كل التقارير مرة واحدة</button>
@@ -233,6 +242,35 @@ document.getElementById("send-all-reports").onclick = async () => {
     setTimeout(() => window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), "_blank"), i * 1200);
   });
 };
+</script>
+<script>
+document.getElementById("cert-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById("cert-msg");
+  const file = f.file.files[0];
+  if (!file) return;
+  msg.textContent = "بتتأكد من كلمة السر وبترفع...";
+  const check = await fetch(ATTEND_URL + "/parent-reports", { headers });
+  if (!check.ok) { msg.textContent = "كلمة سر الإدارة غلط"; return; }
+  const data = await new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1400 / img.width);
+      const c = document.createElement("canvas");
+      c.width = img.width * scale; c.height = img.height * scale;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+  const r = await fetch("https://gamal-student.onciewbcoi67okl.workers.dev/upload", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: f.name.value, title: "شهادة: " + (f.title.value || "شهادة تقدير"), type: "image/jpeg", data }),
+  });
+  const res = await r.json();
+  msg.textContent = res.ok ? "اتعلقت على حائط الشرف" : (res.error || "حصلت مشكلة");
+  if (res.ok) f.reset();
+});
 </script>
 </body>
 </html>
