@@ -51,8 +51,8 @@
             </a>
         </div>
         <div>
-            <a href="#uploads-section">
-                <strong>وسائط الطلاب</strong>
+            <a href="#certificates">
+                <strong>حائط الشرف</strong>
             </a>
         </div>
         <div>
@@ -315,6 +315,19 @@ fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
 </script>
     </section>
 
+    <section id="certificates">
+      <h3>حائط الشرف</h3>
+      <p style="text-align:center">طلابنا اللي أخدوا شهايد تقدير، فخورين بيهم</p>
+      <form id="cert-form">
+        <input name="name" required placeholder="اسم الطالب صاحب الشهادة">
+        <input name="title" placeholder="الشهادة عن إيه؟ مثال: تفوق في التسميع">
+        <input type="file" name="file" required accept="image/*">
+        <button>ارفع صورة الشهادة</button>
+        <p id="cert-msg"></p>
+      </form>
+      <div id="cert-gallery"></div>
+    </section>
+
     <section id="uploads-section">
       <h3>وسائط الطلاب</h3>
       <p style="text-align:center">صور السبورة، فويس التسميع، وملفات PDF من الطلاب</p>
@@ -364,6 +377,60 @@ async function loadUploads() {
   } catch { box.textContent = "مش قادر أعرض الوسائط دلوقتي"; }
 }
 loadUploads();
+<script>
+async function loadCerts() {
+  const box = document.getElementById("cert-gallery");
+  try {
+    const r = await fetch(UPLOAD_URL + "/uploads");
+    const data = await r.json();
+    const certs = (data.uploads || []).filter(u => (u.title || "").startsWith("شهادة:"));
+    if (!certs.length) { box.innerHTML = '<p style="text-align:center">لسه مفيش شهايد معروضة، أول شهادة هتتعلق هنا</p>'; return; }
+    box.innerHTML = "";
+    certs.forEach(u => {
+      const card = document.createElement("figure");
+      card.className = "cert-card";
+      const img = document.createElement("img");
+      img.src = u.data; img.alt = "شهادة تقدير " + u.student_name; img.loading = "lazy";
+      img.onclick = () => window.open(u.data, "_blank");
+      const cap = document.createElement("figcaption");
+      cap.innerHTML = "<strong></strong><span></span>";
+      cap.querySelector("strong").textContent = u.student_name;
+      cap.querySelector("span").textContent = u.title.replace("شهادة:", "").trim();
+      card.append(img, cap);
+      box.appendChild(card);
+    });
+  } catch { box.textContent = "مش قادر أعرض الشهايد دلوقتي"; }
+}
+loadCerts();
+document.getElementById("cert-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById("cert-msg");
+  const file = f.file.files[0];
+  if (!file) return;
+  msg.textContent = "بتترفع...";
+  const data = await new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1400 / img.width);
+      const c = document.createElement("canvas");
+      c.width = img.width * scale; c.height = img.height * scale;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+  try {
+    const r = await fetch(UPLOAD_URL + "/upload", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: f.name.value, title: "شهادة: " + (f.title.value || "شهادة تقدير"), type: "image/jpeg", data }),
+    });
+    const res = await r.json();
+    msg.textContent = res.ok ? "اتعلقت على حائط الشرف" : (res.error || "حصلت مشكلة");
+    if (res.ok) { f.reset(); loadCerts(); }
+  } catch { msg.textContent = "مش قادر أوصل للسيرفر دلوقتي"; }
+});
+</script>
+
 document.getElementById("upload-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target, msg = document.getElementById("upload-msg");
