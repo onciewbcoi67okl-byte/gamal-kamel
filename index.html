@@ -639,7 +639,14 @@ document.querySelectorAll(".subscribe-btn").forEach((btn) => {
 (function(){
   const btn=document.getElementById("notify-btn");
   if(!("serviceWorker" in navigator)||!("PushManager" in window)){btn.style.display="none";return;}
-  if(Notification.permission==="granted")btn.style.display="none";
+  async function subscribe(){
+    const reg=await navigator.serviceWorker.register("/sw.js");
+    const key="BAz_P7uiMedAlm7_M3PM7JtzeBqs6oz2ru8UrjooT67QqJnx7k5khgHQ6mSSuugKgoQylINjRIu1hdVfy6iuCmk";
+    const raw=Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+    const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
+    await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)});
+  }
+  if(Notification.permission==="granted"){btn.style.display="none";subscribe().catch(()=>{});}
   btn.onclick=async()=>{
     try{
       const reg=await navigator.serviceWorker.register("/sw.js");
