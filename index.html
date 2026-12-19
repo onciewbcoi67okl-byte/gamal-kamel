@@ -9,6 +9,8 @@
     </title>
     <link rel="icon"  href="gamal2.png" />
     <link rel="stylesheet" href="style.css?v=6">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f8f83">
 </head>      
 <body id="top">
     <header>
@@ -629,6 +631,27 @@ document.querySelectorAll(".subscribe-btn").forEach((btn) => {
   const top=document.getElementById("back-top");
   addEventListener("scroll",()=>{ top.classList.toggle("show",scrollY>600); });
   top.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+})();
+</script>
+
+<button id="notify-btn" style="position:fixed;bottom:92px;inset-inline-start:16px;z-index:9998;background:var(--accent-dark,#256f66);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.35)">فعّل الإشعارات</button>
+<script>
+(function(){
+  const btn=document.getElementById("notify-btn");
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)){btn.style.display="none";return;}
+  if(Notification.permission==="granted")btn.textContent="الإشعارات مفعلة";
+  btn.onclick=async()=>{
+    try{
+      const reg=await navigator.serviceWorker.register("/sw.js");
+      const perm=await Notification.requestPermission();
+      if(perm!=="granted"){btn.textContent="الإشعارات مرفوضة";return;}
+      const key="BAz_P7uiMedAlm7_M3PM7JtzeBqs6oz2ru8UrjooT67QqJnx7k5khgHQ6mSSuugKgoQylINjRIu1hdVfy6iuCmk";
+      const raw=Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+      const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
+      await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)});
+      btn.textContent="الإشعارات مفعلة";
+    }catch(e){btn.textContent="حصلت مشكلة، حاول تاني";}
+  };
 })();
 </script>
 </body>
