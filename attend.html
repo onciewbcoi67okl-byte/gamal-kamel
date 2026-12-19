@@ -134,6 +134,20 @@ form.grid{display:grid;gap:12px;max-width:560px}
     <div id="terminal"></div>
   </section>
 
+
+  <section class="panel" id="intel-panel">
+    <h2>رادار الغرفة</h2>
+    <p>اللي محتاج انتباهك دلوقتي، من غير ما تدور.</p>
+    <div class="status-grid">
+      <div class="sys"><span class="dot ok"></span><div><b id="next-class-admin">الحصة الجاية</b><span id="next-class-left">بيتحسب...</span></div></div>
+      <div class="sys"><span class="dot ok"></span><div><b id="top-student">أعلى طالب</b><span id="top-student-sub">بيتحسب...</span></div></div>
+      <div class="sys"><span class="dot" id="alert-dot"></span><div><b id="alert-title">التنبيهات</b><span id="alert-sub">بيتفحص...</span></div></div>
+    </div>
+    <div id="alerts-list"></div>
+    <h3>اختصارات المتحكم</h3>
+    <p><span class="kbd">Ctrl K</span> الأوامر السريعة · <span class="kbd">1</span> الحضور · <span class="kbd">2</span> الملخص · <span class="kbd">3</span> الوسائط · <span class="kbd">4</span> الشهايد · <span class="kbd">5</span> التقارير · <span class="kbd">Esc</span> إغلاق</p>
+  </section>
+
   <section class="panel" id="attendance-panel">
     <h2>الحضور والغياب بالصورة</h2>
     <p>ارفع صورة ورقة الحضور، والذكاء الاصطناعي هيقراها ويوزعها على الطلاب، وانت تراجع وتأكد قبل الحفظ.</p>
@@ -561,6 +575,52 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
     });
   });
   roomLog("search filters and clock ready");
+})();
+</script>
+
+<script>
+(function(){
+  function nextClass(){
+    const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"}));
+    const slots=[{d:0,h:12,m:30,label:"الأحد 12:30"},{d:3,h:16,m:0,label:"الأربعاء 4"}];
+    let best=null;
+    for(let add=0;add<8;add++){const t=new Date(now);t.setDate(now.getDate()+add);
+      for(const s of slots)if(t.getDay()===s.d){const c=new Date(t);c.setHours(s.h,s.m,0,0);if(c>now&&(!best||c<best.when))best={when:c,label:s.label};}}
+    return best;
+  }
+  const n=nextClass();
+  if(n){
+    document.getElementById("next-class-admin").textContent="الحصة الجاية: "+n.label;
+    const diff=n.when-new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"}));
+    const d=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60;
+    document.getElementById("next-class-left").textContent="فاضل "+(d?d+" يوم و":"")+hh+" ساعة و"+mm+" دقيقة";
+  }
+  Promise.all([
+    fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking").then(r=>r.json()).catch(()=>({})),
+    fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/public").then(r=>r.json()).catch(()=>({}))
+  ]).then(([rank,pub])=>{
+    const r=(rank.ranking||[])[0];
+    if(r){
+      document.getElementById("top-student").textContent="أعلى طالب: "+r.student_name;
+      document.getElementById("top-student-sub").textContent="درجة "+r.score+" من 20 · عشرينات ×"+(r.full_marks||0);
+    }
+    const alerts=[];
+    (pub.summary||[]).forEach(s=>{
+      if((s.absent_count||0)>0)alerts.push(s.student_name+" غاب "+s.absent_count+" مرة");
+      if((s.present_count||0)>(s.paid_count||0))alerts.push(s.student_name+" حضر ولسه ما دفعش");
+    });
+    const dot=document.getElementById("alert-dot");
+    document.getElementById("alert-title").textContent=alerts.length?"فيه "+alerts.length+" تنبيه":"مفيش تنبيهات";
+    document.getElementById("alert-sub").textContent=alerts.length?"راجعهم تحت":"كل حاجة تمام";
+    dot.className="dot "+(alerts.length?"bad":"ok");
+    document.getElementById("alerts-list").innerHTML=alerts.map(a=>'<div class="sys" style="margin:8px 0"><span class="dot bad"></span><div><b>'+a+'</b></div></div>').join("");
+    if(window.roomLog)roomLog("radar: "+alerts.length+" alerts");
+  });
+  const targets={"1":"#attendance-panel","2":"#summary-panel","3":"#uploads-panel","4":"#cert-panel","5":"#reports-panel"};
+  addEventListener("keydown",e=>{
+    if(e.target.matches("input,textarea,select"))return;
+    if(targets[e.key])document.querySelector(targets[e.key]).scrollIntoView({behavior:"smooth"});
+  });
 })();
 </script>
 </body>
