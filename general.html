@@ -196,7 +196,7 @@ fetch(ATTEND_URL + "/public?grade=تانية ثانوي عام")
 <div class="schedule-card" id="schedule" style="scroll-margin-top:90px">
   <h3>مواعيد الحصص</h3>
   <p><strong>مواعيد تانية ثانوي عام هتتحدد قريب</strong></p>
-  <p id="next-class-countdown" class="countdown"></p>
+  
   <p>أي تغيير في المواعيد هيتبعت في مجموعة الواتساب.</p>
   <a class="whatsapp-btn" href="https://chat.whatsapp.com/D38FIKIYAaD7PCo7OZUtHB" target="_blank" rel="noopener">انضم لمجموعة الواتساب</a>
 </div>
@@ -312,7 +312,7 @@ async function loadCerts() {
   try {
     const r = await fetch(UPLOAD_URL + "/uploads");
     const data = await r.json();
-    const certs = (data.uploads || []).filter(u => (u.title || "").startsWith("شهادة:") && !(u.title || "").includes("[أولى]"));
+    const certs = (data.uploads || []).filter(u => (u.title || "").startsWith("شهادة:") && (u.title || "").includes("[عام]"));
     if (!certs.length) { box.innerHTML = '<p style="text-align:center">لسه مفيش شهايد معروضة، أول شهادة هتتعلق هنا</p>'; return; }
     box.innerHTML = "";
     certs.forEach(u => {
