@@ -622,7 +622,7 @@ document.querySelectorAll(".subscribe-btn").forEach((btn) => {
   <button data-page="honor">الشرف والوسائط</button>
 </nav>
 <style>
-#page-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9997;display:flex;gap:4px;justify-content:center;padding:5px;background:rgba(255,255,255,.82);border:1px solid rgba(215,226,222,.8);border-radius:999px;box-shadow:0 10px 28px rgba(29,43,46,.16);backdrop-filter:blur(12px);max-width:94vw}
+#page-nav{pointer-events:auto!important;z-index:99999!important;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9997;display:flex;gap:4px;justify-content:center;padding:5px;background:rgba(255,255,255,.82);border:1px solid rgba(215,226,222,.8);border-radius:999px;box-shadow:0 10px 28px rgba(29,43,46,.16);backdrop-filter:blur(12px);max-width:94vw}
 #page-nav button{border:0;background:transparent;color:#40534f;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap}
 #page-nav button.active{background:#2f8f83;color:#fff;border-color:#2f8f83}
 body{padding-bottom:64px}
@@ -656,7 +656,7 @@ body{padding-bottom:64px}
     scrollTo({top:0,behavior:"smooth"});
     history.replaceState(null,"","#page-"+page);
   }
-  document.querySelectorAll("#page-nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));
+  document.querySelectorAll("#page-nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
   const linkPage={ranking:"students",students:"students",form:"students",attendance:"attendance",schedule:"attendance",certificates:"honor","uploads-section":"honor",courses:"home","about-gamal":"home"};
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
     const id=a.getAttribute("href").slice(1);
