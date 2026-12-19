@@ -254,7 +254,7 @@ window.toast = (text) => {
   t.textContent = text; t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 2600);
 };
-fetch(ATTEND_CHECK + "/public").then(r => r.json()).then(d => {
+fetch(ATTEND_CHECK + "/public?grade=" + encodeURIComponent(sessionStorage.getItem("adminYear")||"تانية بكالوريا")).then(r => r.json()).then(d => {
   const s = d.summary || [];
   document.getElementById("stat-students").textContent = s.length;
   document.getElementById("stat-present").textContent = s.reduce((a,x)=>a+(x.present_count||0),0);
