@@ -661,5 +661,44 @@ document.querySelectorAll(".subscribe-btn").forEach((btn) => {
   };
 })();
 </script>
+
+<nav id="page-nav" aria-label="صفحات الموقع">
+  <button data-page="home" class="active">الرئيسية</button>
+  <button data-page="students">الطلاب والترتيب</button>
+  <button data-page="attendance">الحضور</button>
+  <button data-page="honor">الشرف والوسائط</button>
+</nav>
+<style>
+#page-nav{position:fixed;bottom:0;left:0;right:0;z-index:9997;display:flex;gap:6px;justify-content:center;padding:10px;background:rgba(255,255,255,.96);border-top:1px solid #d7e2de;backdrop-filter:blur(10px)}
+#page-nav button{border:1px solid #d7e2de;background:#f7faf9;color:#1d2b2e;border-radius:999px;padding:10px 16px;font:inherit;font-weight:900;cursor:pointer}
+#page-nav button.active{background:#2f8f83;color:#fff;border-color:#2f8f83}
+body{padding-bottom:76px}
+@media(max-width:640px){#page-nav button{padding:9px 10px;font-size:13px}}
+</style>
+<script>
+(function(){
+  const main=document.querySelector("main");
+  if(!main)return;
+  const kids=[...main.children];
+  const idxOf=(id)=>kids.findIndex(k=>k.id===id||k.querySelector("#"+id));
+  const formI=idxOf("form"), attI=idxOf("attendance"), certI=idxOf("certificates");
+  function pageOf(i){
+    if(certI>=0&&i>=certI)return "honor";
+    if(attI>=0&&i>=attI)return "attendance";
+    if(formI>=0&&i>=formI)return "students";
+    return "home";
+  }
+  kids.forEach((k,i)=>k.dataset.page=pageOf(i));
+  function show(page){
+    kids.forEach(k=>k.style.display=k.dataset.page===page?"":"none");
+    document.querySelectorAll("#page-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+    scrollTo({top:0,behavior:"smooth"});
+    history.replaceState(null,"","#page-"+page);
+  }
+  document.querySelectorAll("#page-nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));
+  const start=(location.hash.match(/page-(home|students|attendance|honor)/)||[])[1]||"home";
+  show(start);
+})();
+</script>
 </body>
 </html> 
