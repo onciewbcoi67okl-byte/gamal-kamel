@@ -21,7 +21,7 @@ button.go{width:100%;padding:17px;border:0;border-radius:18px;background:linear-
 <input id="phone" placeholder="رقم تليفونك المسجل" inputmode="tel"><div class="years">
 <button class="year" data-y="first"><strong>أولى بكالوريا</strong><span>كورسك وحضورك وترتيبك</span></button>
 <button class="year on" data-y="second"><strong>تانية بكالوريا</strong><span>كورسك وحضورك وترتيبك</span></button>
-</div>
+<button class="year" data-y="general"><strong>تانية ثانوي عام</strong><span>كورسك وحضورك وترتيبك</span></button></div>
 <button class="go" onclick="go()">ادخل صفحتي</button>
 <p style="font-weight:900;color:#2f8f83;line-height:2">من أي مكان كنت، إن كنت من التلول أو بندار أو أولاد مامن أو أولاد شلول أو البياضية أو العيساوية أو الشوش أو المنشاة، نحن هنا عائلتك</p><div class="foot">من تطوير عرفان الشريف</div></main>
 <script>
@@ -32,7 +32,7 @@ document.querySelectorAll('.year').forEach(b=>b.onclick=()=>{year=b.dataset.y;pa
 async function go(){const n=nameEl.value.trim();if(!n){alert('اكتب اسمك الأول');nameEl.focus();return}
 const ph=document.getElementById('phone').value.trim();
 if(ph){try{const r=await fetch('https://gamal-attend.onciewbcoi67okl.workers.dev/check-phone',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:ph})});const d=await r.json();
-if(d.found){year=d.grade.includes('أولى')?'first':'second';alert('أهلًا '+d.name+'، سنتك المسجلة '+d.grade)}}catch(e){}}
+if(d.found){year=d.grade.includes('أولى')?'first':(d.grade.includes('ثانوي')?'general':'second');alert('أهلًا '+d.name+'، سنتك المسجلة '+d.grade)}}catch(e){}}
 localStorage.setItem('studentName',n);localStorage.setItem('siteYear',year);location.href=year}
 nameEl.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 </script></body></html>
