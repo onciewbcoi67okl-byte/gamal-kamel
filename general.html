@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="style.css?v=6">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2f8f83">
-</head>      
+<style>body{background:#f3eefb!important}h1,h2,h3{color:#6b4fa8!important}.subscribe-btn,button{background:#6b4fa8!important;color:#fff!important}a{color:#6b4fa8}</style></head>      
 <body id="top">
     <header>
         <a href="#top">
@@ -195,8 +195,7 @@ fetch(ATTEND_URL + "/public?grade=تانية ثانوي عام")
 </div>
 <div class="schedule-card" id="schedule" style="scroll-margin-top:90px">
   <h3>مواعيد الحصص</h3>
-  <p><strong>الأحد:</strong> الساعة 12:30</p>
-  <p><strong>الأربعاء:</strong> الساعة 4</p>
+  <p><strong>مواعيد تانية ثانوي عام هتتحدد قريب</strong></p>
   <p id="next-class-countdown" class="countdown"></p>
   <p>أي تغيير في المواعيد هيتبعت في مجموعة الواتساب.</p>
   <a class="whatsapp-btn" href="https://chat.whatsapp.com/D38FIKIYAaD7PCo7OZUtHB" target="_blank" rel="noopener">انضم لمجموعة الواتساب</a>
@@ -280,7 +279,7 @@ async function loadUploads() {
     const data = await r.json();
     if (!data.uploads || !data.uploads.length) { box.textContent = "لسه مفيش وسائط مرفوعة"; return; }
     box.innerHTML = "";
-    data.uploads.filter(u=>!(u.title||"").startsWith("شهادة:")&&!(u.title||"").includes("[أولى]")).forEach((u) => {
+    data.uploads.filter(u=>!(u.title||"").startsWith("شهادة:")&&(u.title||"").includes("[عام]")).forEach((u) => {
       const card = document.createElement("div");
       card.className = "upload-card";
       const ext = u.type === "application/pdf" ? "pdf" : "jpg";
@@ -362,7 +361,7 @@ document.getElementById("upload-form").addEventListener("submit", async (e) => {
   try {
     const r = await fetch(UPLOAD_URL + "/upload", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: f.name.value, title: "[تانية] " + f.title.value, type: file.type, data }),
+      body: JSON.stringify({ name: f.name.value, title: "[عام] " + f.title.value, type: file.type, data }),
     });
     const res = await r.json();
     msg.textContent = res.ok ? "اترفع بنجاح" : (res.error || "حصلت مشكلة");
