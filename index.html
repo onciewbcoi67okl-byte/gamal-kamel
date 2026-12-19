@@ -549,7 +549,20 @@ themeBtn.onclick = () => {
 <script>
 document.querySelectorAll(".subscribe-btn").forEach((btn) => {
   btn.onclick = async () => {
-    const phone = prompt("اكتب رقم موبايلك اللي سجلت بيه عشان نشترك لك في " + btn.dataset.course);
+    let box=document.getElementById("subscribe-box");
+    if(!box){
+      box=document.createElement("div");
+      box.id="subscribe-box";
+      box.style.cssText="position:fixed;inset:0;z-index:10000;background:rgba(29,43,46,.45);display:grid;place-items:center;padding:16px";
+      box.innerHTML='<form id="subscribe-form" dir="rtl" style="background:#fff;border-radius:18px;padding:20px;max-width:360px;width:100%;display:grid;gap:12px;font-family:sans-serif"><strong id="subscribe-title"></strong><input id="subscribe-phone" required inputmode="tel" placeholder="رقم موبايلك اللي سجلت بيه" style="padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><button style="background:#2f8f83;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:900;cursor:pointer">اشترك</button><button type="button" id="subscribe-cancel" style="background:#eef3f1;border:0;padding:10px;border-radius:10px;cursor:pointer">إلغاء</button></form>';
+      document.body.appendChild(box);
+      box.querySelector("#subscribe-cancel").onclick=()=>box.remove();
+    }
+    box.querySelector("#subscribe-title").textContent="اشترك في "+btn.dataset.course;
+    const phone=await new Promise(resolve=>{
+      box.querySelector("#subscribe-form").onsubmit=e=>{e.preventDefault();const v=box.querySelector("#subscribe-phone").value;box.remove();resolve(v);};
+      box.querySelector("#subscribe-cancel").onclick=()=>{box.remove();resolve("");};
+    });
     if (!phone) return;
     try {
       const r = await fetch("https://gamal-student.onciewbcoi67okl.workers.dev/subscribe", {
