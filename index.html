@@ -393,7 +393,6 @@ document.getElementById("upload-form").addEventListener("submit", async (e) => {
     <div style="display:flex;gap:6px;padding:8px;border-bottom:1px solid #eee">
       <input id="astro-chat-name" placeholder="اسمك كطالب (اختياري)" style="flex:1;border:1px solid #ddd;border-radius:8px;padding:7px;font-size:13px">
       <button id="astro-chat-voice" title="اتكلم بصوتك" style="border:0;border-radius:8px;padding:7px 10px;cursor:pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
-      <button id="astro-chat-speak" title="خليه يرد بصوت" style="border:0;border-radius:8px;padding:7px 10px;cursor:pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
     </div>
     <div id="astro-chat-chips" style="display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-bottom:1px solid #eee">
       <button data-q="علمني كلمة إنجليزي مهمة النهاردة بمثال" style="border:1px solid #ddd;background:#f8fafc;border-radius:999px;padding:5px 10px;cursor:pointer;font-size:12px">كلمة اليوم</button>
@@ -416,18 +415,12 @@ const input = document.getElementById("astro-chat-input");
 const nameInput = document.getElementById("astro-chat-name");
 nameInput.value = localStorage.getItem("irfan-student-name") || "";
 nameInput.onchange = () => localStorage.setItem("irfan-student-name", nameInput.value.trim());
-let speakOn = localStorage.getItem("irfan-speak") === "1";
 let oathVoice = false;
 let pendingQuestion = "";
 document.getElementById("astro-chat-btn").onclick = () => {
   box.style.display = box.style.display === "none" ? "block" : "none";
   if (box.style.display === "block" && !log.children.length)
     add("أهلًا بيك، أنا عرفان. اسألني عن الموقع أو الإنجليزي، ولو عايزني أعرف درجاتك اكتب اسمك فوق.", false);
-};
-document.getElementById("astro-chat-speak").onclick = () => {
-  speakOn = !speakOn;
-  localStorage.setItem("irfan-speak", speakOn ? "1" : "0");
-  add(speakOn ? "تمام، هرد عليك بصوت كمان" : "تمام، الرد هيبقى كتابة بس.", false);
 };
 function add(text, mine) {
   const d = document.createElement("div");
@@ -437,13 +430,6 @@ function add(text, mine) {
   log.appendChild(d);
   log.scrollTop = log.scrollHeight;
   return d;
-}
-function speak(text) {
-  if (!speakOn || !window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "ar-EG";
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
 }
 function isSolveRequest(m) {
   return /(حل|إجابة|اجابة|الجواب|واجب|امتحان|اختر|choose|correct answer|translate this|ترجم الجملة)/i.test(m);
@@ -492,7 +478,6 @@ async function send(forced) {
     const data = await r.json();
     const reply = data.reply || "حصلت مشكلة، جرب تاني.";
     wait.textContent = reply;
-    speak(reply);
     history.push({ role: "student", text: message }, { role: "irfan", text: reply });
     localStorage.setItem("irfan-chat-history", JSON.stringify(history.slice(-20)));
     const target = /الترتيب/.test(message) ? "ranking" : /الحضور|الغياب/.test(message) ? "attendance" :
