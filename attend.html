@@ -84,6 +84,7 @@ form.grid{display:grid;gap:12px;max-width:560px}
     <div class="sigil"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></div>
     <h1>غرفة التحكم</h1>
     <p>منطقة خاصة بالمبرمج فقط</p>
+    <select id="login-year" style="width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;margin-bottom:12px"><option>أولى بكالوريا</option><option selected>تانية بكالوريا</option></select>
     <input type="password" id="login-key" placeholder="كلمة سر الإدارة" autocomplete="current-password" required>
     <div id="login-msg"></div>
     <button style="width:100%">ادخل</button>
@@ -689,7 +690,7 @@ document.getElementById("notify-form").addEventListener("submit",async(e)=>{
   }catch(err){out.textContent="مش قادر يوصل للسيرفر";}
 });
 </script>
-</body>
+<script>document.getElementById("login-form").addEventListener("submit",()=>{sessionStorage.setItem("adminYear",document.getElementById("login-year").value)});</script></body>
 </html>
 </body>
 </html>
