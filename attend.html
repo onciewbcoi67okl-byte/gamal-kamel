@@ -153,10 +153,19 @@ form.grid{display:grid;gap:12px;max-width:560px}
   <section class="panel" id="notify-panel">
     <h2>إشعارات الطلاب</h2>
     <p>إشعار يوصل تلفونات الطلاب حتى والموقع مقفول، للي فعّل الجرس في الموقع.</p>
-    <div class="row">
-      <button id="send-notify-2">ابعت إشعار لكل الطلاب</button>
-      <span id="notify-result" style="font-weight:900;color:var(--accent2)"></span>
+    <div class="quick">
+      <button data-template="soon">الحصة قربت</button>
+      <button data-template="started">الحصة بدأت</button>
+      <button data-template="title">لقب جديد</button>
+      <button data-template="grades">الدرجات نزلت</button>
+      <button data-template="cert">شهادة جديدة</button>
     </div>
+    <form id="notify-form" class="grid">
+      <input id="notify-title" placeholder="عنوان الرسالة" required>
+      <input id="notify-body" placeholder="مضمون الرسالة" required>
+      <button>ابعت إشعار لكل الطلاب</button>
+      <span id="notify-result" style="font-weight:900;color:var(--accent2)"></span>
+    </form>
   </section>
 
   <section class="panel" id="attendance-panel">
@@ -653,6 +662,32 @@ document.getElementById("send-notify-2").onclick=async()=>{
     out.textContent=d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):(d.error||"حصلت مشكلة");
   }catch(e){out.textContent="مش قادر يوصل للسيرفر";}
 };
+</script>
+<script>
+const TEMPLATES={
+  soon:["الحصة قربت","الحصة بعد نص ساعة، جهز نفسك وكلماتك"],
+  started:["الحصة بدأت","الحصة بدأت دلوقتي، بالتوفيق يا بطل"],
+  title:["لقب جديد في المنصة","فيه طالب خد لقب جديد، ادخل شوف الترتيب والألقاب"],
+  grades:["الدرجات نزلت","درجات التسميع الجديدة نزلت، ادخل شوف درجتك وترتيبك"],
+  cert:["شهادة جديدة على حائط الشرف","طالب جديد اتعلقت شهادته، ادخل باركله"]
+};
+document.querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>{
+  const t=TEMPLATES[b.dataset.template];
+  document.getElementById("notify-title").value=t[0];
+  document.getElementById("notify-body").value=t[1];
+});
+document.getElementById("notify-form").addEventListener("submit",async(e)=>{
+  e.preventDefault();
+  const out=document.getElementById("notify-result");
+  out.textContent="بيبعت...";
+  try{
+    const r=await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/notify",{method:"POST",
+      headers:{"Content-Type":"application/json","X-Admin-Key":sessionStorage.getItem("adminKey")||""},
+      body:JSON.stringify({title:document.getElementById("notify-title").value,body:document.getElementById("notify-body").value,url:"/"})});
+    const d=await r.json().catch(()=>({}));
+    out.textContent=d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):(d.error||"حصلت مشكلة");
+  }catch(err){out.textContent="مش قادر يوصل للسيرفر";}
+});
 </script>
 </body>
 </html>
