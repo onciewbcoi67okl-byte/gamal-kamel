@@ -679,23 +679,37 @@ body{padding-bottom:76px}
 (function(){
   const main=document.querySelector("main");
   if(!main)return;
-  const kids=[...main.children];
-  const idxOf=(id)=>kids.findIndex(k=>k.id===id||k.querySelector("#"+id));
-  const formI=idxOf("form"), attI=idxOf("attendance"), certI=idxOf("certificates");
-  function pageOf(i){
-    if(certI>=0&&i>=certI)return "honor";
-    if(attI>=0&&i>=attI)return "attendance";
-    if(formI>=0&&i>=formI)return "students";
+  const blocks=[];
+  [...main.children].forEach(k=>{
+    if(k.id==="form"){ [...k.children].forEach(c=>blocks.push(c)); k.style.display=""; }
+    else blocks.push(k);
+  });
+  const idxOf=(id)=>blocks.findIndex(k=>k.id===id||k.querySelector("#"+id));
+  const attI=idxOf("attendance"), rankI=idxOf("ranking"), certI=idxOf("certificates");
+  const formKids=[...document.getElementById("form").children];
+  function pageOf(el,i){
+    if(el.id==="certificates"||el.id==="uploads-section")return "honor";
+    if(formKids.includes(el)){
+      if(rankI>=0&&i>=rankI)return "students";
+      if(attI>=0&&i>=attI)return "attendance";
+      return "students";
+    }
     return "home";
   }
-  kids.forEach((k,i)=>k.dataset.page=pageOf(i));
+  blocks.forEach((k,i)=>k.dataset.page=pageOf(k,i));
   function show(page){
-    kids.forEach(k=>k.style.display=k.dataset.page===page?"":"none");
+    blocks.forEach(k=>k.style.display=k.dataset.page===page?"":"none");
     document.querySelectorAll("#page-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
     scrollTo({top:0,behavior:"smooth"});
     history.replaceState(null,"","#page-"+page);
   }
   document.querySelectorAll("#page-nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));
+  const linkPage={ranking:"students",students:"students",form:"students",attendance:"attendance",schedule:"attendance",certificates:"honor","uploads-section":"honor",courses:"home","about-gamal":"home"};
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    const id=a.getAttribute("href").slice(1);
+    if(linkPage[id])a.addEventListener("click",e=>{e.preventDefault();show(linkPage[id]);
+      setTimeout(()=>{const t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth"});},80);});
+  });
   const start=(location.hash.match(/page-(home|students|attendance|honor)/)||[])[1]||"home";
   show(start);
 })();
