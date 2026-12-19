@@ -8,7 +8,7 @@
         موقع استاذ جمال  
     </title>
     <link rel="icon"  href="gamal2.png" />
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>      
 <body id="top">
     <header>
@@ -246,23 +246,6 @@ fetch(ATTEND_URL + "/public")
         "</td><td>" + mark(s.absent_count) + "</td><td>" + mark(s.paid_count) + "</td></tr>";
     });
     box.innerHTML = html + "</table>";
-    const podium = document.getElementById("master-podium");
-    const master = uniqueTop && data.ranking[0] && (data.ranking[0].full_marks || 0) >= 3 ? data.ranking[0] : null;
-    if (!master) {
-      podium.innerHTML = '<div class="master-card master-empty"><div class="master-title">سيد المجموعة</div><p>اللقب لسه ما اتحسمش، الصدارة محتاجة طالب ينفرد بالإنجاز</p></div>';
-    } else {
-      fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
-        .then(r => r.json())
-        .then(d => {
-          const st = (d.students || []).find(x => x.name === master.student_name || x.name.includes(master.student_name) || master.student_name.includes(x.name));
-          const photo = st && st.photo ? '<img class="master-photo" src="' + st.photo + '" alt="صورة سيد المجموعة">' : '<div class="master-photo master-initial">' + master.student_name.trim().charAt(0) + '</div>';
-          podium.innerHTML = '<div class="master-card">' + photo +
-            '<div class="master-title">سيد المجموعة</div>' +
-            '<div class="master-name">' + master.student_name + '</div>' +
-            '<div class="master-stats">درجة التسميع ' + master.score + ' من 20 · عشرينات ×' + master.full_marks + '</div></div>';
-        })
-        .catch(() => { podium.innerHTML = '<div class="master-card"><div class="master-title">سيد المجموعة</div><div class="master-name">' + master.student_name + '</div></div>'; });
-    }
   })
   .catch(() => {
     document.getElementById("attendance-public").textContent = "مش قادر أعرض سجل الحضور دلوقتي";
@@ -280,7 +263,6 @@ fetch(ATTEND_URL + "/public")
 </div>
 </div>
        <h3 id="ranking" dir="rtl" style="text-align:center;font-family:sans-serif;scroll-margin-top:90px">ترتيب الطلاب حسب الدرجات</h3>
-<div id="master-podium" dir="rtl"></div>
 <div id="ranking-public" dir="rtl"></div>
 <script>
 fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
