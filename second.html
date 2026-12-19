@@ -215,7 +215,7 @@ fetch(ATTEND_URL + "/public")
 <div id="master-podium" dir="rtl"></div>
 <div id="ranking-public" dir="rtl"></div>
 <script>
-fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
+fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking?grade=تانية بكالوريا")
   .then((r) => r.json())
   .then((data) => {
     const box = document.getElementById("ranking-public");
@@ -441,8 +441,8 @@ async function studentContext() {
   if (!name) return "";
   try {
     const [rank, pub] = await Promise.all([
-      fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking").then(r => r.json()),
-      fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/public").then(r => r.json()),
+      fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking?grade=تانية بكالوريا").then(r => r.json()),
+      fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/public?grade=تانية بكالوريا").then(r => r.json()),
     ]);
     const me = (rank.ranking || []).find(s => s.student_name.includes(name) || name.includes(s.student_name));
     const att = (pub.summary || pub.students || []).find(s => (s.student_name || "").includes(name));
