@@ -18,7 +18,7 @@ button.go{width:100%;padding:17px;border:0;border-radius:18px;background:linear-
 <h1>أهلًا بيك في المنصة</h1><div class="welcome">عرفان يرحب بكم</div>
 <p>اكتب اسمك واختار سنتك الدراسية، وهنوديك على صفحة سنتك على طول.</p>
 <input id="name" placeholder="اكتب اسمك هنا" autocomplete="name">
-<div class="years">
+<input id="phone" placeholder="رقم تليفونك المسجل" inputmode="tel"><div class="years">
 <button class="year" data-y="first"><strong>أولى بكالوريا</strong><span>كورسك وحضورك وترتيبك</span></button>
 <button class="year on" data-y="second"><strong>تانية بكالوريا</strong><span>كورسك وحضورك وترتيبك</span></button>
 </div>
@@ -29,7 +29,10 @@ let year=localStorage.getItem('siteYear')||'second';
 const nameEl=document.getElementById('name');nameEl.value=localStorage.getItem('studentName')||'';
 function paint(){document.querySelectorAll('.year').forEach(b=>b.classList.toggle('on',b.dataset.y===year))}
 document.querySelectorAll('.year').forEach(b=>b.onclick=()=>{year=b.dataset.y;paint()});paint();
-function go(){const n=nameEl.value.trim();if(!n){alert('اكتب اسمك الأول');nameEl.focus();return}
+async function go(){const n=nameEl.value.trim();if(!n){alert('اكتب اسمك الأول');nameEl.focus();return}
+const ph=document.getElementById('phone').value.trim();
+if(ph){try{const r=await fetch('https://gamal-attend.onciewbcoi67okl.workers.dev/check-phone',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:ph})});const d=await r.json();
+if(d.found){year=d.grade.includes('أولى')?'first':'second';alert('أهلًا '+d.name+'، سنتك المسجلة '+d.grade)}}catch(e){}}
 localStorage.setItem('studentName',n);localStorage.setItem('siteYear',year);location.href=year}
 nameEl.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 </script></body></html>
