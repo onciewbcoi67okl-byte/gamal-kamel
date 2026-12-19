@@ -626,7 +626,8 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
 </script>
 <script>
 document.getElementById("send-notify").onclick=async()=>{
-  const r=await fetch(ATTEND_URL+"/notify",{method:"POST",headers});
+  toast("بيبعت الإشعار...");
+  const r=await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/notify",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Key":sessionStorage.getItem("adminKey")||""}});
   const d=await r.json().catch(()=>({}));
   toast(d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):"الإشعارات لسه مش متركبة في السيرفر");
   if(window.roomLog)roomLog("notify sent: "+(d.sent||0));
