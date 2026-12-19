@@ -53,6 +53,29 @@ form.grid{display:grid;gap:12px;max-width:560px}
 #toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:var(--panel2);border:1px solid var(--accent);color:#fff;padding:13px 22px;border-radius:999px;font-weight:900;transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 #toast.show{transform:translate(50%,0)}
 @media(max-width:640px){section.panel{padding:19px}table{font-size:13px}td,th{padding:8px 4px}nav{margin-inline-start:0}}
+
+/* تطوير غرفة التحكم: حالة الأنظمة والأوامر والسجل */
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.sys{background:#0a1119;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#8fa6b3;flex:none;box-shadow:0 0 12px currentColor}
+.dot.ok{background:#3ddc97;color:#3ddc97}.dot.bad{background:#e0655f;color:#e0655f}
+.sys b{display:block}.sys span{color:var(--muted);font-size:13px}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.quick button{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.quick button:hover{border-color:var(--accent);color:#fff}
+#terminal{background:#05090e;border:1px solid var(--line);border-radius:16px;padding:16px;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;font-size:13px;line-height:1.9;color:#7fe3c8;max-height:220px;overflow:auto;white-space:pre-wrap}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:8px 0}
+.bar{height:12px;background:#0a1119;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
+#palette{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px;background:rgba(4,8,12,.72);backdrop-filter:blur(8px)}
+#palette.show{display:flex}
+.palette-box{width:min(560px,100%);background:var(--panel2);border:1px solid var(--accent);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.palette-box input{width:100%;padding:15px 17px;font-size:17px}
+.palette-item{display:block;width:100%;text-align:right;background:transparent;border:0;color:var(--text);padding:13px 15px;border-radius:12px;font-weight:800}
+.palette-item:hover{background:#0a1119;color:#fff}
+.kbd{font-family:"JetBrains Mono",monospace;background:#0a1119;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-size:12px;direction:ltr;display:inline-block}
+.searchbox{width:min(420px,100%);margin:10px 0}
+@media print{header,#login,#welcome,.quick,button{display:none!important}body{background:#fff;color:#000}section.panel{box-shadow:none;border-color:#ccc;background:#fff}}
 </style>
 </head>
 <body>
@@ -91,6 +114,25 @@ form.grid{display:grid;gap:12px;max-width:560px}
     <div class="stat"><b id="stat-absent">—</b><span>غياب مسجل</span></div>
     <div class="stat"><b id="stat-paid">—</b><span>دفع مسجل</span></div>
   </div>
+
+
+  <section class="panel" id="systems-panel">
+    <h2>حالة الأنظمة</h2>
+    <p>فحص مباشر لكل جزء في المنصة. اضغط <span class="kbd">Ctrl K</span> في أي وقت لفتح قائمة الأوامر السريعة.</p>
+    <div class="status-grid" id="systems"></div>
+    <div class="quick">
+      <button data-go="#attendance-panel">سجل حضور</button>
+      <button data-go="#cert-panel">ارفع شهادة</button>
+      <button data-go="#reports-panel">تقارير أولياء الأمور</button>
+      <button id="export-summary">نزل ملخص CSV</button>
+      <button id="print-page">اطبع الصفحة</button>
+      <button id="recheck">عيد فحص الأنظمة</button>
+    </div>
+    <h3>نسبة الحضور لكل طالب</h3>
+    <div id="attendance-bars"><p style="color:var(--muted)">بيتحسب...</p></div>
+    <h3>سجل الغرفة</h3>
+    <div id="terminal"></div>
+  </section>
 
   <section class="panel" id="attendance-panel">
     <h2>الحضور والغياب بالصورة</h2>
@@ -142,6 +184,11 @@ form.grid{display:grid;gap:12px;max-width:560px}
   </section>
 </main>
 <div id="toast"></div>
+<div id="palette"><div class="palette-box">
+  <input id="palette-input" placeholder="اكتب أمر: حضور، شهادة، تقارير، ملخص...">
+  <div id="palette-list"></div>
+</div></div>
+
 
 <script>
 const ATTEND_CHECK = "https://gamal-attend.onciewbcoi67okl.workers.dev";
@@ -403,6 +450,92 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
   msg.textContent = res.ok ? "اتعلقت على حائط الشرف" : (res.error || "حصلت مشكلة");
   if (res.ok) f.reset();
 });
+</script>
+
+<script>
+(function(){
+  const logBox=document.getElementById("terminal");
+  const stamp=()=>new Date().toLocaleTimeString("ar-EG",{hour12:false});
+  window.roomLog=(text)=>{
+    const line="["+stamp()+"] "+text;
+    if(logBox){logBox.textContent+=line+"\n";logBox.scrollTop=logBox.scrollHeight;}
+    const old=JSON.parse(localStorage.getItem("roomLog")||"[]");
+    old.push(line);localStorage.setItem("roomLog",JSON.stringify(old.slice(-40)));
+  };
+  (JSON.parse(localStorage.getItem("roomLog")||"[]")).forEach(l=>{if(logBox)logBox.textContent+=l+"\n";});
+  roomLog("control room online");
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>document.querySelector(b.dataset.go).scrollIntoView({behavior:"smooth"}));
+  document.getElementById("print-page").onclick=()=>{roomLog("print requested");print();};
+  const systems=[
+    ["موقع الطلاب","https://gamal-kamel.onciewbcoi67okl.workers.dev/"],
+    ["سيرفر الحضور","https://gamal-attend.onciewbcoi67okl.workers.dev/public"],
+    ["سيرفر الطلاب","https://gamal-student.onciewbcoi67okl.workers.dev/students"],
+    ["المساعد عرفان",null]
+  ];
+  async function checkSystems(){
+    const box=document.getElementById("systems");box.innerHTML="";
+    for(const [name,url] of systems){
+      const div=document.createElement("div");div.className="sys";
+      div.innerHTML='<span class="dot"></span><div><b>'+name+'</b><span>بيتفحص...</span></div>';
+      box.appendChild(div);
+      try{
+        const t0=performance.now();
+        const r=url?await fetch(url):await fetch("https://astro-assistant.onciewbcoi67okl.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"اختبار",title:"فحص",pageText:""})});
+        const ms=Math.round(performance.now()-t0);
+        div.querySelector(".dot").className="dot "+(r.ok?"ok":"bad");
+        div.querySelector("span:last-child").textContent=r.ok?"شغال · "+ms+"ms":"مش بيرد · "+r.status;
+        roomLog(name+" -> "+(r.ok?"OK "+ms+"ms":"FAIL "+r.status));
+      }catch(e){
+        div.querySelector(".dot").className="dot bad";
+        div.querySelector("span:last-child").textContent="مش قادر يوصل";
+        roomLog(name+" -> unreachable");
+      }
+    }
+  }
+  document.getElementById("recheck").onclick=checkSystems;
+  if(sessionStorage.getItem("adminKey"))checkSystems();
+  fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/public").then(r=>r.json()).then(d=>{
+    const s=d.summary||[];const bars=document.getElementById("attendance-bars");
+    bars.innerHTML=s.map(x=>{
+      const total=(x.present_count||0)+(x.absent_count||0);
+      const pct=total?Math.round(x.present_count/total*100):0;
+      return '<div class="bar-row"><span>'+x.student_name+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><b>'+pct+'%</b></div>';
+    }).join("")||'<p style="color:var(--muted)">لسه مفيش سجل</p>';
+    window._summary=s;
+  }).catch(()=>{});
+  document.getElementById("export-summary").onclick=()=>{
+    const s=window._summary||[];
+    const csv="الطالب,حضر,غاب,دفع\n"+s.map(x=>[x.student_name,x.present_count,x.absent_count,x.paid_count].join(",")).join("\n");
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
+    a.download="ملخص-الطلاب.csv";a.click();
+    roomLog("summary exported as CSV");toast("نزل ملخص الطلاب");
+  };
+  const commands=[
+    ["سجل حضور جديد","#attendance-panel"],["ارفع شهادة لحائط الشرف","#cert-panel"],
+    ["تقارير أولياء الأمور","#reports-panel"],["ملخص الطلاب","#summary-panel"],
+    ["وسائط الطلاب","#uploads-panel"],["حالة الأنظمة","#systems-panel"]
+  ];
+  const pal=document.getElementById("palette"),pin=document.getElementById("palette-input"),plist=document.getElementById("palette-list");
+  function renderPal(q=""){
+    plist.innerHTML="";
+    commands.filter(c=>c[0].includes(q)).forEach(c=>{
+      const b=document.createElement("button");b.className="palette-item";b.textContent=c[0];
+      b.onclick=()=>{pal.classList.remove("show");document.querySelector(c[1]).scrollIntoView({behavior:"smooth"});roomLog("command: "+c[0]);};
+      plist.appendChild(b);
+    });
+  }
+  addEventListener("keydown",e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal.classList.add("show");pin.value="";renderPal();pin.focus();}
+    if(e.key==="Escape")pal.classList.remove("show");
+  });
+  pin.addEventListener("input",()=>renderPal(pin.value.trim()));
+  pal.addEventListener("click",e=>{if(e.target===pal)pal.classList.remove("show");});
+  ["extract","save","load-summary","load-uploads","load-reports"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener("click",()=>roomLog("action: "+id));
+  });
+})();
 </script>
 </body>
 </html>
