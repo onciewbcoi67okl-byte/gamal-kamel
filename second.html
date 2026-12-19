@@ -176,7 +176,7 @@ fetch("https://gamal-student.onciewbcoi67okl.workers.dev/students")
 <div id="attendance-public" dir="rtl" style="max-width:560px;margin:10px auto;font-family:sans-serif"></div>
 <script>
 const ATTEND_URL = "https://gamal-attend.onciewbcoi67okl.workers.dev";
-fetch(ATTEND_URL + "/public")
+fetch(ATTEND_URL + "/public?grade=تانية بكالوريا")
   .then((r) => r.json())
   .then((data) => {
     const box = document.getElementById("attendance-public");
