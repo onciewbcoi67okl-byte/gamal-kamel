@@ -375,7 +375,6 @@ async function loadUploads() {
   } catch { box.textContent = "مش قادر أعرض الوسائط دلوقتي"; }
 }
 loadUploads();
-<script>
 async function loadCerts() {
   const box = document.getElementById("cert-gallery");
   try {
@@ -400,8 +399,6 @@ async function loadCerts() {
   } catch { box.textContent = "مش قادر أعرض الشهايد دلوقتي"; }
 }
 loadCerts();
-</script>
-
 document.getElementById("upload-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target, msg = document.getElementById("upload-msg");
