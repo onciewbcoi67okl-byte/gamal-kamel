@@ -149,6 +149,16 @@ form.grid{display:grid;gap:12px;max-width:560px}
     <p><span class="kbd">Ctrl K</span> الأوامر السريعة · <span class="kbd">1</span> الحضور · <span class="kbd">2</span> الملخص · <span class="kbd">3</span> الوسائط · <span class="kbd">4</span> الشهايد · <span class="kbd">5</span> التقارير · <span class="kbd">Esc</span> إغلاق</p>
   </section>
 
+
+  <section class="panel" id="notify-panel">
+    <h2>إشعارات الطلاب</h2>
+    <p>إشعار يوصل تلفونات الطلاب حتى والموقع مقفول، للي فعّل الجرس في الموقع.</p>
+    <div class="row">
+      <button id="send-notify-2">ابعت إشعار لكل الطلاب</button>
+      <span id="notify-result" style="font-weight:900;color:var(--accent2)"></span>
+    </div>
+  </section>
+
   <section class="panel" id="attendance-panel">
     <h2>الحضور والغياب بالصورة</h2>
     <p>ارفع صورة ورقة الحضور، والذكاء الاصطناعي هيقراها ويوزعها على الطلاب، وانت تراجع وتأكد قبل الحفظ.</p>
@@ -631,6 +641,17 @@ document.getElementById("send-notify").onclick=async()=>{
   const d=await r.json().catch(()=>({}));
   toast(d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):"الإشعارات لسه مش متركبة في السيرفر");
   if(window.roomLog)roomLog("notify sent: "+(d.sent||0));
+};
+</script>
+<script>
+document.getElementById("send-notify-2").onclick=async()=>{
+  const out=document.getElementById("notify-result");
+  out.textContent="بيبعت...";
+  try{
+    const r=await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/notify",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Key":sessionStorage.getItem("adminKey")||""}});
+    const d=await r.json().catch(()=>({}));
+    out.textContent=d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):(d.error||"حصلت مشكلة");
+  }catch(e){out.textContent="مش قادر يوصل للسيرفر";}
 };
 </script>
 </body>
