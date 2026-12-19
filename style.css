@@ -490,3 +490,23 @@ button, nav a, #astro-chat-chips button { min-height: 44px; }
   #astro-chat-btn { font-size: 14px !important; padding: 5px 12px 5px 6px !important; }
   .title-badge { font-size: 12px; padding: 2px 8px; }
 }
+
+/* إصلاح قص الجداول وكارت المواعيد على الموبايل */
+.attendance-schedule > * { min-width: 0; }
+#attendance-public, #ranking-public { overflow-x: visible; }
+#attendance-public table, #ranking-public table {
+  min-width: 0 !important; width: 100%; table-layout: auto;
+}
+#attendance-public th, #ranking-public th,
+#attendance-public td, #ranking-public td {
+  padding: 10px 6px; word-break: break-word;
+}
+.schedule-card { overflow-wrap: break-word; }
+.schedule-card p { white-space: normal; }
+@media (max-width: 640px) {
+  #attendance-public table, #ranking-public table { font-size: 13px; }
+  #attendance-public th, #ranking-public th,
+  #attendance-public td, #ranking-public td { padding: 8px 4px; }
+  .schedule-card { padding: 20px 14px; }
+  .schedule-card p { font-size: 16px; }
+}
