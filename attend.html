@@ -537,6 +537,32 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
   });
 })();
 </script>
+
+<script>
+(function(){
+  const hero=document.querySelector(".hero h2");
+  const hour=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"})).getHours();
+  if(hero)hero.textContent=(hour<12?"صباح الخير عرفان":hour<18?"أهلاً عرفان":"مساء الخير عرفان");
+  const clock=document.createElement("div");
+  clock.className="stat";clock.innerHTML='<b id="room-clock" class="mono">--:--</b><span>توقيت القاهرة دلوقتي</span>';
+  document.querySelector(".stats").appendChild(clock);
+  setInterval(()=>{document.getElementById("room-clock").textContent=new Date().toLocaleTimeString("ar-EG",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});},1000);
+  ["summary","reports-admin","uploads-admin"].forEach(id=>{
+    const box=document.getElementById(id);if(!box)return;
+    const search=document.createElement("input");
+    search.className="searchbox";search.placeholder="دور باسم طالب...";
+    box.parentNode.insertBefore(search,box);
+    search.addEventListener("input",()=>{
+      const q=search.value.trim();
+      box.querySelectorAll("tr,div").forEach(el=>{
+        if(el.children.length&&el.tagName==="DIV"&&el.querySelector("div"))return;
+        el.style.display=el.textContent.includes(q)?"":"none";
+      });
+    });
+  });
+  roomLog("search filters and clock ready");
+})();
+</script>
 </body>
 </html>
 
