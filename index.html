@@ -265,10 +265,19 @@ fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
   .then((data) => {
     const box = document.getElementById("ranking-public");
     if (!data.ranking || !data.ranking.length) { box.textContent = "لسه مفيش درجات"; return; }
-    let html = "<table><tr><th>الترتيب</th><th>الطالب</th><th>الدرجة</th></tr>";
+    const titleFor = (n) =>
+      n >= 10 ? "👑 أسطورة الكلمات" :
+      n >= 7 ? "🏆 ملك التسميع" :
+      n >= 5 ? "🔥 وحش الكلمات" :
+      n >= 3 ? "⭐ نجم التسميع" :
+      n >= 2 ? "💎 صاحب العشرينات" :
+      n >= 1 ? "🎯 قناص العشرين" : "لسه بيجمع ألقاب";
+    let html = "<table><tr><th>الترتيب</th><th>الطالب</th><th>الدرجة</th><th>اللقب</th></tr>";
     data.ranking.forEach((s, i) => {
       const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1);
-      html += "<tr><td>" + medal + "</td><td>" + s.student_name + "</td><td>" + s.score + "</td></tr>";
+      const full = s.full_marks || (s.score === 20 ? 1 : 0);
+      html += "<tr><td>" + medal + "</td><td>" + s.student_name + "</td><td>" + s.score +
+        "</td><td>" + titleFor(full) + (full ? " ×" + full : "") + "</td></tr>";
     });
     box.innerHTML = html + "</table>";
   })
