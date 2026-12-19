@@ -405,3 +405,31 @@ section:has(article) article { margin: 0; }
   transition: opacity .3s;
 }
 .irfan-signature:hover { opacity: 1; }
+
+/* أيقونات وشارات احترافية بدل الإيموجي */
+.title-badge {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  border: 1px solid var(--accent); color: var(--accent);
+  font-weight: 800; font-size: 13px; white-space: nowrap;
+  background: rgba(47, 143, 131, .10);
+}
+.rank {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--muted);
+  font-weight: 800; font-size: 14px;
+}
+.rank-1 { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rank-2 { border-color: var(--accent); color: var(--accent); }
+.rank-3 { border-color: var(--muted); color: var(--text); }
+#astro-chat-voice, #astro-chat-speak {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--accent-dark); background: #eef4f3;
+}
+#astro-chat-voice:hover, #astro-chat-speak:hover { background: #dcebe8; }
+.mark-ok, .mark-no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%; font-size: 13px; font-weight: 900;
+}
+.mark-ok { background: rgba(76, 175, 125, .15); color: var(--good); }
+.mark-no { background: rgba(209, 96, 95, .15); color: var(--bad); }

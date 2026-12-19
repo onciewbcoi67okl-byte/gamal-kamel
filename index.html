@@ -266,18 +266,18 @@ fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking")
     const box = document.getElementById("ranking-public");
     if (!data.ranking || !data.ranking.length) { box.textContent = "لسه مفيش درجات"; return; }
     const titleFor = (n) =>
-      n >= 10 ? "👑 أسطورة الكلمات" :
-      n >= 7 ? "🏆 ملك التسميع" :
-      n >= 5 ? "🔥 وحش الكلمات" :
-      n >= 3 ? "⭐ نجم التسميع" :
-      n >= 2 ? "💎 صاحب العشرينات" :
-      n >= 1 ? "🎯 قناص العشرين" : "لسه بيجمع ألقاب";
+      n >= 10 ? "أسطورة الكلمات" :
+      n >= 7 ? "ملك التسميع" :
+      n >= 5 ? "وحش الكلمات" :
+      n >= 3 ? "نجم التسميع" :
+      n >= 2 ? "صاحب العشرينات" :
+      n >= 1 ? "قناص العشرين" : "لسه بيجمع ألقاب";
     let html = "<table><tr><th>الترتيب</th><th>الطالب</th><th>الدرجة</th><th>اللقب</th></tr>";
     data.ranking.forEach((s, i) => {
-      const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1);
+      const medal = '<span class="rank rank-' + (i + 1) + '">' + (i + 1) + "</span>";
       const full = s.full_marks || (s.score === 20 ? 1 : 0);
       html += "<tr><td>" + medal + "</td><td>" + s.student_name + "</td><td>" + s.score +
-        "</td><td>" + titleFor(full) + (full ? " ×" + full : "") + "</td></tr>";
+        "</td><td><span class=\"title-badge\">" + titleFor(full) + (full ? " ×" + full : "") + "</span></td></tr>";
     });
     box.innerHTML = html + "</table>";
   })
@@ -317,7 +317,7 @@ async function loadUploads() {
         card.appendChild(img);
       } else {
         const a = document.createElement("a");
-        a.href = u.data; a.target = "_blank"; a.textContent = "📄 افتح ملف PDF";
+        a.href = u.data; a.target = "_blank"; a.textContent = "افتح ملف PDF";
         a.className = "pdf-link";
         card.appendChild(a);
       }
@@ -367,7 +367,7 @@ document.getElementById("upload-form").addEventListener("submit", async (e) => {
       body: JSON.stringify({ name: f.name.value, title: f.title.value, type: file.type, data }),
     });
     const res = await r.json();
-    msg.textContent = res.ok ? "اترفع بنجاح ✔" : (res.error || "حصلت مشكلة");
+    msg.textContent = res.ok ? "اترفع بنجاح" : (res.error || "حصلت مشكلة");
     if (res.ok) { f.reset(); loadUploads(); }
   } catch { msg.textContent = "مش قادر أوصل للسيرفر دلوقتي"; }
 });
@@ -387,8 +387,8 @@ document.getElementById("upload-form").addEventListener("submit", async (e) => {
   <div id="astro-chat-box" style="display:none;width:300px;max-width:85vw;background:#fff;border:1px solid #ddd;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden;margin-bottom:10px">
     <div style="display:flex;gap:6px;padding:8px;border-bottom:1px solid #eee">
       <input id="astro-chat-name" placeholder="اسمك كطالب (اختياري)" style="flex:1;border:1px solid #ddd;border-radius:8px;padding:7px;font-size:13px">
-      <button id="astro-chat-voice" title="اتكلم بصوتك" style="border:0;border-radius:8px;padding:7px 10px;cursor:pointer">🎙️</button>
-      <button id="astro-chat-speak" title="خليه يرد بصوت" style="border:0;border-radius:8px;padding:7px 10px;cursor:pointer">🔊</button>
+      <button id="astro-chat-voice" title="اتكلم بصوتك" style="border:0;border-radius:8px;padding:7px 10px;cursor:pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
+      <button id="astro-chat-speak" title="خليه يرد بصوت" style="border:0;border-radius:8px;padding:7px 10px;cursor:pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
     </div>
     <div id="astro-chat-chips" style="display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-bottom:1px solid #eee">
       <button data-q="علمني كلمة إنجليزي مهمة النهاردة بمثال" style="border:1px solid #ddd;background:#f8fafc;border-radius:999px;padding:5px 10px;cursor:pointer;font-size:12px">كلمة اليوم</button>
@@ -422,7 +422,7 @@ document.getElementById("astro-chat-btn").onclick = () => {
 document.getElementById("astro-chat-speak").onclick = () => {
   speakOn = !speakOn;
   localStorage.setItem("irfan-speak", speakOn ? "1" : "0");
-  add(speakOn ? "تمام، هرد عليك بصوت كمان 🔊" : "تمام، الرد هيبقى كتابة بس.", false);
+  add(speakOn ? "تمام، هرد عليك بصوت كمان" : "تمام، الرد هيبقى كتابة بس.", false);
 };
 function add(text, mine) {
   const d = document.createElement("div");
@@ -463,7 +463,7 @@ async function send(forced) {
     pendingQuestion = message;
     add(message, true);
     input.value = "";
-    add("قبل ما أشرح أي سؤال، دوس 🎙️ واحلف بصوتك: «والله العظيم ده مش غش، أنا بس عايز أفهم». من غير الحلف بالفويس مش هحل ولا هشرح السؤال.", false);
+    add("قبل ما أشرح أي سؤال، دوس زر الميكروفون واحلف بصوتك: «والله العظيم ده مش غش، أنا بس عايز أفهم». من غير الحلف بالفويس مش هحل ولا هشرح السؤال.", false);
     return;
   }
   add(message, true);
@@ -506,7 +506,7 @@ document.getElementById("astro-chat-voice").onclick = () => {
   const rec = new SR();
   rec.lang = "ar-EG";
   rec.interimResults = false;
-  add("سامعك... اتكلم 🎙️", false);
+  add("سامعك... اتكلم دلوقتي", false);
   rec.onresult = (e) => {
     const text = e.results[0][0].transcript.trim();
     const oath = /(والله|أقسم بالله|اقسم بالله)/.test(text) && /(مش غش|مو غش|مش بغش)/.test(text) && /(أفهم|افهم|فهم)/.test(text);
@@ -543,7 +543,7 @@ document.querySelectorAll(".subscribe-btn").forEach((btn) => {
         body: JSON.stringify({ phone: phone.trim(), course: btn.dataset.course }),
       });
       const data = await r.json();
-      alert(data.ok ? "تمام، بقيت مشترك ✔ حدّث الصفحة هتلاقي علامة مشترك قدام اسمك" : (data.error || "حصلت مشكلة"));
+      alert(data.ok ? "تمام، بقيت مشترك. حدّث الصفحة هتلاقي علامة مشترك قدام اسمك" : (data.error || "حصلت مشكلة"));
       if (data.ok) location.reload();
     } catch { alert("مش قادر أوصل للسيرفر دلوقتي"); }
   };
