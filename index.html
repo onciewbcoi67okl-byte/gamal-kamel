@@ -646,7 +646,7 @@ document.querySelectorAll(".subscribe-btn").forEach((btn) => {
     const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
     await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)});
   }
-  if(Notification.permission==="granted"){btn.style.display="none";subscribe().catch(()=>{btn.style.display="flex";});}
+  if(Notification.permission==="granted"){subscribe().then(()=>{btn.style.display="none";}).catch(e=>{btn.title="خطأ: "+e.message;});}
   btn.onclick=async()=>{
     try{
       const reg=await navigator.serviceWorker.register("/sw.js");
@@ -656,8 +656,8 @@ document.querySelectorAll(".subscribe-btn").forEach((btn) => {
       const pad="=".repeat((4-key.length%4)%4);const raw=Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")+pad),c=>c.charCodeAt(0));
       const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
       await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)});
-      btn.style.display="none";
-    }catch(e){btn.title="حصلت مشكلة، حاول تاني";}
+      btn.style.display="none";alert("الإشعارات اتفعلت واتحفظت");
+    }catch(e){alert("مشكلة في التفعيل: "+e.message);}
   };
 })();
 </script>
