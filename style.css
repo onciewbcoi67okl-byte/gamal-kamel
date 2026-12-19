@@ -433,3 +433,22 @@ section:has(article) article { margin: 0; }
 }
 .mark-ok { background: rgba(76, 175, 125, .15); color: var(--good); }
 .mark-no { background: rgba(209, 96, 95, .15); color: var(--bad); }
+
+/* إصلاح وضوح أزرار ونصوص صندوق المساعد */
+#astro-chat-box { color: #1f2a37; }
+#astro-chat-chips button {
+  color: #1f2a37 !important;
+  background: #eef4f3 !important;
+  border: 1px solid #c8d8d5 !important;
+  font-weight: 800;
+  box-shadow: none;
+}
+#astro-chat-chips button:hover {
+  color: #ffffff !important;
+  background: var(--accent) !important;
+  transform: none;
+  box-shadow: none;
+}
+#astro-chat-name, #astro-chat-input { color: #1f2a37; background: #ffffff; }
+#astro-chat-name::placeholder, #astro-chat-input::placeholder { color: #7a8794; }
+#astro-chat-log { color: #1f2a37; }
