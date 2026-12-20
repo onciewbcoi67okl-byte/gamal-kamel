@@ -1,1035 +1,176 @@
-/* موقع مستر جمال كامل — تصميم هادي غامق
-   مستوحى من المواقع الحاصلة على تقييمات تصميم عالية:
-   خط كبير واضح، مساحات واسعة، لون أساسي واحد هادي،
-   كروت بظل خفيف، وحركات بسيطة عند الوقوف على العناصر.
-   التركيب: استبدل ملف style.css في المستودع بالملف ده،
-   وزود السطر ده جوه <head> في index.html:
-   <link rel="stylesheet" href="style.css"> */
-
-:root {
-  --bg: #232d3b;          /* خلفية غامقة هادية */
-  --bg-soft: #2a3547;     /* خلفية الأقسام */
-  --card: #303d50;        /* الكروت */
-  --card-hover: #38465c;
-  --text: #e8ecf1;        /* النص الأساسي */
-  --muted: #9aa7b8;       /* النص الثانوي */
-  --accent: #2f8f83;      /* أخضر مزرق هادي، مش فاقع */
-  --accent-dark: #256f66;
-  --line: #43536b;        /* الحدود */
-  --good: #4caf7d;
-  --bad: #d1605f;
-  --radius: 18px;
-  --shadow: 0 14px 34px rgba(0, 0, 0, .35);
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-  direction: rtl;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.9;
-  font-size: 17px;
-}
-
-::selection { background: var(--accent); color: #fff; }
-
-/* الشريط اللي فوق */
-header {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(35, 45, 59, .94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-  display: flex; align-items: center; gap: 16px;
-  padding: 10px 5%;
-}
-header img {
-  width: 54px; height: 54px; border-radius: 50%;
-  object-fit: cover; border: 2px solid var(--accent);
-}
-header a {
-  color: var(--text); text-decoration: none;
-  font-weight: 800; font-size: 20px; letter-spacing: .5px;
-}
-
-/* روابط التنقل */
-nav {
-  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
-  padding: 14px 5% 4px;
-}
-nav a {
-  color: var(--muted); text-decoration: none; font-weight: 700;
-  padding: 8px 20px; border: 1px solid var(--line); border-radius: 999px;
-  transition: .25s;
-}
-nav a:hover { color: #fff; border-color: var(--accent); background: var(--accent-dark); }
-
-/* زر الوضع الليلي/النهاري */
-body > button {
-  display: block; margin: 10px auto 0;
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 999px; padding: 8px 14px; cursor: pointer;
-  transition: .25s;
-}
-body > button:hover { border-color: var(--accent); transform: translateY(-2px); }
-body > button img { width: 26px; height: 26px; display: block; }
-
-/* المحتوى */
-main { max-width: 1080px; margin: 0 auto; padding: 0 18px 20px; }
-section { padding: 44px 0; }
-
-h1 {
-  font-size: clamp(32px, 5.5vw, 54px);
-  line-height: 1.35; margin: 18px 0;
-  color: #fff; text-align: center;
-}
-h1 strong { color: var(--accent); }
-h2 { font-size: 32px; color: #fff; }
-h3 { font-size: 24px; color: #fff; text-align: center; }
-p { color: var(--muted); }
-strong { color: var(--text); }
-a { color: var(--accent); }
-
-/* الروابط السريعة أول الموقع */
-main > section:first-of-type {
-  display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  padding-top: 30px;
-}
-main > section:first-of-type > div {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 22px; text-align: center;
-  transition: .25s;
-}
-main > section:first-of-type > div:hover {
-  background: var(--card-hover); border-color: var(--accent);
-  transform: translateY(-4px); box-shadow: var(--shadow);
-}
-main > section:first-of-type a {
-  color: var(--text); text-decoration: none; font-size: 18px;
-}
-
-/* صورة البطل */
-section img {
-  max-width: 100%; height: auto; display: block;
-  margin: 20px auto; border-radius: 22px;
-  border: 1px solid var(--line); box-shadow: var(--shadow);
-}
-
-/* كروت الكورسات */
-article {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 22px; padding: 26px; margin: 26px 0;
-  box-shadow: var(--shadow); transition: .25s;
-}
-article:hover { background: var(--card-hover); transform: translateY(-4px); }
-article > strong { font-size: 26px; color: #fff; display: block; text-align: center; }
-article img { max-width: 420px; width: 100%; }
-article h4 { color: var(--accent); font-size: 18px; }
-
-details {
-  background: var(--bg-soft); border: 1px solid var(--line);
-  border-radius: 14px; padding: 12px 18px; margin: 14px 0;
-}
-summary { cursor: pointer; font-weight: 700; color: var(--text); }
-ul { padding-right: 22px; }
-li { margin: 6px 0; color: var(--muted); }
-
-hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
-
-/* الأزرار */
-button, input[type="submit"] {
-  background: var(--accent); color: #fff; border: 0;
-  padding: 13px 38px; border-radius: 999px;
-  font-size: 17px; font-weight: 800; cursor: pointer;
-  font-family: inherit; transition: .25s;
-}
-button:hover, input[type="submit"]:hover {
-  background: var(--accent-dark); transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(47, 143, 131, .35);
-}
-
-/* فورم التسجيل */
-#student-form {
-  background: var(--card) !important;
-  border: 1px solid var(--line); border-radius: 22px;
-  padding: 30px !important; box-shadow: var(--shadow);
-  max-width: 520px !important; margin: 24px auto !important;
-}
-#student-form input, #student-form select {
-  width: 100%; padding: 14px 16px !important; font: inherit;
-  background: var(--bg-soft) !important; color: var(--text);
-  border: 1px solid var(--line) !important; border-radius: 14px !important;
-  transition: .25s;
-}
-#student-form input:focus, #student-form select:focus {
-  outline: none; border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px rgba(47, 143, 131, .25);
-}
-#student-form input::placeholder { color: var(--muted); }
-#student-form label { font-weight: 700; color: var(--muted); }
-#student-form button {
-  background: var(--accent) !important; padding: 15px !important;
-  border-radius: 999px !important; font-size: 17px !important;
-}
-#student-form button:hover { background: var(--accent-dark) !important; }
-#student-form-msg { color: var(--good); font-weight: 700; }
-
-/* قائمة الطلاب المسجلين */
-#students-list {
-  max-width: 640px !important; margin: 18px auto !important;
-  display: grid; gap: 12px;
-}
-#students-list li {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 16px; padding: 12px 18px; margin: 0;
-  display: flex; align-items: center; gap: 14px;
-  color: var(--text); transition: .25s;
-}
-#students-list li:hover { border-color: var(--accent); transform: translateY(-2px); }
-#students-list img {
-  width: 52px; height: 52px; border-radius: 50%;
-  object-fit: cover; border: 2px solid var(--accent); margin: 0;
-}
-
-/* جدول الحضور والغياب */
-#attendance-public, #ranking-public {
-  max-width: 720px !important; margin: 18px auto !important;
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 20px; padding: 10px 18px; box-shadow: var(--shadow);
-  overflow-x: auto;
-}
-#attendance-public table, #ranking-public table { width: 100%; border-collapse: collapse; }
-#attendance-public th, #ranking-public th {
-  color: #fff; background: var(--bg-soft);
-  padding: 14px 10px; font-size: 16px;
-  border-bottom: 2px solid var(--accent);
-}
-#attendance-public td, #ranking-public td {
-  padding: 12px 10px; color: var(--muted);
-  border-bottom: 1px solid var(--line); text-align: center;
-}
-#attendance-public td:first-child, #ranking-public td:nth-child(2) { color: var(--text); font-weight: 700; text-align: right; }
-#attendance-public tr:nth-child(even) td, #ranking-public tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
-#attendance-public tr:hover td, #ranking-public tr:hover td { background: rgba(47, 143, 131, .08); }
-
-/* الفوتر */
-footer {
-  background: #1a222f; color: var(--muted); text-align: center;
-  padding: 32px 18px; margin-top: 50px;
-  border-top: 1px solid var(--line);
-}
-footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
-
-/* صندوق شات المساعد */
-#astro-chat-btn {
-  background: var(--accent) !important; border-radius: 999px !important;
-  padding: 14px 24px !important; font-weight: 800;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .4);
-}
-#astro-chat-btn:hover { background: var(--accent-dark) !important; }
-#astro-chat-box {
-  background: var(--card) !important; border: 1px solid var(--line) !important;
-  border-radius: 20px !important; box-shadow: var(--shadow) !important;
-  color: var(--text);
-}
-#astro-chat-input {
-  background: var(--bg-soft) !important; color: var(--text);
-}
-#astro-chat-send { background: var(--accent) !important; font-weight: 800; }
-
-/* الموبايل */
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  section { padding: 30px 0; }
-  article { padding: 20px; }
-  #student-form { padding: 22px !important; }
-  header { justify-content: center; }
-  button, input[type="submit"] { width: 100%; }
-  body > button { width: auto; }
-  #astro-chat-btn { width: auto; }
-}
-
-/* الوضع الفاتح: بيشتغل لما الزرار يضيف كلاس light على body */
-body.light {
-  --bg: #eef1f5;
-  --bg-soft: #e2e8f0;
-  --card: #ffffff;
-  --card-hover: #f6f8fb;
-  --text: #1e293b;
-  --muted: #5b6b80;
-  --line: #cbd5e1;
-  --shadow: 0 14px 34px rgba(30, 41, 59, .14);
-}
-body.light header { background: rgba(238, 241, 245, .94); }
-body.light h1, body.light h2, body.light h3,
-body.light article > strong, body.light #attendance-public th, #ranking-public th { color: #16202e; }
-body.light footer { background: #dbe3ec; }
-body.light #attendance-public tr:nth-child(even) td, #ranking-public tr:nth-child(even) td { background: rgba(30, 41, 59, .03); }
-
-/* علامات الحضور والدفع */
-.mark-ok { color: var(--good); font-size: 22px; font-weight: 900; }
-.mark-no { color: var(--bad); font-size: 22px; font-weight: 900; }
-
-/* الكورسين جنب بعض أفقيًا */
-section:has(article) > div:has(article) {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  align-items: start;
-}
-section:has(article) > div:has(article) > hr { display: none; }
-section:has(article) article { margin: 0; }
-@media (max-width: 760px) {
-  section:has(article) > div:has(article) { grid-template-columns: 1fr; }
-}
-
-/* علامة مشترك في آخر كارت الطالب */
-.subscribed-badge {
-  margin-inline-start: auto;
-  color: var(--good); font-weight: 900; font-size: 15px;
-  border: 1px solid var(--good); border-radius: 999px;
-  padding: 2px 14px; white-space: nowrap;
-}
-
-/* صورة عرفان في زرار المساعد */
-#astro-chat-btn img {
-  width: 44px !important; height: 44px !important;
-  min-width: 44px; margin: 0 !important;
-  border-radius: 50%; object-fit: cover;
-  background: #fff; border: 2px solid #fff;
-  box-shadow: none;
-}
-
-/* بطاقة تعريف الأستاذ جمال */
-.id-card {
-  display: flex; align-items: center; gap: 26px;
-  max-width: 760px; margin: 30px auto;
-  background: linear-gradient(135deg, var(--card), var(--bg-soft));
-  border: 1px solid var(--accent); border-radius: 24px;
-  padding: 26px 30px; box-shadow: var(--shadow);
-  position: relative; overflow: hidden;
-}
-.id-card::before {
-  content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0;
-  width: 8px; background: var(--accent);
-}
-.id-card img {
-  width: 150px !important; height: 150px !important; min-width: 150px;
-  margin: 0 !important; border-radius: 50%;
-  object-fit: cover; border: 4px solid var(--accent);
-  box-shadow: 0 10px 26px rgba(0,0,0,.35);
-}
-.id-card-info h3 { margin: 0 0 10px; text-align: right; color: var(--accent); }
-.id-card-info p { margin: 6px 0; color: var(--muted); font-size: 17px; }
-.id-card-info strong { color: var(--text); }
-@media (max-width: 640px) {
-  .id-card { flex-direction: column; text-align: center; }
-  .id-card-info h3 { text-align: center; }
-}
-
-/* الحضور ومواعيد الحصص جنب بعض */
-.attendance-schedule {
-  display: grid; grid-template-columns: 1.4fr 1fr;
-  gap: 24px; align-items: start; max-width: 1080px; margin: 0 auto;
-}
-.schedule-card {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
-  text-align: center; margin-top: 58px;
-}
-.schedule-card h3 { color: var(--accent); margin-top: 0; }
-.schedule-card p { font-size: 18px; }
-.whatsapp-btn {
-  display: inline-block; margin-top: 12px;
-  background: #25d366; color: #fff; text-decoration: none;
-  font-weight: 900; padding: 13px 28px; border-radius: 999px;
-  transition: .25s;
-}
-.whatsapp-btn:hover { background: #1eb856; transform: translateY(-2px); }
-@media (max-width: 820px) {
-  .attendance-schedule { grid-template-columns: 1fr; }
-  .schedule-card { margin-top: 0; }
-}
-
-/* وسائط الطلاب */
-#upload-form {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 20px; padding: 24px; max-width: 520px;
-  margin: 20px auto; display: grid; gap: 12px; box-shadow: var(--shadow);
-}
-#upload-form input {
-  padding: 13px 16px; font: inherit; color: var(--text);
-  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px;
-}
-#upload-msg { text-align: center; margin: 0; color: var(--good); font-weight: 700; }
-#uploads-gallery {
-  display: grid; gap: 18px; margin-top: 24px;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-}
-.upload-card {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 18px; padding: 12px; box-shadow: var(--shadow);
-  text-align: center; transition: .25s;
-}
-.upload-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-.upload-card img {
-  width: 100%; height: 190px; object-fit: cover;
-  border-radius: 12px; margin: 0;
-}
-.upload-card p { margin: 10px 0 4px; color: var(--muted); font-size: 15px; }
-.pdf-link {
-  display: flex; align-items: center; justify-content: center;
-  height: 190px; font-size: 20px; font-weight: 900;
-  color: var(--accent); text-decoration: none;
-  background: var(--bg-soft); border-radius: 12px;
-}
-
-/* زرار تحميل الوسائط على الهاتف */
-.download-btn {
-  display: inline-block; margin-top: 8px;
-  background: var(--accent); color: #fff; text-decoration: none;
-  font-weight: 900; padding: 9px 26px; border-radius: 999px;
-  transition: .25s;
-}
-.download-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
-
-/* توقيع عرفان جنب اللوجو، خفيف ومبهم */
-.irfan-signature {
-  width: 120px; height: auto; margin: 0;
-  opacity: .5; transform: rotate(-3deg);
-  transition: opacity .3s;
-}
-.irfan-signature:hover { opacity: 1; }
-
-/* أيقونات وشارات احترافية بدل الإيموجي */
-.title-badge {
-  display: inline-block; padding: 3px 12px; border-radius: 999px;
-  border: 1px solid var(--accent); color: var(--accent);
-  font-weight: 800; font-size: 13px; white-space: nowrap;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-}
-.rank {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; border-radius: 50%;
-  border: 1px solid var(--line); color: var(--muted);
-  font-weight: 800; font-size: 14px;
-}
-.rank-1 { background: var(--accent); border-color: var(--accent); color: #fff; }
-.rank-2 { border-color: var(--accent); color: var(--accent); }
-.rank-3 { border-color: var(--muted); color: var(--text); }
-#astro-chat-voice, #astro-chat-speak {
-  display: inline-flex; align-items: center; justify-content: center;
-  color: var(--accent-dark); background: #eef4f3;
-}
-#astro-chat-voice:hover, #astro-chat-speak:hover { background: #dcebe8; }
-.mark-ok, .mark-no {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 24px; border-radius: 50%; font-size: 13px; font-weight: 900;
-}
-.mark-ok { background: rgba(76, 175, 125, .15); color: var(--good); }
-.mark-no { background: rgba(209, 96, 95, .15); color: var(--bad); }
-
-/* إصلاح وضوح أزرار ونصوص صندوق المساعد */
-#astro-chat-box { color: #1f2a37; }
-#astro-chat-chips button {
-  color: #1f2a37 !important;
-  background: #eef4f3 !important;
-  border: 1px solid #c8d8d5 !important;
-  font-weight: 800;
-  box-shadow: none;
-}
-#astro-chat-chips button:hover {
-  color: #ffffff !important;
-  background: var(--accent) !important;
-  transform: none;
-  box-shadow: none;
-}
-#astro-chat-name, #astro-chat-input { color: #1f2a37; background: #ffffff; }
-#astro-chat-name::placeholder, #astro-chat-input::placeholder { color: #7a8794; }
-#astro-chat-log { color: #1f2a37; }
-
-/* توافق كامل مع الهواتف والكمبيوترات */
-html, body { overflow-x: hidden; max-width: 100%; }
-img, video, iframe { max-width: 100%; height: auto; }
-h1 { font-size: clamp(28px, 6vw, 52px); line-height: 1.35; }
-h2 { font-size: clamp(24px, 4.5vw, 36px); }
-h3 { font-size: clamp(20px, 3.5vw, 26px); }
-main { width: min(1180px, 100%); }
-#attendance-public, #ranking-public { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-#attendance-public table, #ranking-public table { min-width: 520px; }
-input, select, textarea { font-size: 16px; }
-button, nav a, #astro-chat-chips button { min-height: 44px; }
-@media (min-width: 1400px) {
-  main { width: min(1280px, 100%); }
-  body { font-size: 18px; }
-}
-@media (max-width: 820px) {
-  header { flex-wrap: wrap; justify-content: center; text-align: center; padding: 10px 4%; }
-  nav { gap: 8px; padding-inline: 4%; }
-  nav a { padding: 8px 14px; font-size: 15px; }
-  section { padding: 30px 0; }
-  .irfan-signature { width: 84px !important; }
-}
-@media (max-width: 640px) {
-  body { font-size: 16px; line-height: 1.8; }
-  main { padding-inline: 12px; }
-  #attendance-public table, #ranking-public table { min-width: 460px; font-size: 14px; }
-  #irfan-chat { inset-inline: 10px auto; bottom: 10px; }
-  #astro-chat-box { width: min(94vw, 360px) !important; max-width: 94vw !important; }
-  #astro-chat-log { height: 46vh !important; }
-  #students-list li { gap: 10px; padding: 12px !important; }
-  article { padding: 18px !important; }
-}
-@media (max-width: 400px) {
-  nav a { padding: 7px 10px; font-size: 14px; }
-  #astro-chat-btn { font-size: 14px !important; padding: 5px 12px 5px 6px !important; }
-  .title-badge { font-size: 12px; padding: 2px 8px; }
-}
-
-/* إصلاح قص الجداول وكارت المواعيد على الموبايل */
-.attendance-schedule > * { min-width: 0; }
-#attendance-public, #ranking-public {
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-inline: contain;
-}
-#attendance-public table, #ranking-public table {
-  min-width: 520px;
-  width: 100%;
-  table-layout: auto;
-}
-#attendance-public th, #ranking-public th,
-#attendance-public td, #ranking-public td {
-  padding: 10px 6px; word-break: break-word;
-}
-.schedule-card { overflow-wrap: break-word; }
-.schedule-card p { white-space: normal; }
-@media (max-width: 640px) {
-  #attendance-public table, #ranking-public table { min-width: 460px; font-size: 13px; }
-  #attendance-public th, #ranking-public th,
-  #attendance-public td, #ranking-public td { padding: 8px 4px; }
-  .schedule-card { padding: 20px 14px; }
-  .schedule-card p { font-size: 16px; }
-}
-
-/* شارات ألقاب أكاديمية مميزة */
-.title-badge {
-  gap: 6px; align-items: center;
-  letter-spacing: .2px;
-}
-.title-badge svg { flex: none; }
-.tier-start { border-color: var(--line); color: var(--muted); background: transparent; }
-.tier-hunter { border-color: #4caf7d; color: #7fd6a8; background: rgba(76,175,125,.12); }
-.tier-genius { border-color: #5b8def; color: #a9c6ff; background: rgba(91,141,239,.14); }
-.tier-arab { border-color: #9b7ede; color: #cdbcf5; background: rgba(155,126,222,.15); }
-.tier-master {
-  border: 1px solid var(--accent); color: #ffffff;
-  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-  box-shadow: 0 6px 18px rgba(29,43,46,.18);
-  padding: 5px 14px; font-size: 14px;
-}
-body.light .tier-hunter { color: #1e7a4c; }
-body.light .tier-genius { color: #2f5fc0; }
-body.light .tier-arab { color: #6a4fc0; }
-
-/* منصة سيد المجموعة فوق الترتيب */
-#master-podium { max-width: 720px; margin: 18px auto; }
-.master-card {
-  text-align: center; padding: 28px 20px;
-  border: 1px solid var(--accent); border-radius: 24px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, transparent), var(--card) 55%);
-  box-shadow: 0 18px 40px rgba(0,0,0,.30);
-}
-.master-photo {
-  width: 118px; height: 118px; border-radius: 50%;
-  object-fit: cover; margin: 0 auto 14px; display: block;
-  border: 3px solid var(--accent);
-  box-shadow: 0 10px 26px rgba(47,143,131,.40);
-}
-.master-initial {
-  display: flex; align-items: center; justify-content: center;
-  font-size: 46px; font-weight: 900; color: #fff; background: var(--accent-dark);
-}
-.master-title {
-  display: inline-block; padding: 5px 18px; border-radius: 999px;
-  color: #fff; font-weight: 900; letter-spacing: .3px;
-  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-}
-.master-name { font-size: clamp(24px, 5vw, 34px); font-weight: 900; color: #fff; margin-top: 12px; }
-body.light .master-name { color: #1f2a37; }
-.master-stats { color: var(--muted); font-weight: 700; margin-top: 6px; }
-.master-empty p { margin: 12px 0 0; }
-
-/* تسهيل تجربة المستخدم */
-.countdown { font-weight: 900; color: var(--accent); }
-.student-search {
-  display: block; width: min(520px, 100%); margin: 14px auto;
-  padding: 13px 16px; border-radius: 999px; font: inherit;
-  color: var(--text); background: var(--bg-soft); border: 1px solid var(--line);
-}
-.student-search:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
-#back-top {
-  position: fixed; bottom: 18px; inset-inline-end: 16px; z-index: 9998;
-  width: 48px; height: 48px; padding: 0; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none; transition: .25s;
-}
-#back-top.show { opacity: 1; pointer-events: auto; }
-
-/* حائط الشرف: شهايد الطلاب */
-#cert-form {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 20px; padding: 24px; max-width: 520px;
-  margin: 20px auto; display: grid; gap: 12px; box-shadow: var(--shadow);
-}
-#cert-form input {
-  padding: 13px 16px; font: inherit; color: var(--text);
-  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px;
-}
-#cert-msg { text-align: center; margin: 0; color: var(--good); font-weight: 700; }
-#cert-gallery {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 18px; max-width: 1080px; margin: 0 auto;
-}
-.cert-card {
-  margin: 0; background: var(--card); border: 1px solid var(--accent);
-  border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
-  transition: .25s;
-}
-.cert-card:hover { transform: translateY(-4px); }
-.cert-card img { width: 100%; height: 200px; object-fit: cover; cursor: zoom-in; display: block; }
-.cert-card figcaption { padding: 14px; text-align: center; display: grid; gap: 4px; }
-.cert-card figcaption strong { font-size: 18px; }
-.cert-card figcaption span { color: var(--muted); font-size: 14px; }
-
-/* طبقة تحسين تجربة الاستخدام — ديسمبر 2026 */
-:root {
-  --content-gutter: clamp(14px, 3vw, 28px);
-  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
-}
-
-html {
-  scroll-padding-top: 88px;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  min-width: 320px;
-  overflow-wrap: anywhere;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-main {
-  padding-inline: var(--content-gutter);
-}
-
-header,
-nav,
-main,
-section,
-article,
-footer,
-.attendance-schedule,
-.id-card,
-#student-form,
-#upload-form,
-#cert-form {
-  min-width: 0;
-}
-
-img,
-video,
-iframe,
-canvas,
-svg {
-  max-width: 100%;
-}
-
-input,
-select,
-textarea,
-button {
-  max-width: 100%;
-}
-
-input,
-select,
-textarea {
-  min-height: 44px;
-}
-
-button,
-a,
-input,
-select,
-textarea,
-summary {
-  -webkit-tap-highlight-color: transparent;
-}
-
-:where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  box-shadow: var(--focus-ring);
-}
-
-/* قوائم التنقل لا تزاحم محتوى الصفحة على الشاشات الصغيرة */
-#page-nav {
-  max-width: calc(100vw - 20px) !important;
-  padding: 6px !important;
-  gap: 4px !important;
-}
-
-#page-nav button {
-  min-width: 0;
-  min-height: 40px;
-  white-space: nowrap;
-}
-
-/* النوافذ والمساعد يظلان داخل مساحة العرض */
-#astro-chat-box {
-  max-width: min(360px, calc(100vw - 24px)) !important;
-  max-height: min(72dvh, 620px) !important;
-}
-
-#astro-chat-log {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-/* الكروت والشبكات لا تفرض عرضًا أكبر من الشاشة */
-#uploads-gallery,
-#cert-gallery {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-}
-
-#students-list li {
-  min-width: 0;
-  flex-wrap: wrap;
-}
-
-#students-list li > * {
-  min-width: 0;
-}
-
-.subscribed-badge {
-  max-width: 100%;
-}
-
-/* الجداول تحافظ على قابلية القراءة مع تمرير أفقي محلي عند الضرورة */
-#attendance-public,
-#ranking-public {
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
-}
-
-#attendance-public table,
-#ranking-public table {
-  width: 100%;
-}
-
-@media (max-width: 640px) {
-  body {
-    font-size: 15.5px;
-    line-height: 1.75;
-  }
-
-  main {
-    padding-inline: 14px;
-    padding-bottom: calc(104px + env(safe-area-inset-bottom));
-  }
-
-  header {
-    gap: 8px;
-    padding: 10px 14px;
-  }
-
-  header img {
-    width: 42px;
-    height: 42px;
-  }
-
-  header a {
-    font-size: 17px;
-  }
-
-  nav {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
-    padding: 10px 14px 6px;
-  }
-
-  nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  nav a {
-    flex: 0 0 auto;
-    min-height: 42px;
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 13px;
-  }
-
-  h1 {
-    font-size: clamp(25px, 7vw, 34px);
-    line-height: 1.4;
-  }
-
-  h2 {
-    font-size: clamp(21px, 5.8vw, 28px);
-  }
-
-  h3 {
-    font-size: clamp(18px, 5vw, 23px);
-  }
-
-  section {
-    padding-block: 24px;
-  }
-
-  article {
-    margin-block: 16px;
-    padding: 16px !important;
-    border-radius: 18px;
-  }
-
-  article > strong {
-    font-size: 21px;
-  }
-
-  #student-form,
-  #upload-form,
-  #cert-form {
-    padding: 18px !important;
-    border-radius: 18px;
-  }
-
-  #page-nav {
-    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
-    width: max-content;
-    max-width: calc(100vw - 16px) !important;
-    overflow-x: auto;
-    justify-content: flex-start;
-    scrollbar-width: none;
-  }
-
-  #page-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  #page-nav button {
-    flex: 0 0 auto !important;
-    padding: 7px 10px !important;
-    font-size: 12px !important;
-  }
-
-  #irfan-chat {
-    top: auto !important;
-    bottom: calc(70px + env(safe-area-inset-bottom)) !important;
-    left: 10px !important;
-    right: auto !important;
-    max-width: calc(100vw - 20px);
-  }
-
-  #astro-chat-btn {
-    gap: 7px !important;
-    font-size: 14px !important;
-    padding: 5px 12px 5px 6px !important;
-  }
-
-  #astro-chat-btn img {
-    width: 42px !important;
-    height: 42px !important;
-  }
-
-  #astro-chat-box {
-    width: min(360px, calc(100vw - 20px)) !important;
-    max-width: calc(100vw - 20px) !important;
-    max-height: 60dvh !important;
-  }
-
-  #notify-btn {
-    bottom: calc(126px + env(safe-area-inset-bottom)) !important;
-    inset-inline-end: 12px !important;
-  }
-
-  #back-top {
-    bottom: calc(72px + env(safe-area-inset-bottom));
-    inset-inline-end: 12px;
-  }
-
-  .id-card {
-    gap: 16px;
-    padding: 20px 16px;
-  }
-
-  .id-card img {
-    width: 116px !important;
-    height: 116px !important;
-    min-width: 116px;
-  }
-
-  .master-card {
-    padding: 22px 14px;
-  }
-
-  .master-photo {
-    width: 96px;
-    height: 96px;
-  }
-
-  .attendance-schedule {
-    gap: 14px;
-  }
-
-  .schedule-card {
-    padding: 18px 14px;
-  }
-
-  .whatsapp-btn,
-  .download-btn {
-    max-width: 100%;
-    white-space: normal;
-  }
-
-  footer {
-    padding-bottom: calc(36px + env(safe-area-inset-bottom));
-  }
-}
-
-@media (max-width: 380px) {
-  main {
-    padding-inline: 10px;
-  }
-
-  #page-nav button {
-    padding-inline: 8px !important;
-    font-size: 11px !important;
-  }
-
-  #students-list li {
-    align-items: flex-start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-
-/* مراجعة نهائية: تمرير الجداول داخل بطاقاتها مع إبقاء الصفحة ثابتة العرض */
-#attendance-public,
-#ranking-public {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-}
-#attendance-public table,
-#ranking-public table {
-  min-width: 520px;
-  width: 100%;
-}
-@media (max-width: 640px) {
-  #attendance-public table,
-  #ranking-public table { min-width: 460px; }
-  #attendance-public,
-  #ranking-public { scrollbar-width: thin; }
-}
-
-
-/* GK Verses v4 — unified editorial design system */
+/* GK VERSES — Editorial learning platform design system */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 :root{
-  --bg:#f4f7fb;--bg-soft:#edf2f8;--card:#fff;--card-hover:#f8faff;
-  --text:#17263d;--muted:#64748b;--line:#dce4ee;
-  --shadow:0 12px 34px rgba(27,47,78,.075);
-  --radius:22px;--content-width:1160px;
+  color-scheme:light;
+  --bg:#f3f5f3;--surface:#fff;--surface-2:#f7f9f8;--surface-3:#eaf0ee;
+  --ink:#1d3039;--muted:#687a80;--line:#dce5e2;
+  --accent:#416e78;--accent-dark:#315761;--accent-soft:#e7eff0;
+  --good:#28785d;--bad:#b95750;--radius:22px;
+  --shadow:0 12px 34px rgba(27,48,57,.07);--shadow-lg:0 24px 60px rgba(27,48,57,.11);
+  --content:1160px;--gutter:clamp(16px,3.2vw,38px);
 }
-body{background:var(--bg)!important;color:var(--text);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85;letter-spacing:0}
-body.light{--bg:#f4f7fb;--bg-soft:#edf2f8;--card:#fff;--card-hover:#f8faff;--text:#17263d;--muted:#64748b;--line:#dce4ee;--shadow:0 12px 34px rgba(27,47,78,.075)}
-body,button,input,select,textarea{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif}
-header{min-height:78px;padding:10px clamp(16px,4vw,54px);background:rgba(255,255,255,.92)!important;border-bottom:1px solid var(--line);box-shadow:0 4px 22px rgba(27,47,78,.045);backdrop-filter:blur(16px)}
-header>a{width:min(100%,var(--content-width));margin:auto;display:flex;align-items:center;justify-content:center;gap:14px;color:#17263d!important;font-size:clamp(19px,2vw,25px);font-weight:900;letter-spacing:.04em}
-header>a img:first-child{width:52px!important;height:52px!important;object-fit:cover;border-radius:15px;border:1px solid var(--line);box-shadow:none}
-header>a .irfan-signature{width:auto!important;max-width:78px;height:30px!important;object-fit:contain;border:0!important;box-shadow:none!important;margin:0!important;opacity:.78}
-main{max-width:var(--content-width)!important;padding:26px clamp(14px,3vw,30px) 110px!important;margin:auto}
-main>section{padding:clamp(24px,4vw,48px) 0!important}
-main>section:first-of-type{display:block!important;padding-top:22px!important}
-main>section:first-of-type>div{max-width:100%;margin:auto;background:linear-gradient(135deg,#fff 0%,#f1f6fd 100%);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,46px);box-shadow:var(--shadow);text-align:center;overflow:hidden}
-main>section:first-of-type h1{max-width:850px;margin:0 auto 18px!important;font-size:clamp(29px,5vw,52px)!important;line-height:1.45;color:#1d3558!important;letter-spacing:-.035em}
-main>section:first-of-type h1 strong{color:var(--accent)!important}
-main>section:first-of-type #about-gamal{width:min(100%,900px);max-height:460px;object-fit:cover;object-position:center 30%;margin:24px auto;border:0;border-radius:22px;box-shadow:0 16px 36px rgba(27,47,78,.12)}
-main>section:first-of-type span{display:block;color:#53657d;font-size:clamp(15px,1.6vw,18px);line-height:1.9}
-main>section:nth-of-type(2){display:grid;grid-template-columns:1fr;gap:10px}
-main>section:nth-of-type(2)>div:first-child{text-align:center;margin-bottom:4px}
-main>section:nth-of-type(2)>div:first-child h1{margin:0 0 8px!important;font-size:clamp(28px,4vw,40px)!important}
-article{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:24px!important;padding:clamp(18px,3vw,30px)!important;box-shadow:var(--shadow)!important;max-width:850px;margin:18px auto!important;transition:transform .2s ease,border-color .2s ease}
-article:hover{transform:translateY(-2px)!important;border-color:color-mix(in srgb,var(--accent) 35%,var(--line))!important;background:var(--card)!important}
-article>strong{font-size:clamp(21px,3vw,27px)!important;color:#1d3558!important}
-article img{width:min(100%,460px)!important;max-height:300px;object-fit:cover;border-radius:18px!important;box-shadow:none!important;border:1px solid var(--line)!important}
-article p,article span{color:var(--muted);line-height:1.95}
-article h4{font-size:16px!important}
-#form{max-width:900px;margin:0 auto}
-#form>h3,#students{color:#1d3558!important;font-size:clamp(23px,3vw,30px)!important}
-#student-form{width:min(100%,620px)!important;max-width:620px!important;padding:clamp(18px,3vw,30px)!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:var(--shadow)!important;gap:13px!important}
-#student-form input,#student-form select,#student-form textarea,.student-search{min-height:48px;background:#f8fafd!important;color:#17263d!important;border:1px solid #dce4ee!important;border-radius:13px!important;padding:12px 15px!important}
-#student-form input:focus,#student-form select:focus,.student-search:focus{outline:3px solid color-mix(in srgb,var(--accent) 18%,transparent)!important;border-color:var(--accent)!important}
-#student-form button,.subscribe-btn{min-height:48px;border-radius:13px!important;padding:12px 22px!important;box-shadow:none!important}
-#students-list{width:min(100%,720px)!important;max-width:720px!important;gap:10px!important}
-#students-list li{background:#fff!important;border:1px solid var(--line)!important;border-radius:15px!important;padding:11px 14px!important;box-shadow:0 4px 14px rgba(27,47,78,.04)}
-#students-list li img{width:46px!important;height:46px!important;flex:none}
-#attendance-public,#ranking-public{max-width:900px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important}
-#attendance-public th,#ranking-public th{background:#f1f5fa!important;color:#263c5b!important}
-footer{background:#eaf0f7!important;color:#61728a!important;border-top:1px solid var(--line)!important;margin-top:40px!important}
-button,input[type=submit]{font-weight:800;letter-spacing:0}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 42%,white);outline-offset:3px}
-#page-nav{bottom:max(12px,env(safe-area-inset-bottom))!important;padding:6px!important;gap:5px!important;background:rgba(255,255,255,.94)!important;border:1px solid #dce4ee!important;box-shadow:0 12px 34px rgba(27,47,78,.16)!important;max-width:calc(100vw - 20px)!important;overflow-x:auto!important;scrollbar-width:none}
-#page-nav::-webkit-scrollbar{display:none}
-#page-nav button{width:auto!important;min-width:max-content;padding:9px 15px!important;color:#52647d!important;font-size:13px!important;min-height:40px}
-#page-nav button.active{color:#fff!important}
-#astro-chat-box{border-radius:20px!important;box-shadow:0 18px 50px rgba(27,47,78,.2)!important}
-@media(max-width:700px){
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;min-width:320px;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+::selection{background:#d7e5e5;color:var(--ink)}
+a{color:var(--accent-dark);text-decoration:none}
+img,video,iframe,svg{max-width:100%}
+button,input,select,textarea{font:inherit;max-width:100%}
+button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,white);outline-offset:3px}
+.skip-link{position:fixed;top:10px;right:10px;z-index:10000;padding:9px 15px;background:var(--ink);color:#fff;border-radius:10px;transform:translateY(-160%)}
+.skip-link:focus{transform:none}
+
+/* Brand header */
+body>header{position:sticky;top:0;z-index:40;background:rgba(249,251,250,.91);backdrop-filter:blur(18px);border-bottom:1px solid rgba(220,229,226,.85);padding:0 var(--gutter)}
+body>header>a{width:min(var(--content),100%);min-height:82px;margin:auto;display:flex;align-items:center;gap:15px;color:var(--ink);text-decoration:none}
+body>header>a img:first-child{width:54px;height:54px;object-fit:cover;border-radius:16px;border:1px solid var(--line);box-shadow:0 5px 16px rgba(27,48,57,.08)}
+body>header>a span{font-size:19px;font-weight:900;letter-spacing:.12em;direction:ltr}
+.irfan-signature{width:94px!important;height:auto;margin:0 0 0 auto!important;opacity:.52;box-shadow:none!important;border:0!important}
+#theme-btn{position:fixed!important;top:19px!important;inset-inline-start:var(--gutter)!important;inset-inline-end:auto!important;width:42px!important;height:42px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--surface)!important;box-shadow:0 5px 18px rgba(27,48,57,.08)!important;padding:9px!important}
+#theme-btn img{width:21px;height:21px;object-fit:contain}
+
+/* Main layout and hero */
+main#main-content{width:min(var(--content),100%);margin:0 auto;padding:0 var(--gutter) 130px}
+main>section{padding:clamp(34px,5vw,66px) 0;border-bottom:1px solid var(--line)}
+main>section:first-of-type{padding-top:clamp(28px,5vw,58px)}
+main>section:first-of-type>div{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(22px,4vw,54px);position:relative}
+main>section:first-of-type>div>span:first-child{grid-column:1;grid-row:1;align-self:end}
+main>section:first-of-type h1{font-size:clamp(32px,4.6vw,58px);line-height:1.35;letter-spacing:-.045em;text-align:right;margin:0 0 16px;color:var(--ink)!important;font-weight:900}
+main>section:first-of-type h1 strong{color:var(--accent)!important;display:inline-block}
+#about-gamal{grid-column:2;grid-row:1/span 3;width:100%;height:clamp(250px,35vw,430px);object-fit:cover;object-position:center;border:0;border-radius:30px;margin:0;box-shadow:var(--shadow-lg);background:var(--surface-3)}
+main>section:first-of-type>div>span:last-child{grid-column:1;grid-row:2;display:block;padding:17px 20px;border-right:3px solid var(--accent);background:var(--surface);border-radius:0 14px 14px 0;color:var(--muted);font-weight:600}
+main>section:first-of-type>div>span:last-child strong{color:var(--accent-dark);white-space:nowrap}
+
+/* Section headings */
+main h1,main h2,main h3,main h4{color:var(--ink);letter-spacing:-.025em}
+main h2,main h3{font-weight:900}
+main>section:nth-of-type(2)>div:first-child{text-align:right;margin-bottom:24px}
+main>section:nth-of-type(2)>div:first-child h1{font-size:clamp(28px,3.8vw,42px);text-align:right;margin:0 0 4px;color:var(--ink)!important}
+main>section:nth-of-type(2)>div:first-child p{color:var(--muted);margin:0}
+main>section:nth-of-type(2)>div:first-child h1:after{content:"";display:block;width:56px;height:4px;margin-top:12px;border-radius:9px;background:var(--accent)}
+
+/* Course cards */
+article{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,30px);margin:0;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+article:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#c5d5d2}
+article>strong{display:block;text-align:right;font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--ink);margin-bottom:15px}
+article img{width:100%;max-width:100%;height:clamp(190px,27vw,310px);object-fit:cover;border-radius:18px;margin:0 0 20px;border:1px solid var(--line);box-shadow:none}
+article p{color:var(--muted);line-height:1.95}
+article p strong{color:var(--ink)}
+article h4{font-size:16px;color:var(--accent-dark);margin:14px 0}
+article details{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0}
+article summary{font-weight:800;color:var(--accent-dark);cursor:pointer}
+article button.subscribe-btn{margin-top:8px}
+
+/* Forms and content blocks */
+#form{padding-top:36px}
+#form>h3,#certificates>h3,#uploads-section>h3{font-size:clamp(24px,3.2vw,34px);text-align:right!important;margin:0 0 18px!important}
+#student-form,#upload-form,#cert-form{width:min(720px,100%)!important;max-width:720px!important;margin:18px 0 34px!important;padding:clamp(18px,3vw,28px)!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px!important;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:var(--shadow)!important}
+#student-form input,#student-form select,#upload-form input,#cert-form input{width:100%;min-width:0;min-height:50px;padding:12px 15px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:var(--surface-2)!important;color:var(--ink)!important;text-align:right}
+#student-form input:focus,#student-form select:focus,#upload-form input:focus,#cert-form input:focus{outline:0;border-color:var(--accent)!important;box-shadow:0 0 0 4px var(--accent-soft)}
+#student-form label{grid-column:span 1;color:var(--muted);font-weight:700}
+#student-form label input{margin-top:8px}
+#student-form label:has(input[type=checkbox]){grid-column:1/-1;display:flex!important;align-items:center;gap:12px;padding:12px 14px!important;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+#student-form input[type=checkbox]{width:20px!important;min-height:20px;height:20px;margin:0;accent-color:var(--accent)}
+#student-form button,#upload-form button,#cert-form button{grid-column:1/-1;min-height:52px;padding:12px 22px!important;border:0!important;border-radius:13px!important;background:var(--ink)!important;color:white!important;font-weight:900;box-shadow:none!important}
+#student-form button:hover,#upload-form button:hover,#cert-form button:hover{background:var(--accent-dark)!important;transform:translateY(-1px)}
+#student-form-msg,#upload-msg,#cert-msg{grid-column:1/-1;text-align:right!important;margin:0!important;color:var(--good);font-weight:800}
+#student-search{width:min(460px,100%);margin:0 0 14px;padding:13px 17px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink)}
+#students-list{max-width:100%!important;margin:14px 0 36px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0!important;list-style:none}
+#students-list li{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:12px 14px!important;display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;box-shadow:0 4px 14px rgba(27,48,57,.035)}
+#students-list li img{width:46px!important;height:46px!important;flex:0 0 46px;object-fit:cover;border-radius:13px;margin:0;border:0}
+.subscribed-badge{margin-inline-start:auto;color:var(--good);font-size:12px;font-weight:900;white-space:nowrap}
+
+/* Attendance, schedule and ranking */
+.attendance-schedule{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:20px;align-items:start;margin:26px 0}
+.attendance-schedule h3,#ranking{font-size:clamp(22px,3vw,30px);text-align:right!important;margin:0 0 16px!important}
+#attendance-public,#ranking-public{max-width:100%!important;margin:0!important;padding:0!important;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+#attendance-public table,#ranking-public table{width:100%;min-width:480px;border-collapse:separate;border-spacing:0;margin:0}
+#attendance-public th,#ranking-public th{padding:14px 13px;background:#edf2f1;color:var(--ink);font-size:13px;font-weight:900;white-space:nowrap;border-bottom:1px solid var(--line)}
+#attendance-public td,#ranking-public td{padding:12px 13px;color:var(--muted);border-bottom:1px solid #edf1ef;text-align:center}
+#attendance-public tr:last-child td,#ranking-public tr:last-child td{border-bottom:0}
+#attendance-public td:first-child,#ranking-public td:nth-child(2){text-align:right;color:var(--ink);font-weight:800}
+.schedule-card{margin:0!important;padding:23px!important;border:1px solid var(--line)!important;border-radius:20px!important;background:var(--ink)!important;color:#fff;box-shadow:var(--shadow)!important;text-align:right}
+.schedule-card h3{color:#fff!important;text-align:right!important;margin:0 0 14px}
+.schedule-card p{color:#d4e0e1!important;margin:8px 0}
+.schedule-card strong{color:#fff}
+.schedule-card .countdown{color:#b9d3d0!important;font-weight:900}
+.whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:11px 17px;border-radius:12px;background:#e8f0ed;color:#234b48;font-weight:900}
+#master-podium{max-width:100%;margin:14px 0}
+.master-card{background:linear-gradient(145deg,#e8efed,#fff 70%);border:1px solid #cbd9d5;border-radius:22px;box-shadow:var(--shadow);padding:24px}
+.master-photo{width:96px;height:96px;border-radius:22px;border:3px solid white;box-shadow:0 5px 20px rgba(27,48,57,.12)}
+.master-title{background:var(--ink);border-radius:8px;letter-spacing:0}
+.master-name{color:var(--ink)!important}
+.title-badge{border-radius:8px}
+#certificates,#uploads-section{padding:44px 0}
+#certificates>p,#uploads-section>p{color:var(--muted);text-align:right!important}
+#cert-gallery,#uploads-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px;margin-top:20px}
+.cert-card,.upload-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.cert-card img,.upload-card img{width:100%;height:190px;object-fit:cover;margin:0;border:0;border-radius:0}
+.cert-card figcaption{padding:14px;text-align:right}
+
+/* Bottom navigation, chat and utilities */
+#page-nav{position:fixed!important;left:50%!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;z-index:9997!important;display:flex!important;gap:5px!important;width:max-content;max-width:calc(100vw - 24px)!important;padding:7px!important;border:1px solid rgba(210,222,218,.9)!important;border-radius:17px!important;background:rgba(255,255,255,.94)!important;box-shadow:0 14px 40px rgba(25,45,53,.16)!important;backdrop-filter:blur(18px)}
+#page-nav button{flex:0 1 auto!important;min-width:0;min-height:42px;padding:8px 15px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:var(--muted)!important;font-size:13px!important;font-weight:800!important;white-space:nowrap;box-shadow:none!important}
+#page-nav button.active{background:var(--ink)!important;color:#fff!important}
+body> a[href="/"]{bottom:84px!important;left:var(--gutter)!important;border-color:var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;box-shadow:var(--shadow)!important}
+#irfan-chat{top:auto!important;left:var(--gutter)!important;bottom:88px!important;align-items:flex-start!important}
+#astro-chat-btn{display:flex!important;align-items:center!important;gap:9px!important;min-height:54px!important;padding:5px 16px 5px 6px!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:16px!important;background:var(--ink)!important;color:#fff!important;font-size:14px!important;box-shadow:0 12px 30px rgba(25,45,53,.2)!important}
+#astro-chat-btn img{width:42px!important;height:42px!important;border:2px solid rgba(255,255,255,.75)!important}
+#astro-chat-box{width:min(360px,calc(100vw - 28px))!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--shadow-lg)!important}
+#astro-chat-log{background:#fbfcfb}
+#astro-chat-chips button{min-height:34px!important;padding:6px 10px!important;border-radius:9px!important}
+#notify-btn{box-shadow:0 8px 22px rgba(25,45,53,.18)!important}
+footer{padding:30px var(--gutter) 120px!important;background:#e9eeec!important;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+footer p{margin:5px 0;color:var(--muted)}
+
+/* Dark theme remains optional, but polished and restrained */
+body:not(.light){--bg:#18262d;--surface:#22343c;--surface-2:#263a42;--surface-3:#30474f;--ink:#edf3f2;--muted:#a8b9b9;--line:#3a5057;--accent:#86aaa5;--accent-dark:#a9c7c2;--accent-soft:#2b454b;--shadow:0 12px 34px rgba(0,0,0,.16);--shadow-lg:0 24px 60px rgba(0,0,0,.24);color-scheme:dark}
+body:not(.light)>header{background:rgba(24,38,45,.92)}
+body:not(.light) .schedule-card{background:#101e25!important}
+body:not(.light) #attendance-public th,body:not(.light) #ranking-public th{background:#2b4149;color:var(--ink)}
+body:not(.light) #page-nav{background:rgba(34,52,60,.95)!important}
+body:not(.light) #page-nav button.active{background:#dce9e6!important;color:#1d3039!important}
+
+@media(max-width:820px){
+ main>section:first-of-type>div{grid-template-columns:1fr;gap:18px}
+ main>section:first-of-type>div>span:first-child,main>section:first-of-type>div>span:last-child,#about-gamal{grid-column:1;grid-row:auto}
+ #about-gamal{height:clamp(220px,55vw,360px);order:2}
+ main>section:first-of-type>div>span:first-child{order:1}
+ main>section:first-of-type>div>span:last-child{order:3}
+ .attendance-schedule{grid-template-columns:1fr}
+ .schedule-card{margin-top:0!important}
+}
+@media(max-width:600px){
  body{font-size:15px;line-height:1.8}
- header{min-height:66px;padding:8px 12px}
- header>a{gap:9px;font-size:18px}
- header>a img:first-child{width:43px!important;height:43px!important;border-radius:12px}
- header>a .irfan-signature{max-width:58px;height:24px!important}
- main{padding:14px 12px calc(112px + env(safe-area-inset-bottom))!important}
- main>section:first-of-type>div{border-radius:20px;padding:20px 15px}
- main>section:first-of-type #about-gamal{max-height:330px;border-radius:15px;margin:16px auto}
- article{margin:12px auto!important;border-radius:18px!important;padding:18px 15px!important}
- #student-form{border-radius:18px!important}
- #page-nav{width:max-content!important;max-width:calc(100vw - 16px)!important;left:50%!important;transform:translateX(-50%)!important}
- #page-nav button{flex:0 0 auto!important;padding:8px 12px!important;font-size:12px!important}
- button,input[type=submit]{max-width:100%}
+ body>header>a{min-height:68px;gap:10px}
+ body>header>a img:first-child{width:44px;height:44px;border-radius:13px}
+ body>header>a span{font-size:16px}
+ .irfan-signature{width:70px!important}
+ #theme-btn{top:13px!important;width:38px!important;height:38px!important}
+ main#main-content{padding-bottom:150px}
+ main>section{padding:34px 0}
+ main>section:first-of-type h1{font-size:clamp(29px,8vw,40px)}
+ #student-form,#upload-form,#cert-form{grid-template-columns:1fr;padding:17px!important;border-radius:18px!important}
+ #student-form>*{grid-column:1/-1}
+ #students-list{grid-template-columns:1fr}
+ #students-list li{padding:10px 12px!important}
+ .attendance-schedule{gap:16px}
+ #attendance-public table,#ranking-public table{min-width:450px}
+ #page-nav{width:calc(100vw - 18px)!important;justify-content:space-between!important;bottom:calc(7px + env(safe-area-inset-bottom))!important}
+ #page-nav button{flex:1 1 0!important;padding:8px 4px!important;font-size:11px!important;min-height:42px!important}
+ #irfan-chat{left:10px!important;bottom:74px!important}
+ #astro-chat-btn{min-height:48px!important;font-size:12px!important;padding:4px 11px 4px 5px!important}
+ #astro-chat-btn img{width:36px!important;height:36px!important}
+ body>a[href="/"]{bottom:74px!important;left:10px!important;font-size:11px!important;padding:7px 10px!important}
+ #notify-btn{bottom:132px!important}
+ footer{padding-bottom:140px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-body:not(.light){--bg:#101826;--bg-soft:#162033;--card:#1a2639;--card-hover:#1f2d44;--text:#e8eef7;--muted:#a7b4c6;--line:#2b3a52;--shadow:0 12px 34px rgba(0,0,0,.35)}
-body:not(.light) header{background:rgba(16,24,38,.94)!important}
-body:not(.light) header>a{color:#e8eef7!important}
-body:not(.light) main>section:first-of-type>div{background:linear-gradient(135deg,#1a2639,#162033)}
-body:not(.light) main>section:first-of-type h1{color:#e8eef7!important}
-body:not(.light) main>section:first-of-type span{color:#a7b4c6}
+/* Editorial labels and section rhythm */
+main>section:first-of-type h1::before{content:"GK VERSES · LEARNING PORTAL";display:block;margin-bottom:13px;color:var(--accent);font:800 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.16em;direction:ltr;text-align:right}
+#students::before{content:"STUDENT COMMUNITY";display:block;color:var(--accent);font:800 10px/1.4 "Segoe UI",sans-serif;letter-spacing:.14em;margin-bottom:7px;text-align:right}
+#attendance::before{content:"ATTENDANCE RECORD";display:block;color:var(--accent);font:800 10px/1.4 "Segoe UI",sans-serif;letter-spacing:.14em;margin-bottom:7px;text-align:right}
+#ranking::before{content:"ACADEMIC PERFORMANCE";display:block;color:var(--accent);font:800 10px/1.4 "Segoe UI",sans-serif;letter-spacing:.14em;margin-bottom:7px;text-align:right}
+#certificates>h3::before,#uploads-section>h3::before{display:block;color:var(--accent);font:800 10px/1.4 "Segoe UI",sans-serif;letter-spacing:.14em;margin-bottom:7px;text-align:right}
+#certificates>h3::before{content:"RECOGNITION"}#uploads-section>h3::before{content:"STUDENT MEDIA"}
