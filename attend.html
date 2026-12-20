@@ -3,20 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#426f78">
+<meta name="theme-color" content="#2f8f83">
 <link rel="manifest" href="manifest.json">
-<title>GK Verses | مركز القيادة والتحليل</title>
+<title>غرفة تحكم عرفان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="attend.css?v=1">
+<style>
+:root{--bg:#eef3f1;--panel:#ffffff;--panel2:#f7faf9;--line:#d7e2de;--text:#1d2b2e;--muted:#5d726e;--accent:#2f8f83;--accent2:#256f66;--accent3:#4aa398;--danger:#c94f49}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(47,143,131,.14),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(47,143,131,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(47,143,131,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.mono{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:embed}
+#login{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(238,243,241,.92);backdrop-filter:blur(10px)}
+.login-card{width:min(430px,100%);background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:38px 30px;text-align:center;box-shadow:0 24px 60px rgba(29,43,46,.16)}
+.login-card .sigil{width:74px;height:74px;margin:0 auto 16px;border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent2);box-shadow:0 0 34px rgba(47,143,131,.35)}
+.login-card h1{font-family:Amiri,serif;font-size:38px;margin:0 0 6px}
+.login-card p{color:var(--muted);margin:0 0 22px}
+.login-card input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#ffffff;color:var(--text);font:inherit;text-align:center;letter-spacing:2px}
+.login-card input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+#login-msg{min-height:24px;color:var(--danger);font-weight:700;margin-top:12px}
+#welcome{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:radial-gradient(700px 420px at 50% 40%,rgba(47,143,131,.20),transparent 65%),#eef3f1;text-align:center}
+#welcome.show{display:flex;animation:welcomeFade 2.6s ease forwards}
+#welcome .hello{font-family:Amiri,serif;font-size:clamp(52px,11vw,96px);line-height:1.25;background:linear-gradient(120deg,var(--text),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s ease}
+#welcome .sub{color:var(--muted);font-size:18px;margin-top:8px}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes welcomeFade{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1080px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:Amiri,serif;font-size:27px}.brand span{color:var(--accent2)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid transparent}
+nav a:hover{color:var(--text);border-color:var(--line);background:var(--panel)}
+#logout{background:transparent;border:1px solid var(--line);color:var(--muted)}
+main{position:relative;max-width:1080px;margin:auto;padding:26px 18px 70px}
+.hero{padding:30px 6px 8px}.hero h2{font-family:Amiri,serif;font-size:clamp(34px,6vw,52px);margin:0}.hero p{color:var(--muted);max-width:640px;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px}
+.stat b{font-size:34px;display:block;color:var(--accent2)}.stat span{color:var(--muted);font-weight:700}
+section.panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:26px;margin:20px 0;box-shadow:0 14px 34px rgba(29,43,46,.10);scroll-margin-top:92px}
+section.panel h2{margin:0 0 8px;font-size:26px}section.panel>p{color:var(--muted);line-height:1.9}
+button{background:linear-gradient(135deg,var(--accent),#256f66);color:#fff;border:0;padding:12px 20px;border-radius:13px;cursor:pointer;font:inherit;font-weight:900;min-height:46px}
+button:hover{filter:brightness(1.12)}button:active{transform:scale(.98)}
+input,select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff;color:var(--text);font:inherit;max-width:100%}
+input:focus,select:focus{outline:2px solid var(--accent)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:middle}
+th{color:var(--accent2)}
+#msg,#cert-msg{font-weight:800;color:var(--accent2);min-height:24px}
+form.grid{display:grid;gap:12px;max-width:560px}
+#toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:#ffffff;border:1.5px solid var(--accent);color:var(--text);padding:13px 22px;border-radius:999px;font-weight:900;transition:.35s;box-shadow:0 14px 34px rgba(29,43,46,.16)}
+#toast.show{transform:translate(50%,0)}
+@media(max-width:640px){section.panel{padding:19px}table{font-size:13px}td,th{padding:8px 4px}nav{margin-inline-start:0}}
+
+/* تطوير غرفة التحكم: حالة الأنظمة والأوامر والسجل */
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.sys{background:#ffffff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#8fa6b3;flex:none;box-shadow:0 0 12px currentColor}
+.dot.ok{background:#3ddc97;color:#3ddc97}.dot.bad{background:#e0655f;color:#e0655f}
+.sys b{display:block}.sys span{color:var(--muted);font-size:13px}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.quick button{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.quick button:hover{border-color:var(--accent);color:var(--text)}
+#terminal{background:#f2f7f5;border:1px solid var(--line);border-radius:16px;padding:16px;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;font-size:13px;line-height:1.9;color:#24403c;max-height:220px;overflow:auto;white-space:pre-wrap}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:8px 0}
+.bar{height:12px;background:#ffffff;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
+#palette{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px;background:rgba(29,43,46,.45);backdrop-filter:blur(8px)}
+#palette.show{display:flex}
+.palette-box{width:min(560px,100%);background:var(--panel2);border:1px solid var(--accent);border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(29,43,46,.16)}
+.palette-box input{width:100%;padding:15px 17px;font-size:17px}
+.palette-item{display:block;width:100%;text-align:right;background:transparent;border:0;color:var(--text);padding:13px 15px;border-radius:12px;font-weight:800}
+.palette-item:hover{background:#e6f2ef;color:var(--accent2)}
+.kbd{font-family:"JetBrains Mono",monospace;background:#ffffff;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-size:12px;direction:ltr;display:inline-block}
+.searchbox{width:min(420px,100%);margin:10px 0}
+@media print{header,#login,#welcome,.quick,button{display:none!important}body{background:#fff;color:#000}section.panel{box-shadow:none;border-color:#ccc;background:#fff}}
+
+/* GK CONTROL — calm intelligence-desk visual language */
+:root{--bg:#f2f5f3;--panel:#fff;--panel2:#f8faf9;--line:#dce5e1;--text:#172b2b;--muted:#647773;--accent:#277d73;--accent2:#1d625b;--accent3:#75a99d;--danger:#b94e49;--shadow:0 12px 34px rgba(26,52,48,.075)}
+body{background:linear-gradient(145deg,#f4f7f5,#edf2ef)!important;color:var(--text)!important;font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
+body::before{background-image:linear-gradient(rgba(39,125,115,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(39,125,115,.035) 1px,transparent 1px);background-size:36px 36px}
+header{background:rgba(255,255,255,.95)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 5px 22px rgba(25,50,44,.05)!important}
+.brand{color:var(--text)!important}.brand span{color:var(--accent)!important}
+nav a{background:#fff!important;color:#435c56!important;border:1px solid var(--line)!important;border-radius:11px!important}
+nav a:hover{background:#edf5f1!important;color:var(--accent2)!important}
+.hero,.panel,.stat,.sys,.login-card,.palette-box{background:#fff!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;border-radius:18px!important}
+.hero{border-top:3px solid var(--accent)!important}
+.hero h2,.panel h2,.panel h3,.login-card h1{color:var(--text)!important}
+.stat b{color:var(--accent2)!important}.stat span,.hero p,.panel p{color:var(--muted)!important}
+button{background:var(--accent)!important;color:#fff!important;border:1px solid var(--accent)!important;border-radius:11px!important;box-shadow:none!important}
+button:hover{background:var(--accent2)!important;transform:translateY(-1px)!important;box-shadow:none!important}
+.quick button,.palette-item{background:#f3f7f5!important;color:#294c45!important;border:1px solid var(--line)!important}
+.quick button:hover,.palette-item:hover{background:#e8f2ee!important;color:var(--accent2)!important}
+input,select,textarea{background:#fff!important;color:var(--text)!important;border:1px solid #d4e0da!important;border-radius:11px!important;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,125,115,.16)!important;border-color:var(--accent)!important}
+table{border-collapse:separate!important;border-spacing:0!important;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:#edf4f1!important;color:#294d45!important}td,th{border-bottom:1px solid #eaf0ed!important;color:var(--text)}
+#terminal{background:#f6f9f7!important;color:#34534c!important;border:1px solid var(--line)!important;border-radius:13px!important}
+.kbd{background:#f3f7f5!important;color:#42645b!important;border-color:#dce6e1!important}
+#login{background:rgba(241,246,243,.94)!important}.login-card{background:#fff!important}
+#login-msg{color:var(--danger)!important}
+#toast{background:#fff!important;color:var(--text)!important;border-color:#c7ddd4!important;box-shadow:0 12px 32px rgba(25,50,44,.12)!important}
+.status-grid{gap:14px}.sys{padding:16px!important}
+@media(max-width:760px){header .header-in{padding:10px 12px!important}nav{overflow-x:auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important}nav a{flex:0 0 auto}main{padding:14px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.row>*{min-width:0;max-width:100%}table{display:block;overflow-x:auto;max-width:100%;white-space:nowrap}}
+@media(max-width:420px){.stats{gap:8px!important}.stat{padding:13px!important}.panel{padding:16px!important}.hero{padding:20px!important}.bar-row{grid-template-columns:86px minmax(60px,1fr) 36px!important;gap:7px!important}}
+
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 <div id="login">
   <form class="login-card" id="login-form">
     <div class="sigil"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></div>
-    <h1>مركز المخابرات</h1>
-    <p>منطقة الإدارة والتحليل الخاصة</p>
+    <h1>غرفة التحكم</h1>
+    <p>منطقة خاصة بالمبرمج فقط</p>
     <select id="login-year" style="width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;margin-bottom:12px"><option>أولى بكالوريا</option><option selected>تانية بكالوريا</option><option>تانية ثانوي عام</option></select>
     <input type="password" id="login-key" placeholder="كلمة سر الإدارة" autocomplete="current-password" required>
     <div id="login-msg"></div>
@@ -24,17 +123,17 @@
     <p class="mono" style="margin-top:18px;font-size:12px">IRFAN · CONTROL ROOM</p>
   </form>
 </div>
-<div id="welcome"><div><div class="hello">أهلاً عرفان</div><div class="sub">تم تسجيل الدخول إلى مركز القيادة</div></div></div>
+<div id="welcome"><div><div class="hello">أهلاً عرفان</div><div class="sub">غرفة التحكم جاهزة، كل الأنظمة شغالة</div></div></div>
 
 <header><div class="header-in">
-  <div class="brand">مركز المخابرات <span>التعليمي</span></div>
+  <div class="brand">غرفة تحكم <span>عرفان</span></div>
   <select id="header-year" aria-label="اختيار السنة الدراسية" style="padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-weight:700;color:var(--accent2)">
     <option value="أولى بكالوريا">أولى بكالوريا</option>
     <option value="تانية بكالوريا">تانية بكالوريا</option>
     <option value="تانية ثانوي عام">تانية ثانوي عام</option>
   </select>
-  <nav aria-label="التنقل الرئيسي">
-    <a href="#intel-hub">مركز المخابرات</a><a href="#attendance-panel">الحضور</a><a href="#summary-panel">الملخص</a>
+  <nav>
+    <a href="#attendance-panel">الحضور</a><a href="#summary-panel">الملخص</a>
     <a href="#uploads-panel">الوسائط</a><a href="#cert-panel">حائط الشرف</a>
     <a href="#reports-panel">التقارير</a>
     <a href="https://gamal-kamel.onciewbcoi67okl.workers.dev" target="_blank" rel="noopener">الموقع</a>
@@ -42,10 +141,10 @@
   </nav>
 </div></header>
 
-<main id="main-content">
+<main>
   <div class="hero">
-    <h2>مركز القيادة والتحليل</h2>
-    <p>لوحة متابعة مركزية لمؤشرات الطلاب، الحضور، الالتزامات، والأنظمة. البيانات المعروضة مرتبطة بالسنة الدراسية المختارة.</p>
+    <h2>أهلاً عرفان</h2>
+    <p>من هنا بتدير الحضور والدرجات والوسائط والشهايد وتقارير أولياء الأمور. كل حاجة في مكان واحد، وبكلمة سرك بس.</p>
   </div>
   <div class="stats">
     <div class="stat"><b id="stat-students">—</b><span>طالب في السجل</span></div>
@@ -53,29 +152,6 @@
     <div class="stat"><b id="stat-absent">—</b><span>غياب مسجل</span></div>
     <div class="stat"><b id="stat-paid">—</b><span>دفع مسجل</span></div>
   </div>
-
-  <section class="panel intel-hub" id="intel-hub">
-    <div class="intel-head">
-      <div><span class="eyebrow">INTELLIGENCE & OPERATIONS</span><h2>مركز المخابرات التعليمية</h2><p>مركز موحد لقراءة المؤشرات واكتشاف الحالات التي تحتاج تدخلًا.</p></div>
-      <div class="intel-live"><i></i><span id="intel-updated">بانتظار تحديث البيانات</span></div>
-    </div>
-    <div class="intel-tools">
-      <label class="intel-search"><span class="sr-only">ابحث عن طالب</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="intel-search" type="search" placeholder="ابحث باسم الطالب أو جزء منه..." autocomplete="off"></label>
-      <button type="button" id="intel-refresh">تحديث التحليل</button>
-      <button type="button" class="subtle-btn" id="intel-copy">نسخ الموجز</button>
-    </div>
-    <div class="intel-grid">
-      <article class="intel-card"><span>يحتاج متابعة</span><b id="intel-risk">—</b><small>طلاب لديهم غياب متكرر</small></article>
-      <article class="intel-card"><span>مراجعة مالية</span><b id="intel-dues">—</b><small>حضور مسجل دون دفع مقابل</small></article>
-      <article class="intel-card"><span>انتظام مرتفع</span><b id="intel-good">—</b><small>نسبة حضور 90% فأكثر</small></article>
-      <article class="intel-card"><span>متوسط الحضور</span><b id="intel-average">—</b><small>على مستوى السنة المختارة</small></article>
-    </div>
-    <div class="intel-columns">
-      <div class="intel-block"><div class="intel-block-title"><h3>ملخص الحالات</h3><span id="intel-case-count">0 حالة</span></div><div id="intel-cases" class="intel-cases"><p>اضغط «تحديث التحليل» لجلب أحدث البيانات.</p></div></div>
-      <div class="intel-block intel-notes"><div class="intel-block-title"><h3>دفتر المتابعة الخاص</h3><span>محفوظ على هذا الجهاز</span></div><textarea id="intel-notes" rows="5" placeholder="اكتب ملاحظاتك أو مهام المتابعة..."></textarea><div class="notes-foot"><span id="notes-status">الحفظ تلقائي</span><button type="button" id="clear-notes" class="subtle-btn">مسح الملاحظات</button></div></div>
-    </div>
-    <div id="intel-search-results" class="intel-search-results" aria-live="polite"></div>
-  </section>
 
 
   <section class="panel" id="systems-panel">
@@ -293,7 +369,7 @@ document.getElementById("extract").onclick = async () => {
       '<td><input type="checkbox" data-i="' + i + '" class="paid"' + (row.paid ? " checked" : "") + "></td>" +
       '<td><input type="number" step="any" data-i="' + i + '" class="score" style="width:70px" value="' + esc(row.score ?? "") + '"></td></tr>';
   });
-  document.getElementById("review").innerHTML = '<div class="table-scroll" role="region" aria-label="جدول مراجعة الحضور" tabindex="0">' + html + "</table></div>";
+  document.getElementById("review").innerHTML = html + "</table>";
   document.getElementById("save").style.display = "inline-block";
 };
 
@@ -326,7 +402,7 @@ document.getElementById("load-summary").onclick = async () => {
     html += "<tr><td>" + esc(s.student_name) + "</td><td>" + esc(s.present_count) +
       "</td><td>" + esc(s.absent_count) + "</td><td>" + esc(s.paid_count) + "</td></tr>";
   });
-  document.getElementById("summary").innerHTML = '<div class="table-scroll" role="region" aria-label="ملخص الحضور" tabindex="0">' + html + "</table></div>";
+  document.getElementById("summary").innerHTML = html + "</table>";
 };
 
 document.getElementById("load-uploads").onclick = async () => {
@@ -685,57 +761,5 @@ document.getElementById("notify-form").addEventListener("submit",async(e)=>{
   }catch(err){out.textContent="مش قادر يوصل للسيرفر";}
 });
 </script>
-
-<script>
-/* Intelligence desk: read-only analysis from existing public endpoints; private notes stay local. */
-(function(){
-  const base="https://gamal-attend.onciewbcoi67okl.workers.dev";
-  const $=id=>document.getElementById(id);
-  const fmt=n=>new Intl.NumberFormat("ar-EG").format(n||0);
-  let summary=[], ranking=[];
-  const year=()=>typeof currentYear==="function"?currentYear():(sessionStorage.getItem("adminYear")||"تانية بكالوريا");
-  const cases=$("intel-cases"), search=$("intel-search"), results=$("intel-search-results");
-  const notesKey="gk-intel-notes:"+year();
-  const notes=$("intel-notes");
-  notes.value=localStorage.getItem(notesKey)||"";
-  let noteTimer;
-  notes.addEventListener("input",()=>{ $("notes-status").textContent="بيحفظ...";clearTimeout(noteTimer);noteTimer=setTimeout(()=>{localStorage.setItem(notesKey,notes.value);$("notes-status").textContent="اتحفظت الملاحظات على الجهاز";},350); });
-  $("clear-notes").addEventListener("click",()=>{if(!notes.value.trim())return;if(!confirm("تمسح ملاحظات السنة دي من الجهاز؟"))return;notes.value="";localStorage.removeItem(notesKey);$("notes-status").textContent="تم مسح الملاحظات";});
-  function renderCases(){
-    const alerts=[];let present=0,absent=0,paid=0,high=0;
-    summary.forEach(s=>{const p=Number(s.present_count)||0,a=Number(s.absent_count)||0,d=Number(s.paid_count)||0,total=p+a;present+=p;absent+=a;paid+=d;const pct=total?Math.round(p/total*100):0;if(a>=2)alerts.push({name:s.student_name,detail:"غياب متكرر: "+fmt(a)+" مرات",tag:"متابعة غياب",type:"risk"});if(p>d)alerts.push({name:s.student_name,detail:"حضور "+fmt(p)+" مقابل "+fmt(d)+" مرات دفع مسجلة",tag:"مراجعة مالية",type:"risk"});if(total&&pct>=90)high++;});
-    const avg=summary.length?Math.round(summary.reduce((a,s)=>{const p=Number(s.present_count)||0,t=p+(Number(s.absent_count)||0);return a+(t?p/t:0);},0)/summary.length*100):0;
-    $("intel-risk").textContent=fmt(new Set(alerts.filter(x=>x.tag==="متابعة غياب").map(x=>x.name)).size);
-    $("intel-dues").textContent=fmt(new Set(alerts.filter(x=>x.tag==="مراجعة مالية").map(x=>x.name)).size);
-    $("intel-good").textContent=fmt(high);$("intel-average").textContent=avg+"%";
-    $("stat-students").textContent=fmt(summary.length);$("stat-present").textContent=fmt(present);$("stat-absent").textContent=fmt(absent);$("stat-paid").textContent=fmt(paid);
-    $("intel-case-count").textContent=fmt(alerts.length)+" حالة";
-    cases.innerHTML=alerts.length?alerts.slice(0,30).map(x=>'<div class="intel-case"><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.detail)+'</small></div><span class="case-tag">'+esc(x.tag)+'</span></div>').join(""):'<p>لا توجد حالات متابعة واضحة وفق البيانات الحالية.</p>';
-    if(alerts.length>30)cases.insertAdjacentHTML("beforeend",'<p>يتم عرض أول 30 حالة فقط.</p>');
-    const top=ranking[0];
-    if(top){const row=document.createElement("div");row.className="intel-case";row.innerHTML='<div><strong>'+esc(top.student_name)+'</strong><small>المتصدر الحالي · الدرجة '+esc(top.score??"—")+'</small></div><span class="case-tag info">الأعلى</span>';cases.prepend(row);}
-    window._intelSummary=summary;
-    return {alerts,present,absent,paid,avg,high};
-  }
-  async function refresh(){
-    const btn=$("intel-refresh");btn.disabled=true;btn.textContent="بيحلل البيانات...";cases.innerHTML="<p>جاري جلب المؤشرات...</p>";
-    const q="?grade="+encodeURIComponent(year());
-    try{const [pub,rank]=await Promise.all([fetch(base+"/public"+q).then(r=>{if(!r.ok)throw Error("public "+r.status);return r.json();}),fetch(base+"/ranking"+q).then(r=>r.ok?r.json():({})).catch(()=>({}))]);
-      if(!Array.isArray(pub.summary))throw Error("summary unavailable");summary=pub.summary;ranking=rank.ranking||[];const data=renderCases();
-      $("intel-updated").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});$("intel-hub").querySelector(".intel-live").classList.add("is-ready");
-      if(window.roomLog)roomLog("intelligence refreshed: "+summary.length+" students");
-      if(search.value.trim())runSearch(search.value);
-      return data;
-    }catch(err){cases.innerHTML='<p>تعذر تحديث التحليل. راجع اتصال السيرفر وحاول مرة تانية.</p>';$("intel-updated").textContent="تعذر جلب البيانات";if(window.roomLog)roomLog("intelligence error: "+err.message);}
-    finally{btn.disabled=false;btn.textContent="تحديث التحليل";}
-  }
-  function runSearch(q){q=q.trim().toLocaleLowerCase("ar");if(!q){results.innerHTML="";return;}if(!summary.length){results.innerHTML='<p>حدّث التحليل الأول عشان نبحث في سجل الطلاب.</p>';return;}const found=summary.filter(s=>String(s.student_name||"").toLocaleLowerCase("ar").includes(q)).slice(0,12);results.innerHTML=found.length?'<h3>نتائج البحث ('+found.length+')</h3>'+found.map(s=>{const p=Number(s.present_count)||0,a=Number(s.absent_count)||0,d=Number(s.paid_count)||0;return '<div class="intel-result"><b>'+esc(s.student_name)+'</b><span>حضور: '+fmt(p)+' · غياب: '+fmt(a)+' · دفع: '+fmt(d)+'</span></div>';}).join(""):'<p>مفيش طالب بالاسم ده في بيانات السنة المختارة.</p>'; }
-  search.addEventListener("input",()=>runSearch(search.value));
-  $("intel-refresh").addEventListener("click",refresh);
-  $("intel-copy").addEventListener("click",async()=>{if(!summary.length)await refresh();const d=renderCases();const text=["موجز مركز المخابرات التعليمية", "السنة: "+year(),"عدد الطلاب: "+summary.length,"إجمالي الحضور: "+d.present,"إجمالي الغياب: "+d.absent,"حالات الغياب المتكرر: "+$("intel-risk").textContent,"حالات المراجعة المالية: "+$("intel-dues").textContent,"متوسط الحضور: "+d.avg+"%","وقت الاستخراج: "+new Date().toLocaleString("ar-EG")].join("\n");try{await navigator.clipboard.writeText(text);toast("تم نسخ الموجز");}catch{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("تم نسخ الموجز");}});
-  if(sessionStorage.getItem("adminKey"))refresh();
-})();
-</script>
-
 </body>
 </html>
