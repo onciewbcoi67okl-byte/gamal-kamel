@@ -493,9 +493,16 @@ button, nav a, #astro-chat-chips button { min-height: 44px; }
 
 /* إصلاح قص الجداول وكارت المواعيد على الموبايل */
 .attendance-schedule > * { min-width: 0; }
-#attendance-public, #ranking-public { overflow-x: visible; }
+#attendance-public, #ranking-public {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
 #attendance-public table, #ranking-public table {
-  min-width: 0 !important; width: 100%; table-layout: auto;
+  min-width: 520px;
+  width: 100%;
+  table-layout: auto;
 }
 #attendance-public th, #ranking-public th,
 #attendance-public td, #ranking-public td {
@@ -504,7 +511,7 @@ button, nav a, #astro-chat-chips button { min-height: 44px; }
 .schedule-card { overflow-wrap: break-word; }
 .schedule-card p { white-space: normal; }
 @media (max-width: 640px) {
-  #attendance-public table, #ranking-public table { font-size: 13px; }
+  #attendance-public table, #ranking-public table { min-width: 460px; font-size: 13px; }
   #attendance-public th, #ranking-public th,
   #attendance-public td, #ranking-public td { padding: 8px 4px; }
   .schedule-card { padding: 20px 14px; }
@@ -600,3 +607,355 @@ body.light .master-name { color: #1f2a37; }
 .cert-card figcaption { padding: 14px; text-align: center; display: grid; gap: 4px; }
 .cert-card figcaption strong { font-size: 18px; }
 .cert-card figcaption span { color: var(--muted); font-size: 14px; }
+
+/* طبقة تحسين تجربة الاستخدام — ديسمبر 2026 */
+:root {
+  --content-gutter: clamp(14px, 3vw, 28px);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  padding-inline: var(--content-gutter);
+}
+
+header,
+nav,
+main,
+section,
+article,
+footer,
+.attendance-schedule,
+.id-card,
+#student-form,
+#upload-form,
+#cert-form {
+  min-width: 0;
+}
+
+img,
+video,
+iframe,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  min-height: 44px;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring);
+}
+
+/* قوائم التنقل لا تزاحم محتوى الصفحة على الشاشات الصغيرة */
+#page-nav {
+  max-width: calc(100vw - 20px) !important;
+  padding: 6px !important;
+  gap: 4px !important;
+}
+
+#page-nav button {
+  min-width: 0;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+/* النوافذ والمساعد يظلان داخل مساحة العرض */
+#astro-chat-box {
+  max-width: min(360px, calc(100vw - 24px)) !important;
+  max-height: min(72dvh, 620px) !important;
+}
+
+#astro-chat-log {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* الكروت والشبكات لا تفرض عرضًا أكبر من الشاشة */
+#uploads-gallery,
+#cert-gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+#students-list li {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+#students-list li > * {
+  min-width: 0;
+}
+
+.subscribed-badge {
+  max-width: 100%;
+}
+
+/* الجداول تحافظ على قابلية القراءة مع تمرير أفقي محلي عند الضرورة */
+#attendance-public,
+#ranking-public {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+#attendance-public table,
+#ranking-public table {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+
+  main {
+    padding-inline: 14px;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+
+  header {
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  header img {
+    width: 42px;
+    height: 42px;
+  }
+
+  header a {
+    font-size: 17px;
+  }
+
+  nav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    padding: 10px 14px 6px;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav a {
+    flex: 0 0 auto;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 13px;
+  }
+
+  h1 {
+    font-size: clamp(25px, 7vw, 34px);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: clamp(21px, 5.8vw, 28px);
+  }
+
+  h3 {
+    font-size: clamp(18px, 5vw, 23px);
+  }
+
+  section {
+    padding-block: 24px;
+  }
+
+  article {
+    margin-block: 16px;
+    padding: 16px !important;
+    border-radius: 18px;
+  }
+
+  article > strong {
+    font-size: 21px;
+  }
+
+  #student-form,
+  #upload-form,
+  #cert-form {
+    padding: 18px !important;
+    border-radius: 18px;
+  }
+
+  #page-nav {
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    width: max-content;
+    max-width: calc(100vw - 16px) !important;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+
+  #page-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  #page-nav button {
+    flex: 0 0 auto !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+  }
+
+  #irfan-chat {
+    top: auto !important;
+    bottom: calc(70px + env(safe-area-inset-bottom)) !important;
+    left: 10px !important;
+    right: auto !important;
+    max-width: calc(100vw - 20px);
+  }
+
+  #astro-chat-btn {
+    gap: 7px !important;
+    font-size: 14px !important;
+    padding: 5px 12px 5px 6px !important;
+  }
+
+  #astro-chat-btn img {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  #astro-chat-box {
+    width: min(360px, calc(100vw - 20px)) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: 60dvh !important;
+  }
+
+  #notify-btn {
+    bottom: calc(126px + env(safe-area-inset-bottom)) !important;
+    inset-inline-end: 12px !important;
+  }
+
+  #back-top {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    inset-inline-end: 12px;
+  }
+
+  .id-card {
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .id-card img {
+    width: 116px !important;
+    height: 116px !important;
+    min-width: 116px;
+  }
+
+  .master-card {
+    padding: 22px 14px;
+  }
+
+  .master-photo {
+    width: 96px;
+    height: 96px;
+  }
+
+  .attendance-schedule {
+    gap: 14px;
+  }
+
+  .schedule-card {
+    padding: 18px 14px;
+  }
+
+  .whatsapp-btn,
+  .download-btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  footer {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 380px) {
+  main {
+    padding-inline: 10px;
+  }
+
+  #page-nav button {
+    padding-inline: 8px !important;
+    font-size: 11px !important;
+  }
+
+  #students-list li {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* مراجعة نهائية: تمرير الجداول داخل بطاقاتها مع إبقاء الصفحة ثابتة العرض */
+#attendance-public,
+#ranking-public {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+#attendance-public table,
+#ranking-public table {
+  min-width: 520px;
+  width: 100%;
+}
+@media (max-width: 640px) {
+  #attendance-public table,
+  #ranking-public table { min-width: 460px; }
+  #attendance-public,
+  #ranking-public { scrollbar-width: thin; }
+}

@@ -46,6 +46,8 @@ button{background:linear-gradient(135deg,var(--accent),#256f66);color:#fff;borde
 button:hover{filter:brightness(1.12)}button:active{transform:scale(.98)}
 input,select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff;color:var(--text);font:inherit;max-width:100%}
 input:focus,select:focus{outline:2px solid var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent }
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
 td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:middle}
@@ -54,7 +56,33 @@ th{color:var(--accent2)}
 form.grid{display:grid;gap:12px;max-width:560px}
 #toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:#ffffff;border:1.5px solid var(--accent);color:var(--text);padding:13px 22px;border-radius:999px;font-weight:900;transition:.35s;box-shadow:0 14px 34px rgba(29,43,46,.16)}
 #toast.show{transform:translate(50%,0)}
-@media(max-width:640px){section.panel{padding:19px}table{font-size:13px}td,th{padding:8px 4px}nav{margin-inline-start:0}}
+@media(max-width:640px){
+  body{font-size:15px;overflow-x:hidden}
+  .header-in{padding:10px 14px;gap:10px}
+  .brand{font-size:22px}
+  .header-in nav{width:100%;margin:0;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding:2px 0 6px}
+  .header-in nav::-webkit-scrollbar{display:none}
+  .header-in nav a{flex:0 0 auto;white-space:nowrap;padding:8px 12px}
+  main{padding:18px 12px calc(36px + env(safe-area-inset-bottom))}
+  section.panel{padding:17px;margin:14px 0;border-radius:18px}
+  section.panel h2{font-size:22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stat{padding:14px}.stat b{font-size:27px}
+  .row{align-items:stretch}.row>*{min-width:0;max-width:100%}
+  .row input,.row select{flex:1 1 150px}
+  table{font-size:13px;width:100%;white-space:nowrap}
+  .table-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:12px}
+  .table-scroll table{min-width:620px;margin:0}
+  .table-scroll td,.table-scroll th{padding:9px 7px}
+  .table-scroll select,.table-scroll input{min-width:92px;min-height:40px}
+  .table-scroll input[type="checkbox"]{min-width:20px;min-height:20px;width:20px;height:20px}
+  .bar-row{grid-template-columns:minmax(68px,90px) minmax(40px,1fr) 34px;gap:7px}
+  .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick button{width:100%;padding:10px 8px;font-size:13px}
+  .login-card{padding:28px 18px;border-radius:20px}
+  .login-card h1{font-size:32px}
+  #palette{padding:9vh 12px}
+}
 
 /* تطوير غرفة التحكم: حالة الأنظمة والأوامر والسجل */
 .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
@@ -339,7 +367,7 @@ document.getElementById("extract").onclick = async () => {
       '<td><input type="checkbox" data-i="' + i + '" class="paid"' + (row.paid ? " checked" : "") + "></td>" +
       '<td><input type="number" step="any" data-i="' + i + '" class="score" style="width:70px" value="' + esc(row.score ?? "") + '"></td></tr>';
   });
-  document.getElementById("review").innerHTML = html + "</table>";
+  document.getElementById("review").innerHTML = '<div class="table-scroll" role="region" aria-label="جدول مراجعة الحضور" tabindex="0">' + html + "</table></div>";
   document.getElementById("save").style.display = "inline-block";
 };
 
@@ -372,7 +400,7 @@ document.getElementById("load-summary").onclick = async () => {
     html += "<tr><td>" + esc(s.student_name) + "</td><td>" + esc(s.present_count) +
       "</td><td>" + esc(s.absent_count) + "</td><td>" + esc(s.paid_count) + "</td></tr>";
   });
-  document.getElementById("summary").innerHTML = html + "</table>";
+  document.getElementById("summary").innerHTML = '<div class="table-scroll" role="region" aria-label="ملخص الحضور" tabindex="0">' + html + "</table></div>";
 };
 
 document.getElementById("load-uploads").onclick = async () => {
