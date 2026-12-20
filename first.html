@@ -8,7 +8,7 @@
         موقع استاذ جمال  
     </title>
     <link rel="icon"  href="gamal2.png" />
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
 <link rel="manifest" href="manifest.json">
 <style>:root{--accent:#315fa8;--accent-dark:#234782}</style>
 <meta name="theme-color" content="#315fa8">
@@ -27,7 +27,7 @@ table{display:block!important;overflow-x:auto!important}
 #astro-chat-log{flex:1!important;overflow-y:auto!important;min-height:0!important}
 @media(max-width:640px){#astro-chat-box{width:94vw!important;max-height:62vh!important;left:3vw!important}}
 </style></head>      
-<body id="top">
+<body id="top" class="light">
     <header>
         <a href="#top">
             <img alt="صورة من موقع مستر جمال كامل" src="gamal6.png" width="300px"/>
@@ -93,15 +93,14 @@ table{display:block!important;overflow-x:auto!important}
         <hr/>
     <section id="form">
     <form id="student-form" dir="rtl" style="max-width:420px;margin:20px auto;font-family:sans-serif;display:grid;gap:10px">
-  <input name="name" required placeholder="اسم الطالب" style="padding:12px;border:1px solid #ccc;border-radius:10px">
-  <input name="phone" required placeholder="رقم الموبايل" style="padding:12px;border:1px solid #ccc;border-radius:10px">
-  <select name="grade" style="padding:12px;border:1px solid #ccc;border-radius:10px">
-    <option>أولى بكالوريا</option>
+  <input name="name" aria-label="اسم الطالب" required placeholder="اسم الطالب" style="padding:12px;border:1px solid #ccc;border-radius:10px">
+  <input name="phone" aria-label="رقم الموبايل" required placeholder="رقم الموبايل" style="padding:12px;border:1px solid #ccc;border-radius:10px">
+  <select name="grade" aria-label="السنة الدراسية" style="padding:12px;border:1px solid #ccc;border-radius:10px">
     <option>أولى بكالوريا</option>
   </select>
-  <input name="course" placeholder="الكورس المطلوب" style="padding:12px;border:1px solid #ccc;border-radius:10px">
+  <input name="course" aria-label="الكورس المطلوب" placeholder="الكورس المطلوب" style="padding:12px;border:1px solid #ccc;border-radius:10px">
         <label style="font-size:14px">الصورة الشخصية
-  <input type="file" name="photo" accept="image/*" style="display:block;margin-top:6px">
+  <input type="file" name="photo" aria-label="الصورة الشخصية" accept="image/*" style="display:block;margin-top:6px">
 </label>
   <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #ccc;border-radius:10px;cursor:pointer;font-size:15px">
     <input type="checkbox" name="salat" required style="width:20px;height:20px;accent-color:#2f8f83">
@@ -533,7 +532,8 @@ document.getElementById("astro-chat-voice").onclick = () => {
 </script>
 <script>
 const themeBtn = document.getElementById("theme-btn");
-if (localStorage.getItem("theme") === "light") document.body.classList.add("light");
+if (localStorage.getItem("theme") === "dark") document.body.classList.remove("light");
+else document.body.classList.add("light");
 themeBtn.onclick = () => {
   document.body.classList.toggle("light");
   localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");

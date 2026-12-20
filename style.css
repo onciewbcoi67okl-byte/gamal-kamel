@@ -959,3 +959,71 @@ summary {
   #attendance-public,
   #ranking-public { scrollbar-width: thin; }
 }
+
+
+/* GK Verses v4 — unified editorial design system */
+:root{
+  --bg:#f4f7fb;--bg-soft:#edf2f8;--card:#fff;--card-hover:#f8faff;
+  --text:#17263d;--muted:#64748b;--line:#dce4ee;
+  --shadow:0 12px 34px rgba(27,47,78,.075);
+  --radius:22px;--content-width:1160px;
+}
+body{background:var(--bg)!important;color:var(--text);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85;letter-spacing:0}
+body.light{--bg:#f4f7fb;--bg-soft:#edf2f8;--card:#fff;--card-hover:#f8faff;--text:#17263d;--muted:#64748b;--line:#dce4ee;--shadow:0 12px 34px rgba(27,47,78,.075)}
+body,button,input,select,textarea{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif}
+header{min-height:78px;padding:10px clamp(16px,4vw,54px);background:rgba(255,255,255,.92)!important;border-bottom:1px solid var(--line);box-shadow:0 4px 22px rgba(27,47,78,.045);backdrop-filter:blur(16px)}
+header>a{width:min(100%,var(--content-width));margin:auto;display:flex;align-items:center;justify-content:center;gap:14px;color:#17263d!important;font-size:clamp(19px,2vw,25px);font-weight:900;letter-spacing:.04em}
+header>a img:first-child{width:52px!important;height:52px!important;object-fit:cover;border-radius:15px;border:1px solid var(--line);box-shadow:none}
+header>a .irfan-signature{width:auto!important;max-width:78px;height:30px!important;object-fit:contain;border:0!important;box-shadow:none!important;margin:0!important;opacity:.78}
+main{max-width:var(--content-width)!important;padding:26px clamp(14px,3vw,30px) 110px!important;margin:auto}
+main>section{padding:clamp(24px,4vw,48px) 0!important}
+main>section:first-of-type{display:block!important;padding-top:22px!important}
+main>section:first-of-type>div{max-width:100%;margin:auto;background:linear-gradient(135deg,#fff 0%,#f1f6fd 100%);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,46px);box-shadow:var(--shadow);text-align:center;overflow:hidden}
+main>section:first-of-type h1{max-width:850px;margin:0 auto 18px!important;font-size:clamp(29px,5vw,52px)!important;line-height:1.45;color:#1d3558!important;letter-spacing:-.035em}
+main>section:first-of-type h1 strong{color:var(--accent)!important}
+main>section:first-of-type #about-gamal{width:min(100%,900px);max-height:460px;object-fit:cover;object-position:center 30%;margin:24px auto;border:0;border-radius:22px;box-shadow:0 16px 36px rgba(27,47,78,.12)}
+main>section:first-of-type span{display:block;color:#53657d;font-size:clamp(15px,1.6vw,18px);line-height:1.9}
+main>section:nth-of-type(2){display:grid;grid-template-columns:1fr;gap:10px}
+main>section:nth-of-type(2)>div:first-child{text-align:center;margin-bottom:4px}
+main>section:nth-of-type(2)>div:first-child h1{margin:0 0 8px!important;font-size:clamp(28px,4vw,40px)!important}
+article{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:24px!important;padding:clamp(18px,3vw,30px)!important;box-shadow:var(--shadow)!important;max-width:850px;margin:18px auto!important;transition:transform .2s ease,border-color .2s ease}
+article:hover{transform:translateY(-2px)!important;border-color:color-mix(in srgb,var(--accent) 35%,var(--line))!important;background:var(--card)!important}
+article>strong{font-size:clamp(21px,3vw,27px)!important;color:#1d3558!important}
+article img{width:min(100%,460px)!important;max-height:300px;object-fit:cover;border-radius:18px!important;box-shadow:none!important;border:1px solid var(--line)!important}
+article p,article span{color:var(--muted);line-height:1.95}
+article h4{font-size:16px!important}
+#form{max-width:900px;margin:0 auto}
+#form>h3,#students{color:#1d3558!important;font-size:clamp(23px,3vw,30px)!important}
+#student-form{width:min(100%,620px)!important;max-width:620px!important;padding:clamp(18px,3vw,30px)!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:var(--shadow)!important;gap:13px!important}
+#student-form input,#student-form select,#student-form textarea,.student-search{min-height:48px;background:#f8fafd!important;color:#17263d!important;border:1px solid #dce4ee!important;border-radius:13px!important;padding:12px 15px!important}
+#student-form input:focus,#student-form select:focus,.student-search:focus{outline:3px solid color-mix(in srgb,var(--accent) 18%,transparent)!important;border-color:var(--accent)!important}
+#student-form button,.subscribe-btn{min-height:48px;border-radius:13px!important;padding:12px 22px!important;box-shadow:none!important}
+#students-list{width:min(100%,720px)!important;max-width:720px!important;gap:10px!important}
+#students-list li{background:#fff!important;border:1px solid var(--line)!important;border-radius:15px!important;padding:11px 14px!important;box-shadow:0 4px 14px rgba(27,47,78,.04)}
+#students-list li img{width:46px!important;height:46px!important;flex:none}
+#attendance-public,#ranking-public{max-width:900px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important}
+#attendance-public th,#ranking-public th{background:#f1f5fa!important;color:#263c5b!important}
+footer{background:#eaf0f7!important;color:#61728a!important;border-top:1px solid var(--line)!important;margin-top:40px!important}
+button,input[type=submit]{font-weight:800;letter-spacing:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 42%,white);outline-offset:3px}
+#page-nav{bottom:max(12px,env(safe-area-inset-bottom))!important;padding:6px!important;gap:5px!important;background:rgba(255,255,255,.94)!important;border:1px solid #dce4ee!important;box-shadow:0 12px 34px rgba(27,47,78,.16)!important;max-width:calc(100vw - 20px)!important;overflow-x:auto!important;scrollbar-width:none}
+#page-nav::-webkit-scrollbar{display:none}
+#page-nav button{width:auto!important;min-width:max-content;padding:9px 15px!important;color:#52647d!important;font-size:13px!important;min-height:40px}
+#page-nav button.active{color:#fff!important}
+#astro-chat-box{border-radius:20px!important;box-shadow:0 18px 50px rgba(27,47,78,.2)!important}
+@media(max-width:700px){
+ body{font-size:15px;line-height:1.8}
+ header{min-height:66px;padding:8px 12px}
+ header>a{gap:9px;font-size:18px}
+ header>a img:first-child{width:43px!important;height:43px!important;border-radius:12px}
+ header>a .irfan-signature{max-width:58px;height:24px!important}
+ main{padding:14px 12px calc(112px + env(safe-area-inset-bottom))!important}
+ main>section:first-of-type>div{border-radius:20px;padding:20px 15px}
+ main>section:first-of-type #about-gamal{max-height:330px;border-radius:15px;margin:16px auto}
+ article{margin:12px auto!important;border-radius:18px!important;padding:18px 15px!important}
+ #student-form{border-radius:18px!important}
+ #page-nav{width:max-content!important;max-width:calc(100vw - 16px)!important;left:50%!important;transform:translateX(-50%)!important}
+ #page-nav button{flex:0 0 auto!important;padding:8px 12px!important;font-size:12px!important}
+ button,input[type=submit]{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

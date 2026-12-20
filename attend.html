@@ -106,6 +106,35 @@ form.grid{display:grid;gap:12px;max-width:560px}
 .kbd{font-family:"JetBrains Mono",monospace;background:#ffffff;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-size:12px;direction:ltr;display:inline-block}
 .searchbox{width:min(420px,100%);margin:10px 0}
 @media print{header,#login,#welcome,.quick,button{display:none!important}body{background:#fff;color:#000}section.panel{box-shadow:none;border-color:#ccc;background:#fff}}
+
+
+/* GK Verses v4 — control room layout refinement */
+:root{--bg:#f3f6fb;--panel:#fff;--panel2:#f8fafd;--line:#dce4ee;--text:#17263d;--muted:#64748b;--accent:#315fa8;--accent2:#234782;--accent3:#6b91c8}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(49,95,168,.10),transparent 60%),var(--bg)}
+.header-in{max-width:1240px;padding:12px clamp(12px,3vw,28px);gap:12px}
+.brand{font-family:Cairo,sans-serif;font-weight:900;letter-spacing:-.03em}
+main{max-width:1240px;padding:28px clamp(12px,3vw,28px) 80px}
+.hero{padding:28px 10px 12px}.hero h2{font-family:Cairo,sans-serif;font-weight:900;letter-spacing:-.04em;color:#1d3558}
+section.panel{border-radius:20px;box-shadow:0 10px 28px rgba(27,47,78,.06);padding:clamp(18px,2.5vw,28px)}
+.stat,.sys{border-radius:17px;box-shadow:0 4px 14px rgba(27,47,78,.035)}
+button{border-radius:12px;box-shadow:none;transition:transform .16s ease,filter .16s ease}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+input,select{border-radius:12px}
+@media(max-width:640px){
+ .header-in{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .header-in nav{grid-column:1/-1}
+ .hero{padding:18px 4px 8px}
+ .hero p{font-size:14px}
+ section.panel{padding:16px 13px;border-radius:17px}
+ .status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .sys{padding:11px;min-width:0}
+ .sys b{font-size:13px;overflow-wrap:anywhere}
+ .sys span{overflow-wrap:anywhere}
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick button{min-width:0;white-space:normal}
+ #reports-admin,#uploads-admin,#summary,#review{max-width:100%;overflow-x:auto}
+}
+
 </style>
 </head>
 <body>
