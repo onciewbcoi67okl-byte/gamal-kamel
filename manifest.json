@@ -1,1 +1,24 @@
-{"name":"منصة الأستاذ جمال كامل","short_name":"جمال كامل","start_url":"/","display":"standalone","background_color":"#0e151d","theme_color":"#2f8f83","dir":"rtl","lang":"ar","icons":[{"src":"https://gamal-kamel.onciewbcoi67okl.workers.dev/favicon.ico","sizes":"192x192","type":"image/png"}]}
+{
+  "name": "منصة الأستاذ جمال كامل",
+  "short_name": "جمال كامل",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef3f1",
+  "theme_color": "#2f8f83",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/gamal6.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/gamal6.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

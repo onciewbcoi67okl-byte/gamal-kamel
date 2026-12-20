@@ -411,7 +411,7 @@ section:has(article) article { margin: 0; }
   display: inline-block; padding: 3px 12px; border-radius: 999px;
   border: 1px solid var(--accent); color: var(--accent);
   font-weight: 800; font-size: 13px; white-space: nowrap;
-  background: rgba(47, 143, 131, .10);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .rank {
   display: inline-flex; align-items: center; justify-content: center;
@@ -522,9 +522,9 @@ button, nav a, #astro-chat-chips button { min-height: 44px; }
 .tier-genius { border-color: #5b8def; color: #a9c6ff; background: rgba(91,141,239,.14); }
 .tier-arab { border-color: #9b7ede; color: #cdbcf5; background: rgba(155,126,222,.15); }
 .tier-master {
-  border: 1px solid #2f8f83; color: #ffffff;
-  background: linear-gradient(135deg, #256f66, #2f8f83 55%, #1d4e4a);
-  box-shadow: 0 6px 18px rgba(47,143,131,.35);
+  border: 1px solid var(--accent); color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  box-shadow: 0 6px 18px rgba(29,43,46,.18);
   padding: 5px 14px; font-size: 14px;
 }
 body.light .tier-hunter { color: #1e7a4c; }
@@ -536,7 +536,7 @@ body.light .tier-arab { color: #6a4fc0; }
 .master-card {
   text-align: center; padding: 28px 20px;
   border: 1px solid var(--accent); border-radius: 24px;
-  background: linear-gradient(160deg, rgba(47,143,131,.20), var(--card) 55%);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, transparent), var(--card) 55%);
   box-shadow: 0 18px 40px rgba(0,0,0,.30);
 }
 .master-photo {
@@ -552,7 +552,7 @@ body.light .tier-arab { color: #6a4fc0; }
 .master-title {
   display: inline-block; padding: 5px 18px; border-radius: 999px;
   color: #fff; font-weight: 900; letter-spacing: .3px;
-  background: linear-gradient(135deg, #256f66, #2f8f83 55%, #1d4e4a);
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
 }
 .master-name { font-size: clamp(24px, 5vw, 34px); font-weight: 900; color: #fff; margin-top: 12px; }
 body.light .master-name { color: #1f2a37; }

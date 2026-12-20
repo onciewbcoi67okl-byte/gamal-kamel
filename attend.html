@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f8f83">
+<link rel="manifest" href="manifest.json">
 <title>غرفة تحكم عرفان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f1;--panel:#ffffff;--panel2:#f7faf9;--line:#d7e2de;--text:#1d2b2e;--muted:#5d726e;--accent:#2f8f83;--accent2:#256f66;--danger:#c94f49;--gold:#a8874f}
+:root{--bg:#eef3f1;--panel:#ffffff;--panel2:#f7faf9;--line:#d7e2de;--text:#1d2b2e;--muted:#5d726e;--accent:#2f8f83;--accent2:#256f66;--accent3:#4aa398;--danger:#c94f49}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Cairo,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(47,143,131,.14),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(47,143,131,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(47,143,131,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
@@ -22,7 +24,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
 #login-msg{min-height:24px;color:var(--danger);font-weight:700;margin-top:12px}
 #welcome{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:radial-gradient(700px 420px at 50% 40%,rgba(47,143,131,.20),transparent 65%),#eef3f1;text-align:center}
 #welcome.show{display:flex;animation:welcomeFade 2.6s ease forwards}
-#welcome .hello{font-family:Amiri,serif;font-size:clamp(52px,11vw,96px);line-height:1.25;background:linear-gradient(120deg,#fff,var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s ease}
+#welcome .hello{font-family:Amiri,serif;font-size:clamp(52px,11vw,96px);line-height:1.25;background:linear-gradient(120deg,var(--text),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s ease}
 #welcome .sub{color:var(--muted);font-size:18px;margin-top:8px}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes welcomeFade{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
@@ -50,7 +52,7 @@ td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vert
 th{color:var(--accent2)}
 #msg,#cert-msg{font-weight:800;color:var(--accent2);min-height:24px}
 form.grid{display:grid;gap:12px;max-width:560px}
-#toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:var(--panel2);border:1px solid var(--accent);color:#fff;padding:13px 22px;border-radius:999px;font-weight:900;transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:#ffffff;border:1.5px solid var(--accent);color:var(--text);padding:13px 22px;border-radius:999px;font-weight:900;transition:.35s;box-shadow:0 14px 34px rgba(29,43,46,.16)}
 #toast.show{transform:translate(50%,0)}
 @media(max-width:640px){section.panel{padding:19px}table{font-size:13px}td,th{padding:8px 4px}nav{margin-inline-start:0}}
 
@@ -63,7 +65,7 @@ form.grid{display:grid;gap:12px;max-width:560px}
 .quick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .quick button{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
 .quick button:hover{border-color:var(--accent);color:var(--text)}
-#terminal{background:#17312d;border:1px solid var(--line);border-radius:16px;padding:16px;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;font-size:13px;line-height:1.9;color:#b9f0df;max-height:220px;overflow:auto;white-space:pre-wrap}
+#terminal{background:#f2f7f5;border:1px solid var(--line);border-radius:16px;padding:16px;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;font-size:13px;line-height:1.9;color:#24403c;max-height:220px;overflow:auto;white-space:pre-wrap}
 .bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:8px 0}
 .bar{height:12px;background:#ffffff;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
@@ -72,7 +74,7 @@ form.grid{display:grid;gap:12px;max-width:560px}
 .palette-box{width:min(560px,100%);background:var(--panel2);border:1px solid var(--accent);border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(29,43,46,.16)}
 .palette-box input{width:100%;padding:15px 17px;font-size:17px}
 .palette-item{display:block;width:100%;text-align:right;background:transparent;border:0;color:var(--text);padding:13px 15px;border-radius:12px;font-weight:800}
-.palette-item:hover{background:#ffffff;color:#fff}
+.palette-item:hover{background:#e6f2ef;color:var(--accent2)}
 .kbd{font-family:"JetBrains Mono",monospace;background:#ffffff;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-size:12px;direction:ltr;display:inline-block}
 .searchbox{width:min(420px,100%);margin:10px 0}
 @media print{header,#login,#welcome,.quick,button{display:none!important}body{background:#fff;color:#000}section.panel{box-shadow:none;border-color:#ccc;background:#fff}}
@@ -95,6 +97,11 @@ form.grid{display:grid;gap:12px;max-width:560px}
 
 <header><div class="header-in">
   <div class="brand">غرفة تحكم <span>عرفان</span></div>
+  <select id="header-year" aria-label="اختيار السنة الدراسية" style="padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-weight:700;color:var(--accent2)">
+    <option value="أولى بكالوريا">أولى بكالوريا</option>
+    <option value="تانية بكالوريا">تانية بكالوريا</option>
+    <option value="تانية ثانوي عام">تانية ثانوي عام</option>
+  </select>
   <nav>
     <a href="#attendance-panel">الحضور</a><a href="#summary-panel">الملخص</a>
     <a href="#uploads-panel">الوسائط</a><a href="#cert-panel">حائط الشرف</a>
@@ -128,7 +135,7 @@ form.grid{display:grid;gap:12px;max-width:560px}
       <button id="export-summary">نزل ملخص CSV</button>
       <button id="print-page">اطبع الصفحة</button>
       <button id="recheck">عيد فحص الأنظمة</button>
-      <button id="send-notify">ابعت إشعار لكل الطلاب</button>
+      <button id="send-notify">جهز إشعار للطلاب</button>
     </div>
     <h3>نسبة الحضور لكل طالب</h3>
     <div id="attendance-bars"><p style="color:var(--muted)">بيتحسب...</p></div>
@@ -162,9 +169,13 @@ form.grid{display:grid;gap:12px;max-width:560px}
       <button data-template="cert">شهادة جديدة</button>
     </div>
     <form id="notify-form" class="grid">
+      <select id="notify-target" aria-label="الفئة المستهدفة">
+        <option value="year">طلاب السنة المختارة فقط</option>
+        <option value="all">كل السنوات</option>
+      </select>
       <input id="notify-title" placeholder="عنوان الرسالة" required>
       <input id="notify-body" placeholder="مضمون الرسالة" required>
-      <button>ابعت إشعار لكل الطلاب</button>
+      <button>ابعت الإشعار</button>
       <span id="notify-result" style="font-weight:900;color:var(--accent2)"></span>
     </form>
   </section>
@@ -227,16 +238,38 @@ form.grid{display:grid;gap:12px;max-width:560px}
 
 <script>
 const ATTEND_CHECK = "https://gamal-attend.onciewbcoi67okl.workers.dev";
+const YEAR_URLS = {
+  "أولى بكالوريا": "/first",
+  "تانية بكالوريا": "/second",
+  "تانية ثانوي عام": "/general"
+};
+const YEAR_TAGS = {
+  "أولى بكالوريا": "[أولى]",
+  "تانية بكالوريا": "",
+  "تانية ثانوي عام": "[عام]"
+};
+function currentYear(){ return sessionStorage.getItem("adminYear") || "تانية بكالوريا"; }
+function esc(v){ return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+const headerYear = document.getElementById("header-year");
+if (headerYear) {
+  headerYear.value = currentYear();
+  headerYear.onchange = () => {
+    sessionStorage.setItem("adminYear", headerYear.value);
+    location.reload();
+  };
+}
 const loginBox = document.getElementById("login");
 if (sessionStorage.getItem("adminKey")) loginBox.style.display = "none";
 document.getElementById("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const key = document.getElementById("login-key").value;
+  const chosenYear = document.getElementById("login-year").value;
   const msg = document.getElementById("login-msg");
   msg.textContent = "بيتأكد...";
   try {
-    const r = await fetch(ATTEND_CHECK + "/parent-reports", { headers: { "X-Admin-Key": key } });
+    const r = await fetch(ATTEND_CHECK + "/parent-reports?grade=" + encodeURIComponent(chosenYear), { headers: { "X-Admin-Key": key } });
     if (!r.ok) { msg.textContent = "كلمة السر غلط، حاول تاني"; return; }
+    sessionStorage.setItem("adminYear", chosenYear);
     sessionStorage.setItem("adminKey", key);
     sessionStorage.setItem("justLoggedIn", "1");
     location.reload();
@@ -254,7 +287,7 @@ window.toast = (text) => {
   t.textContent = text; t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 2600);
 };
-fetch(ATTEND_CHECK + "/public?grade=" + encodeURIComponent(sessionStorage.getItem("adminYear")||"تانية بكالوريا")).then(r => r.json()).then(d => {
+fetch(ATTEND_CHECK + "/public?grade=" + encodeURIComponent(currentYear())).then(r => r.json()).then(d => {
   const s = d.summary || [];
   document.getElementById("stat-students").textContent = s.length;
   document.getElementById("stat-present").textContent = s.reduce((a,x)=>a+(x.present_count||0),0);
@@ -298,13 +331,13 @@ document.getElementById("extract").onclick = async () => {
   let html = "<table><tr><th>الاسم المقروء</th><th>الطالب المسجل</th><th>الحالة</th><th>دفع؟</th><th>الدرجة</th></tr>";
   currentRows.forEach((row, i) => {
     const opts = '<option value="">مش مسجل</option>' + allStudents.map((st) =>
-      '<option value="' + st.id + '"' + (row.student_id === st.id ? " selected" : "") + ">" + st.name + "</option>").join("");
-    html += "<tr><td>" + row.name + '</td><td><select data-i="' + i + '" class="student">' + opts + "</select></td>" +
+      '<option value="' + esc(st.id) + '"' + (row.student_id === st.id ? " selected" : "") + ">" + esc(st.name) + "</option>").join("");
+    html += "<tr><td>" + esc(row.name) + '</td><td><select data-i="' + i + '" class="student">' + opts + "</select></td>" +
       '<td><select data-i="' + i + '" class="status">' +
       '<option value="present"' + (row.status === "present" ? " selected" : "") + ">حاضر</option>" +
       '<option value="absent"' + (row.status === "absent" ? " selected" : "") + ">غايب</option></select></td>" +
       '<td><input type="checkbox" data-i="' + i + '" class="paid"' + (row.paid ? " checked" : "") + "></td>" +
-      '<td><input type="number" step="any" data-i="' + i + '" class="score" style="width:70px" value="' + (row.score ?? "") + '"></td></tr>';
+      '<td><input type="number" step="any" data-i="' + i + '" class="score" style="width:70px" value="' + esc(row.score ?? "") + '"></td></tr>';
   });
   document.getElementById("review").innerHTML = html + "</table>";
   document.getElementById("save").style.display = "inline-block";
@@ -330,13 +363,14 @@ document.getElementById("save").onclick = async () => {
 };
 
 document.getElementById("load-summary").onclick = async () => {
-  const r = await fetch(ATTEND_URL + "/summary?grade=" + encodeURIComponent(sessionStorage.getItem("adminYear")||"تانية بكالوريا"), { headers });
+  const r = await fetch(ATTEND_URL + "/summary?grade=" + encodeURIComponent(currentYear()), { headers });
   const data = await r.json();
   if (!data.summary) return;
+  window._summary = data.summary;
   let html = "<table><tr><th>الطالب</th><th>حضر</th><th>غاب</th><th>دفع كام مرة</th></tr>";
   data.summary.forEach((s) => {
-    html += "<tr><td>" + s.student_name + "</td><td>" + s.present_count +
-      "</td><td>" + s.absent_count + "</td><td>" + s.paid_count + "</td></tr>";
+    html += "<tr><td>" + esc(s.student_name) + "</td><td>" + esc(s.present_count) +
+      "</td><td>" + esc(s.absent_count) + "</td><td>" + esc(s.paid_count) + "</td></tr>";
   });
   document.getElementById("summary").innerHTML = html + "</table>";
 };
@@ -347,9 +381,9 @@ document.getElementById("load-uploads").onclick = async () => {
   const data = await r.json();
   if (!data.uploads || !data.uploads.length) { box.textContent = "مفيش وسائط مرفوعة"; return; }
   box.innerHTML = "";
-  data.uploads.filter(u=>(sessionStorage.getItem("adminYear")==="أولى بكالوريا"?(u.title||"").includes("[أولى]"):sessionStorage.getItem("adminYear")==="تانية ثانوي عام"?(u.title||"").includes("[عام]"):!(u.title||"").includes("[أولى]")&&!(u.title||"").includes("[عام]"))).forEach((u) => {
+  data.uploads.filter(u=>{const yr=currentYear();const t=u.title||"";return yr==="أولى بكالوريا"?t.includes("[أولى]"):yr==="تانية ثانوي عام"?t.includes("[عام]"):!t.includes("[أولى]")&&!t.includes("[عام]");}).forEach((u) => {
     const row = document.createElement("div");
-    row.style.cssText = "display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:10px 0";
+    row.style.cssText = "display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0";
     if (u.type.startsWith("image/")) {
       const img = document.createElement("img");
       img.src = u.data; img.style.cssText = "width:70px;height:70px;object-fit:cover;border-radius:10px";
@@ -361,7 +395,7 @@ document.getElementById("load-uploads").onclick = async () => {
     row.appendChild(label);
     const del = document.createElement("button");
     del.textContent = "امسح";
-    del.style.background = "#c0392b";
+    del.style.background = "var(--danger)";
     del.onclick = async () => {
       if (!confirm("متأكد إنك عايز تمسح الملف ده؟")) return;
       const res = await fetch(ATTEND_URL + "/delete-upload", {
@@ -386,7 +420,7 @@ document.getElementById("load-reports").onclick = async () => {
   const days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
   data.reports.forEach((s) => {
     const row = document.createElement("div");
-    row.style.cssText = "display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eee;padding:10px 0";
+    row.style.cssText = "display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0";
     const label = document.createElement("span");
     label.style.flex = "1";
     label.textContent = s.name + (s.class_date
@@ -398,7 +432,7 @@ document.getElementById("load-reports").onclick = async () => {
     const phoneInput = document.createElement("input");
     phoneInput.placeholder = "رقم ولي الأمر";
     phoneInput.value = s.parent_phone || "";
-    phoneInput.style.cssText = "width:150px;padding:9px;border:1px solid #ccc;border-radius:10px";
+    phoneInput.style.cssText = "width:150px;padding:9px;border:1px solid var(--line);border-radius:10px";
     row.appendChild(phoneInput);
     const save = document.createElement("button");
     save.textContent = "احفظ الرقم";
@@ -408,7 +442,7 @@ document.getElementById("load-reports").onclick = async () => {
         body: JSON.stringify({ id: s.id, parent_phone: phoneInput.value }),
       });
       const out = await res.json();
-      alert(out.ok ? "اتحفظ رقم ولي الأمر ✔" : (out.error || "حصلت مشكلة"));
+      toast(out.ok ? "اتحفظ رقم ولي الأمر" : (out.error || "حصلت مشكلة"));
     };
     row.appendChild(save);
     const send = document.createElement("button");
@@ -433,7 +467,6 @@ document.getElementById("load-reports").onclick = async () => {
 };
 
 let lastReports = [];
-const _origLoadReports = document.getElementById("load-reports").onclick;
 document.getElementById("send-all-reports").onclick = async () => {
   if (!lastReports.length) {
     const r = await fetch(ATTEND_URL + "/parent-reports?grade=" + encodeURIComponent(sessionStorage.getItem("adminYear")||"تانية بكالوريا"), { headers });
@@ -477,9 +510,11 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
     };
     img.src = URL.createObjectURL(file);
   });
+  const gradeTag = YEAR_TAGS[currentYear()] || "";
+  const certTitle = (gradeTag ? gradeTag + " " : "") + "شهادة: " + (f.title.value || "شهادة تقدير");
   const r = await fetch("https://gamal-student.onciewbcoi67okl.workers.dev/upload", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: f.name.value, title: "شهادة: " + (f.title.value || "شهادة تقدير"), type: "image/jpeg", data }),
+    body: JSON.stringify({ name: f.name.value, title: certTitle, type: "image/jpeg", data }),
   });
   const res = await r.json();
   msg.textContent = res.ok ? "اتعلقت على حائط الشرف" : (res.error || "حصلت مشكلة");
@@ -529,21 +564,22 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
   }
   document.getElementById("recheck").onclick=checkSystems;
   if(sessionStorage.getItem("adminKey"))checkSystems();
-  fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/public").then(r=>r.json()).then(d=>{
+  fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/public?grade=" + encodeURIComponent(currentYear())).then(r=>r.json()).then(d=>{
     const s=d.summary||[];const bars=document.getElementById("attendance-bars");
     bars.innerHTML=s.map(x=>{
       const total=(x.present_count||0)+(x.absent_count||0);
       const pct=total?Math.round(x.present_count/total*100):0;
-      return '<div class="bar-row"><span>'+x.student_name+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><b>'+pct+'%</b></div>';
+      return '<div class="bar-row"><span>'+esc(x.student_name)+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><b>'+pct+'%</b></div>';
     }).join("")||'<p style="color:var(--muted)">لسه مفيش سجل</p>';
     window._summary=s;
   }).catch(()=>{});
   document.getElementById("export-summary").onclick=()=>{
     const s=window._summary||[];
-    const csv="الطالب,حضر,غاب,دفع\n"+s.map(x=>[x.student_name,x.present_count,x.absent_count,x.paid_count].join(",")).join("\n");
+    const csvCell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+    const csv="الطالب,حضر,غاب,دفع\n"+s.map(x=>[x.student_name,x.present_count,x.absent_count,x.paid_count].map(csvCell).join(",")).join("\n");
     const a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
-    a.download="ملخص-الطلاب.csv";a.click();
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+    a.download="ملخص-"+currentYear()+".csv";a.click();
     roomLog("summary exported as CSV");toast("نزل ملخص الطلاب");
   };
   const commands=[
@@ -590,6 +626,7 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
     search.addEventListener("input",()=>{
       const q=search.value.trim();
       box.querySelectorAll("tr,div").forEach(el=>{
+        if(el.tagName==="TR"&&el.querySelector("th"))return;
         if(el.children.length&&el.tagName==="DIV"&&el.querySelector("div"))return;
         el.style.display=el.textContent.includes(q)?"":"none";
       });
@@ -601,7 +638,9 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
 
 <script>
 (function(){
+  const yr = currentYear();
   function nextClass(){
+    if(yr !== "تانية بكالوريا") return null;
     const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"}));
     const slots=[{d:0,h:12,m:30,label:"الأحد 12:30"},{d:3,h:16,m:0,label:"الأربعاء 4"}];
     let best=null;
@@ -615,15 +654,22 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
     const diff=n.when-new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"}));
     const d=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60;
     document.getElementById("next-class-left").textContent="فاضل "+(d?d+" يوم و":"")+hh+" ساعة و"+mm+" دقيقة";
+  } else {
+    document.getElementById("next-class-admin").textContent="مواعيد "+yr;
+    document.getElementById("next-class-left").textContent="هتتحدد قريب";
   }
+  const gq = "?grade=" + encodeURIComponent(yr);
   Promise.all([
-    fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking").then(r=>r.json()).catch(()=>({})),
-    fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/public").then(r=>r.json()).catch(()=>({}))
+    fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/ranking"+gq).then(r=>r.json()).catch(()=>({})),
+    fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/public"+gq).then(r=>r.json()).catch(()=>({}))
   ]).then(([rank,pub])=>{
     const r=(rank.ranking||[])[0];
     if(r){
       document.getElementById("top-student").textContent="أعلى طالب: "+r.student_name;
       document.getElementById("top-student-sub").textContent="درجة "+r.score+" من 20 · عشرينات ×"+(r.full_marks||0);
+    } else {
+      document.getElementById("top-student").textContent="أعلى طالب: لا يوجد بعد";
+      document.getElementById("top-student-sub").textContent=yr;
     }
     const alerts=[];
     (pub.summary||[]).forEach(s=>{
@@ -634,8 +680,8 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
     document.getElementById("alert-title").textContent=alerts.length?"فيه "+alerts.length+" تنبيه":"مفيش تنبيهات";
     document.getElementById("alert-sub").textContent=alerts.length?"راجعهم تحت":"كل حاجة تمام";
     dot.className="dot "+(alerts.length?"bad":"ok");
-    document.getElementById("alerts-list").innerHTML=alerts.map(a=>'<div class="sys" style="margin:8px 0"><span class="dot bad"></span><div><b>'+a+'</b></div></div>').join("");
-    if(window.roomLog)roomLog("radar: "+alerts.length+" alerts");
+    document.getElementById("alerts-list").innerHTML=alerts.map(a=>'<div class="sys" style="margin:8px 0"><span class="dot bad"></span><div><b>'+esc(a)+'</b></div></div>').join("");
+    if(window.roomLog)roomLog("radar ("+yr+"): "+alerts.length+" alerts");
   });
   const targets={"1":"#attendance-panel","2":"#summary-panel","3":"#uploads-panel","4":"#cert-panel","5":"#reports-panel"};
   addEventListener("keydown",e=>{
@@ -645,23 +691,9 @@ document.getElementById("cert-form").addEventListener("submit", async (e) => {
 })();
 </script>
 <script>
-document.getElementById("send-notify").onclick=async()=>{
-  toast("بيبعت الإشعار...");
-  const r=await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/notify",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Key":sessionStorage.getItem("adminKey")||""}});
-  const d=await r.json().catch(()=>({}));
-  toast(d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):"الإشعارات لسه مش متركبة في السيرفر");
-  if(window.roomLog)roomLog("notify sent: "+(d.sent||0));
-};
-</script>
-<script>
-document.getElementById("send-notify-2").onclick=async()=>{
-  const out=document.getElementById("notify-result");
-  out.textContent="بيبعت...";
-  try{
-    const r=await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/notify",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Key":sessionStorage.getItem("adminKey")||""}});
-    const d=await r.json().catch(()=>({}));
-    out.textContent=d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):(d.error||"حصلت مشكلة");
-  }catch(e){out.textContent="مش قادر يوصل للسيرفر";}
+document.getElementById("send-notify").onclick=()=>{
+  const panel=document.getElementById("notify-panel");
+  if(panel){panel.scrollIntoView({behavior:"smooth"});document.getElementById("notify-title")?.focus();}
 };
 </script>
 <script>
@@ -680,17 +712,24 @@ document.querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>{
 document.getElementById("notify-form").addEventListener("submit",async(e)=>{
   e.preventDefault();
   const out=document.getElementById("notify-result");
+  const target=document.getElementById("notify-target").value;
+  const yr=currentYear();
+  const payload={
+    title:document.getElementById("notify-title").value.trim(),
+    body:document.getElementById("notify-body").value.trim(),
+    url:target==="all"?"/":(YEAR_URLS[yr]||"/"),
+    grade:target==="all"?null:yr
+  };
   out.textContent="بيبعت...";
   try{
     const r=await fetch("https://gamal-attend.onciewbcoi67okl.workers.dev/notify",{method:"POST",
       headers:{"Content-Type":"application/json","X-Admin-Key":sessionStorage.getItem("adminKey")||""},
-      body:JSON.stringify({title:document.getElementById("notify-title").value,body:document.getElementById("notify-body").value,url:"/"})});
+      body:JSON.stringify(payload)});
     const d=await r.json().catch(()=>({}));
     out.textContent=d.ok?("وصل الإشعار لـ "+d.sent+" جهاز"):(d.error||"حصلت مشكلة");
+    if(window.roomLog)roomLog("notify ("+(payload.grade||"all")+") sent: "+(d.sent||0));
   }catch(err){out.textContent="مش قادر يوصل للسيرفر";}
 });
 </script>
-<script>document.getElementById("login-form").addEventListener("submit",()=>{sessionStorage.setItem("adminYear",document.getElementById("login-year").value)});</script></body>
-</html>
 </body>
 </html>
