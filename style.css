@@ -1027,3 +1027,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  button,input[type=submit]{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+body:not(.light){--bg:#101826;--bg-soft:#162033;--card:#1a2639;--card-hover:#1f2d44;--text:#e8eef7;--muted:#a7b4c6;--line:#2b3a52;--shadow:0 12px 34px rgba(0,0,0,.35)}
+body:not(.light) header{background:rgba(16,24,38,.94)!important}
+body:not(.light) header>a{color:#e8eef7!important}
+body:not(.light) main>section:first-of-type>div{background:linear-gradient(135deg,#1a2639,#162033)}
+body:not(.light) main>section:first-of-type h1{color:#e8eef7!important}
+body:not(.light) main>section:first-of-type span{color:#a7b4c6}
